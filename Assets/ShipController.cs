@@ -1,0 +1,55 @@
+using UnityEngine;
+
+public class ShipController : MonoBehaviour
+{
+    public float thrustPower = 50f;        // Power of forward thrust
+    public float rotationSpeed = 60f;      // Speed of rotation (pitch/yaw/roll)
+    public float drag = 0.1f;              // Linear drag (slow movement)
+    public float angularDrag = 1.5f;       // Rotational drag (stabilizes rotation)
+
+    private Rigidbody rb;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        rb.useGravity = false;  // No gravity in space
+        rb.linearDamping = drag;         // Apply drag for movement damping
+        rb.angularDamping = angularDrag; // Apply angular drag for rotation damping
+    }
+
+    void Update()
+    {
+        HandleThrust();
+        HandleRotation();
+    }
+
+    void HandleThrust()
+    {
+        // W - Forward Thrust | S - Reverse Thrust
+        if (Input.GetKey(KeyCode.W))
+            rb.AddForce(transform.forward * thrustPower, ForceMode.Acceleration);
+        if (Input.GetKey(KeyCode.S))
+            rb.AddForce(-transform.forward * thrustPower, ForceMode.Acceleration);
+    }
+
+    void HandleRotation()
+    {
+        // Pitch (Pull up/down) based on local forward axis
+        float pitch = 0f;
+        if (Input.GetKey(KeyCode.DownArrow)) pitch = -1f;
+        if (Input.GetKey(KeyCode.UpArrow)) pitch = 1f;
+        rb.AddTorque(transform.right * pitch * rotationSpeed, ForceMode.Acceleration);
+
+        // Yaw (Turn left/right) based on local up axis
+        float yaw = 0f;
+        if (Input.GetKey(KeyCode.LeftArrow)) yaw = -1f;
+        if (Input.GetKey(KeyCode.RightArrow)) yaw = 1f;
+        rb.AddTorque(transform.up * yaw * rotationSpeed, ForceMode.Acceleration);
+
+        // Roll (Tilt left/right) based on local forward axis
+        float roll = 0f;
+        if (Input.GetKey(KeyCode.A)) roll = 1f;
+        if (Input.GetKey(KeyCode.D)) roll = -1f;
+        rb.AddTorque(transform.forward * roll * rotationSpeed, ForceMode.Acceleration);
+    }
+}
