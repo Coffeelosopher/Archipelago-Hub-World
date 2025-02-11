@@ -2,6 +2,9 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
+/// <summary>
+/// Handles project startup events in the Unity Editor.
+/// </summary>
 [InitializeOnLoad]
 public static class ProjectStartupHandler
 {
@@ -10,6 +13,9 @@ public static class ProjectStartupHandler
         EditorApplication.update += OnProjectLoad;
     }
 
+    /// <summary>
+    /// Called when the project is loaded. Opens the main scene if the default scene is active.
+    /// </summary>
     private static void OnProjectLoad()
     {
         // Run only once when Unity finishes initializing
@@ -27,6 +33,10 @@ public static class ProjectStartupHandler
         }
     }
 
+    /// <summary>
+    /// Checks if the active scene is the default empty scene.
+    /// </summary>
+    /// <returns>True if the active scene is the default empty scene, otherwise false.</returns>
     private static bool IsDefaultSceneActive()
     {
         // Default scenes have no saved path or are named "Untitled"
@@ -34,6 +44,10 @@ public static class ProjectStartupHandler
                || EditorSceneManager.GetActiveScene().name.StartsWith("Untitled");
     }
 
+    /// <summary>
+    /// Gets the path of the main scene from the build settings.
+    /// </summary>
+    /// <returns>The path of the main scene if found, otherwise null.</returns>
     private static string GetMainScenePath()
     {
         // Fetch the first enabled scene in build settings
