@@ -12,7 +12,7 @@ public static class StartupSceneLoader
 
     private static void OnPlayModeStateChanged(PlayModeStateChange state)
     {
-        if (state == PlayModeStateChange.ExitingEditMode)
+        if (state == PlayModeStateChange.EnteredEditMode)
         {
             // Ensure the main scene is the only one loaded when entering play mode
             if (EditorSceneManager.GetActiveScene().path != GetMainScenePath())
