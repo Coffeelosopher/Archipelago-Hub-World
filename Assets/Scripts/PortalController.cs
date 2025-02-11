@@ -38,7 +38,7 @@ public class PortalController : MonoBehaviour
         {
             timeInside += Time.deltaTime;
             Debug.Log("Time inside: " + timeInside);
-            if (timeInside >= 3f)
+            if (timeInside >= 1f)
             {
                 SceneManager.LoadScene("testscene");
                 yield break;

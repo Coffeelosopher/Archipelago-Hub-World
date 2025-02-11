@@ -3,6 +3,7 @@ using UnityEngine;
 public class ShipController : MonoBehaviour
 {
     public float thrustPower = 50f;        // Power of forward thrust
+    public float upDownThrustPowerFactor = 0.5f;
     public float rotationSpeed = 60f;      // Speed of rotation (pitch/yaw/roll)
     public float drag = 0.1f;              // Linear drag (slow movement)
     public float angularDrag = 1.5f;       // Rotational drag (stabilizes rotation)
@@ -30,6 +31,12 @@ public class ShipController : MonoBehaviour
             rb.AddForce(transform.forward * thrustPower, ForceMode.Acceleration);
         if (Input.GetKey(KeyCode.S))
             rb.AddForce(-transform.forward * thrustPower, ForceMode.Acceleration);
+        
+        // Q - Downward Thrust | E - Upward Thrust
+        if(Input.GetKey(KeyCode.E))
+            rb.AddForce(transform.up * (thrustPower * upDownThrustPowerFactor), ForceMode.Acceleration);
+        if(Input.GetKey(KeyCode.Q))
+            rb.AddForce(-transform.up * (thrustPower * upDownThrustPowerFactor), ForceMode.Acceleration);
     }
 
     void HandleRotation()
@@ -42,14 +49,14 @@ public class ShipController : MonoBehaviour
 
         // Yaw (Turn left/right) based on local up axis
         float yaw = 0f;
-        if (Input.GetKey(KeyCode.LeftArrow)) yaw = -1f;
-        if (Input.GetKey(KeyCode.RightArrow)) yaw = 1f;
+        if (Input.GetKey(KeyCode.A)) yaw = -1f;
+        if (Input.GetKey(KeyCode.D)) yaw = 1f;
         rb.AddTorque(transform.up * yaw * rotationSpeed, ForceMode.Acceleration);
 
         // Roll (Tilt left/right) based on local forward axis
         float roll = 0f;
-        if (Input.GetKey(KeyCode.A)) roll = 1f;
-        if (Input.GetKey(KeyCode.D)) roll = -1f;
+        if (Input.GetKey(KeyCode.LeftArrow)) roll = 1f;
+        if (Input.GetKey(KeyCode.RightArrow)) roll = -1f;
         rb.AddTorque(transform.forward * roll * rotationSpeed, ForceMode.Acceleration);
     }
 }
