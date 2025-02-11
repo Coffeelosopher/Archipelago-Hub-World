@@ -7,9 +7,15 @@ public static class StartupSceneLoader
 {
     static StartupSceneLoader()
     {
+        LoadMainScene();
+        // EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
+    }
+
+    [InitializeOnLoadMethod]
+    private static void LoadMainScene()
+    {
         EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
         EditorSceneManager.OpenScene(GetMainScenePath());
-        // EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
     }
 
     private static void OnPlayModeStateChanged(PlayModeStateChange state)
