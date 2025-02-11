@@ -40,7 +40,6 @@ public class PortalController : MonoBehaviour
             Debug.Log("Time inside: " + timeInside);
             if (timeInside >= 3f)
             {
-                SceneManager.UnloadScene(this.gameObject.scene.name);
                 SceneManager.LoadScene("testscene");
                 yield break;
             }
