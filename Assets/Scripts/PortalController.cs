@@ -15,7 +15,7 @@ public class PortalController : MonoBehaviour
         {
             playerInside = true;
             checkCoroutine = StartCoroutine(CheckPlayerInside());
-            Console.WriteLine("Player entered portal");
+            Debug.Log("Player entered portal");
         }
     }
 
@@ -37,6 +37,7 @@ public class PortalController : MonoBehaviour
         while (playerInside)
         {
             timeInside += Time.deltaTime;
+            Debug.Log("Time inside: " + timeInside);
             if (timeInside >= 3f)
             {
                 SceneManager.UnloadScene(this.gameObject.scene.name);
