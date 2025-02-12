@@ -1,2 +1,125 @@
-# Hub World
+# 🎮 HubWorld - Your Gateway to Infinite Adventures 🚀
 
+
+![TOP](https://img.shields.io/badge/HS_Worms-TOP_25-purple)
+![License](https://img.shields.io/badge/license-MIT-blue)
+
+![Pipeline Status](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/-/badges/pipeline.svg)
+
+
+
+
+🌟 **Discover, Build, Play, Share** - A community-driven platform where gaming dreams become reality! 🌟
+
+![Game Hub Banner](./hubworldb.png)
+
+## 📖 Table of Contents
+- [✨ Features](#-features)
+- [🚀 Tech Stack](#-tech-stack)
+- [🎯 Getting Started](#-getting-started)
+- [🧩 Contributing](#-contributing)
+- [👥 The Dream Team](#-the-dream-team)
+- [📜 License](#-license)
+- [🙌 Acknowledgments](#-acknowledgments)
+
+## ✨ Features
+
+### 🌍 Game Worlds Features
+
+#### 🏞️ Explore
+- Discover a variety of game worlds created by other players
+- Experience 2.5D, 3D, and VR environments
+
+#### 🛠️ Build
+- Create your own game worlds using provided templates and prefabs
+- Utilize Unity tools to design and develop your game
+
+#### 🎮 Play
+- Engage with games created by the community
+- Test and enjoy different gameplay mechanics and styles
+
+#### 📤 Share
+- Share your creations with the community
+
+#### 🔍 Tools
+- Use the magnifying glass tool to see behind the game world
+- Access technical information about objects and their functionalities
+- Learn how different elements work and interact within the game world
+
+## 🚀 Tech Stack
+
+### Game Development
+![Unity](https://img.shields.io/badge/-Unity-000000?logo=unity&logoColor=white)
+![Rider](https://img.shields.io/badge/-Rider-000000?logo=rider&logoColor=white)
+
+### 3D Modeling
+
+![Blender](https://img.shields.io/badge/-Blender-F5792A?logo=blender&logoColor=white)
+![HY3D](https://img.shields.io/badge/-Hunyuan3D-FF00AA?&logoColor=white)
+
+
+### Languages
+![C#](https://img.shields.io/badge/-C%23-239120?logo=c-sharp&logoColor=white)
+
+
+## 🎯 Getting Started
+
+### Prerequisites
+- Unity 6
+- JetBrains Rider
+- Blender
+
+### Cloning Repository
+```bash
+# Clone repository
+git clone https://gitlab.rlp.net/top/25s/hub-world/game-hub-world.git
+```
+
+### Running the Game
+
+1. Open Unity Hub
+2. Click on "Add" and select the cloned repository
+3. Open the project
+4. Click on "Play" to run the game
+
+
+
+## 🧩 Contributing
+We ❤️ contributions! Here's how to help:
+1. Fork the repository
+2. Create your feature branch (`git checkout -b games/AmazingNewGame`)
+3. Commit your changes (`git commit -m 'Add some AmazingNewGame'`)
+4. Push to the branch (`git push origin games/AmazingNewGame`)
+5. Open a Pull Request
+
+Please read our [Contribution Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) first.
+
+## 👥 The Dream Team
+
+| Team Member          | Role                | Superpower                 |
+|----------------------|---------------------|----------------------------|
+| [@Velten Scherer](https://gitlab.rlp.net/inf4145) | Product Owner   | Turns chaos into roadmaps 📜✨ |
+| [@Eric Grabo](https://gitlab.rlp.net/inf4100) | Scrum Master      | Summons meetings with a single clap 👏 |
+| [@Tim Bormann](https://gitlab.rlp.net/inf4102) | Developer       | Makes servers cry with joy 🥷 |
+| [@Frederik Gür](https://gitlab.rlp.net/inf4097) | Developer      | Can fix a Unity bug by staring at it 👀✨ |
+| [@Jonas Horweld](https://gitlab.rlp.net/inf3762) | Developer       | Writes code, deploys, fixes bugs... all at once 🦸‍♂️💻 |
+| [@Andreas Kippler](https://gitlab.rlp.net/inf4062) | Developer       | Turns cubes into masterpieces 🎨🛠️ |
+| [@Nico-Che Nicklis](https://gitlab.rlp.net/inf3223) | Developer      | Accidentally reinvented Git while fixing a merge conflict 💻 |
+
+
+## 📜 License
+Distributed under the MIT License. See `LICENSE` for more information.
+
+## 🙌 Acknowledgments
+
+
+- **Laboringenieure des Fachbereich Informatik**: For providing us with hardware and access to the lab server, enabling us to host our own LLMs and Hunyuan3D AI.
+- **Customer and Mentor Florian Diller**: For guiding us through the project and providing valuable feedback.
+- **TOP Management Prof. Dr. König &  Prof. Dr. Giess**: For supporting, organizing, and managing the TOP 2025 projects.
+
+
+Your support and resources have been invaluable in bringing HubWorld to life. Thank you!
+
+---
+
+🕹️ **Ready to Level Up?** Join our community and let's build the ultimate gaming platform together! 🚀
