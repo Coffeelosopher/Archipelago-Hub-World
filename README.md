@@ -125,4 +125,4 @@ Your support and resources have been invaluable in bringing HubWorld to life. Th
 
 ---
 
-🕹️ **Ready to Level Up?** Join our community and let's build the ultimate gaming platform together! 🚀
+🕹️ **Ready to Level Up?** Join our community and let's build the ultimate Game Hub platform together! 🚀
