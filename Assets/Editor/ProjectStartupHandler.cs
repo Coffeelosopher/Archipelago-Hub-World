@@ -10,25 +10,25 @@ public static class ProjectStartupHandler
 {
     static ProjectStartupHandler()
     {
-        EditorApplication.update += OnProjectLoad;
+        EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
     }
 
     /// <summary>
-    /// Called when the project is loaded. Opens the main scene if the default scene is active.
+    /// Called when the play mode state changes. Opens the main scene if the default scene is active.
     /// </summary>
-    private static void OnProjectLoad()
+    private static void OnPlayModeStateChanged(PlayModeStateChange state)
     {
-        // Run only once when Unity finishes initializing
-        EditorApplication.update -= OnProjectLoad;
-
-        // Check if the active scene is the default empty scene
-        if (IsDefaultSceneActive())
+        if (state == PlayModeStateChange.EnteredPlayMode)
         {
-            // Open the main scene
-            string mainScenePath = GetMainScenePath();
-            if (!string.IsNullOrEmpty(mainScenePath))
+            // Check if the active scene is the default empty scene
+            if (IsDefaultSceneActive())
             {
-                EditorSceneManager.OpenScene(mainScenePath);
+                // Open the main scene
+                string mainScenePath = GetMainScenePath();
+                if (!string.IsNullOrEmpty(mainScenePath))
+                {
+                    EditorSceneManager.OpenScene(mainScenePath);
+                }
             }
         }
     }
@@ -40,7 +40,7 @@ public static class ProjectStartupHandler
     private static bool IsDefaultSceneActive()
     {
         // Default scenes have no saved path or are named "Untitled"
-        return string.IsNullOrEmpty(EditorSceneManager.GetActiveScene().path) 
+        return string.IsNullOrEmpty(EditorSceneManager.GetActiveScene().path)
                || EditorSceneManager.GetActiveScene().name.StartsWith("Untitled");
     }
 

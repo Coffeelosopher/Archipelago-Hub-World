@@ -132,7 +132,6 @@ GameObject:
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
   - component: {fileID: 330585548}
-  - component: {fileID: 330585549}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -275,18 +274,6 @@ MonoBehaviour:
   height: 8
   smoothSpeed: 1
   rotationSpeed: 5
---- !u!114 &330585549
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6714b3f85045e3847806477caacbb3a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &389610793
 GameObject:
   m_ObjectHideFlags: 0
@@ -332,8 +319,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   portalPrefab: {fileID: 5212287679650241267, guid: 2868ec3acfff7ce40bdbb1d35a2bc888, type: 3}
-  portalPositions:
-  - {x: 4, y: 11, z: 68}
+  startingPosition: {x: 20, y: 4, z: -20}
   textPrefab: {fileID: 5013085511156293903, guid: ac82b27983414054ba0d6aebfc072e88, type: 3}
 --- !u!1001 &578256651
 PrefabInstance:
