@@ -6,8 +6,8 @@
 
 
 ![Latest Release](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/-/badges/release.svg?order_by=release_at)
-![Pipeline Status](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/CICD/pipeline.svg?key_text=Current%20Pipeline)
-![Test Coverage](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/coverage.svg?job=coverage&key_text=Test%20Coverage)
+![Pipeline Status](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/CICD/pipeline.svg?key_text=Current+Pipeline)
+![Test Coverage](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/coverage.svg?job=coverage&key_text=Test+Coverage)
 
 
 
