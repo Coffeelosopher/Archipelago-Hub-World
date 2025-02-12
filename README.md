@@ -3,11 +3,12 @@
 
 ![TOP](https://img.shields.io/badge/HS_Worms-TOP_25-purple)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+![Status](https://img.shields.io/badge/status-alpha-darkred)
 
 
 ![Latest Release](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/-/badges/release.svg?order_by=release_at)
-![Pipeline Status](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/CICD/pipeline.svg?key_text=Current+Pipeline&key_width=100)
-![Test Coverage](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/coverage.svg?job=coverage&key_text=Test+Coverage&key_width=90)
+![Pipeline Status](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/CICD/pipeline.svg?key_text=current+pipeline&key_width=100)
+![Test Coverage](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/coverage.svg?job=coverage&key_text=test+coverage&key_width=90)
 
 
 
