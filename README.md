@@ -5,7 +5,7 @@
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 ![Pipeline Status](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/CICD/pipeline.svg)
-![Latest Release](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/release.svg?order_by=release_at)
+![Latest Release](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/-/badges/release.svg?order_by=release_at)
 ![Test Coverage](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/coverage.svg?job=coverage)
 
 
