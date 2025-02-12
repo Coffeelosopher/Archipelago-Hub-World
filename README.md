@@ -6,7 +6,7 @@
 ![Status](https://img.shields.io/badge/status-alpha-darkred)
 
 
-![Latest Release](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/-/badges/release.svg?order_by=release_at)
+![Latest Release](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/-/badges/release.svg?order_by=release_at&key_text=latest+release)
 ![Pipeline Status](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/CICD/pipeline.svg?key_text=current+pipeline&key_width=100)
 ![Test Coverage](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/coverage.svg?job=coverage&key_text=test+coverage&key_width=90)
 
