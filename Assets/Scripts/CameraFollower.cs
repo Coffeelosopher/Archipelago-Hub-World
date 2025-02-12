@@ -1,29 +1,41 @@
 using UnityEngine;
 
-public class SmoothCameraFollower : MonoBehaviour
+public class CameraFollower : MonoBehaviour
 {
-    public Transform target; 
-    public float distance = 10f; 
-    public float height = 0.2f;  
-    public float smoothSpeed = 0.125f; 
+    public Transform target;
+    public float distance = 10f;
+    public float height = 0.2f;
+    public float smoothSpeed = 0.125f;
+    public float rotationSpeed = 5f;
 
     private Vector3 offset;
+    private float currentAngleX = 0f;
+    private float currentAngleY = 30f;
+    private bool isRotating = false;
 
     void Start()
     {
         offset = new Vector3(0, height, -distance);
     }
 
-    void FixedUpdate()
+    void Update()
     {
-       
-        Vector3 desiredPosition = target.position + offset;
+        if (Input.GetMouseButton(1))
+        {
+            float mouseX = Input.GetAxis("Mouse X") * rotationSpeed;
+            float mouseY = -Input.GetAxis("Mouse Y") * rotationSpeed;
 
-        Vector3 smoothedPosition = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed);
-        
-        transform.position = smoothedPosition;
+            currentAngleX += mouseX;
+            currentAngleY += mouseY;
+        }
+    }
 
-        Quaternion desiredRotation = Quaternion.LookRotation(target.position - transform.position);
-        transform.rotation = Quaternion.Slerp(transform.rotation, desiredRotation, smoothSpeed);
+    void LateUpdate()
+    {
+        Quaternion rotation = Quaternion.Euler(currentAngleY, currentAngleX, 0);
+        Vector3 desiredPosition = target.position + rotation * offset;
+
+        transform.position = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed);
+        transform.LookAt(target);
     }
 }

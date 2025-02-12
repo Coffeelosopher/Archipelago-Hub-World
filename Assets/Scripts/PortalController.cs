@@ -1,10 +1,10 @@
-using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class PortalController : MonoBehaviour
 {
+    public string targetScene; 
     private bool playerInside = false;
     private float timeInside = 0f;
     private Coroutine checkCoroutine;
@@ -26,9 +26,7 @@ public class PortalController : MonoBehaviour
             playerInside = false;
             timeInside = 0f;
             if (checkCoroutine != null)
-            {
                 StopCoroutine(checkCoroutine);
-            }
         }
     }
 
@@ -37,11 +35,12 @@ public class PortalController : MonoBehaviour
         while (playerInside)
         {
             timeInside += Time.deltaTime;
-            Debug.Log("Time inside: " + timeInside);
-            if (timeInside >= 3f)
+            if (timeInside >= 1f)
             {
-                SceneManager.UnloadScene(this.gameObject.scene.name);
-                SceneManager.LoadScene("testscene");
+                if (!string.IsNullOrEmpty(targetScene))
+                    SceneManager.LoadScene(targetScene);
+                else
+                    Debug.LogError("Target scene not set!");
                 yield break;
             }
             yield return null;
