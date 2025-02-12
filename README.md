@@ -4,7 +4,7 @@
 ![TOP](https://img.shields.io/badge/HS_Worms-TOP_25-purple)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-![Pipeline Status](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/-/badges/pipeline.svg)
+![Pipeline Status](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/pipeline.svg)
 
 
 
