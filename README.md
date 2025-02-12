@@ -6,6 +6,10 @@
 
 ![Pipeline Status](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/CICD/pipeline.svg)
 
+![Latest Release](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/release.svg?order_by=release_at)
+
+![Test Coverage](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/coverage.svg?job=coverage)
+
 
 
 
