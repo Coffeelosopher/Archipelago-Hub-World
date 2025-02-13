@@ -21,6 +21,7 @@
 - [✨ Features](#-features)
 - [🚀 Tech Stack](#-tech-stack)
 - [🎯 Getting Started](#-getting-started)
+- [🛠️ Useful Tools](#️-useful-tools)
 - [🧩 Contributing](#-contributing)
 - [👥 The Dream Team](#-the-dream-team)
 - [📜 License](#-license)
@@ -75,7 +76,6 @@
 
 ### Cloning Repository
 ```bash
-# Clone repository
 git clone https://gitlab.rlp.net/top/25s/hub-world/game-hub-world.git
 ```
 
@@ -85,6 +85,29 @@ git clone https://gitlab.rlp.net/top/25s/hub-world/game-hub-world.git
 2. Click on "Add" and select the cloned repository
 3. Open the project
 4. Click on "Play" to run the game
+
+
+## 🛠️ Useful Tools
+
+### Hunyuan3D in Blender
+
+- **Installation**: Download the "blender_addon.py" from the [Hunyuan3D repository](https://github.com/Tencent/Hunyuan3D-2).
+- **Setup**: Open Blender, go to "Edit" -> "Preferences" -> "Add-ons" -> "Install" -> Select the "blender_addon.py" file -> Activate the add-on.
+- **Usage**: Open the "Hunyuan3D" tab and enter the API key provided by the lab server. Then enter a Text prompt or use an image to generate a 3D Model.
+
+🌐 Access our self hosted Hunyuan3D
+
+
+**API URL**: 
+```markdown
+http://hubworld-gpu.stud.it.hs-worms.de:8080
+```
+**Website URL**: 
+```markdown
+http://hubworld-gpu.stud.it.hs-worms.de:80
+```
+
+Explore the HubWorld API and web interface to integrate and interact with our platform seamlessly.
 
 
 
