@@ -1,45 +1,43 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEditor;
 using System.Collections.Generic;
 
 public class PortalManager : MonoBehaviour
 {
     public GameObject portalPrefab;
-    public Vector3[] portalPositions; 
-    public GameObject textPrefab; 
+    public Vector3 startingPosition;
+    public GameObject textPrefab;
 
-    private GameObject player; 
+    private GameObject player;
 
     void Start()
-    { 
+    {
         player = GameObject.FindGameObjectWithTag("Player");
         if (player == null)
         {
             Debug.LogError("Player not found! Make sure the player has the 'Player' tag.");
             return;
         }
-        
+
         List<string> scenes = new List<string>();
-        for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
+        string[] guids = AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes" });
+        foreach (string guid in guids)
         {
-            string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
+            string scenePath = AssetDatabase.GUIDToAssetPath(guid);
             string sceneName = System.IO.Path.GetFileNameWithoutExtension(scenePath);
             scenes.Add(sceneName);
         }
 
-        string mainScene = SceneManager.GetActiveScene().name;
-        scenes.Remove(mainScene);
+        string currentScene = SceneManager.GetActiveScene().name;
+        scenes.Remove(currentScene);
 
-        if (portalPositions.Length < scenes.Count)
-        {
-            Debug.LogError("Not enough portal positions assigned in the PortalManager!");
-            return;
-        }
+        Vector3 currentPosition = startingPosition;
 
         for (int i = 0; i < scenes.Count; i++)
         {
-            GameObject portal = Instantiate(portalPrefab, portalPositions[i], Quaternion.identity);
-
+            GameObject portal = Instantiate(portalPrefab, currentPosition, Quaternion.identity);
+            Debug.Log("Created portal for scene: " + scenes[i]);
             PortalController portalController = portal.GetComponent<PortalController>();
             if (portalController != null)
             {
@@ -51,6 +49,8 @@ public class PortalManager : MonoBehaviour
             }
 
             CreateTextAbovePortal(portal, scenes[i]);
+
+            currentPosition.x += 10;
         }
     }
 
@@ -75,7 +75,6 @@ public class PortalManager : MonoBehaviour
             Debug.LogError("Text prefab does not have a TextMeshPro component!");
         }
 
-        // Add a script to rotate the text towards the player
         textObject.AddComponent<FacePlayer>();
     }
 }
