@@ -19,7 +19,7 @@
 
 🌟 **Discover, Build, Play, Share** - A community-driven platform where gaming dreams become reality! 🌟
 
-![Game Hub Banner](./hubworldb.png)
+![Game Hub Banner](./readme_resources/hubworldb.png)
 
 ## 📖 Table of Contents
 - [✨ Features](#-features)
