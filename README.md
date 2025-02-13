@@ -4,13 +4,15 @@
 ![TOP](https://img.shields.io/badge/HS_Worms-TOP_25-purple)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Status](https://img.shields.io/badge/status-alpha-darkred)
-
-
-
-
 ![Latest Release](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/-/badges/release.svg?order_by=release_at&key_text=latest+release)
-![Pipeline Status](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/CICD/pipeline.svg?key_text=current+pipeline&key_width=100)
-![Test Coverage](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/coverage.svg?job=coverage&key_text=test+coverage&key_width=90)
+
+![Pipeline Status DEV](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/dev/pipeline.svg?key_text=current+dev+pipeline&key_width=110)
+![Test Coverage DEV](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/dev/coverage.svg?job=coverage&key_text=test+coverage+dev&key_width=100)
+
+
+![Pipeline Status QUAL](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/pipeline.svg?key_text=current+dev+pipeline&key_width=110)
+![Test Coverage QUAL](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/dev/coverage.svg?job=coverage&key_text=test+coverage+qual&key_width=100)
+
 
 ![Open Issues](https://img.shields.io/badge/dynamic/json?color=blue&label=Open%20Issues&query=open_issues_count&url=https%3A%2F%2Fgitlab.rlp.net%2Fapi%2Fv4%2Fprojects%2F46274%3Fprivate_token%3D37nDy_asRnRCyh9BxnuB)
 ![Forks Count](https://img.shields.io/badge/dynamic/json?color=blue&label=Forks&query=forks_count&url=https%3A%2F%2Fgitlab.rlp.net%2Fapi%2Fv4%2Fprojects%2F46274%3Fprivate_token%3D37nDy_asRnRCyh9BxnuB)
