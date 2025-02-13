@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class ShipController : MonoBehaviour
 {
-    public float thrustPower = 50f;        // Power of forward thrust
+    public float thrustPower = 5f;        // Power of forward thrust
     public float upDownThrustPowerFactor = 0.5f;
-    public float rotationSpeed = 60f;      // Speed of rotation (pitch/yaw/roll)
+    public float rotationSpeed = 0.5f;      // Speed of rotation (pitch/yaw/roll)
     public float drag = 0.1f;              // Linear drag (slow movement)
     public float angularDrag = 1.5f;       // Rotational drag (stabilizes rotation)
 

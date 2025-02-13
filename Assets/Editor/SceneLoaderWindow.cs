@@ -98,16 +98,16 @@ public class SceneLoaderWindow : EditorWindow
             GUILayout.EndHorizontal();
             GUILayout.Space(10);
             
-            // Add back button
-            GUILayout.BeginHorizontal();
-            GUILayout.FlexibleSpace();
-            if (GUILayout.Button("Back to Hub", GUILayout.Width(buttonWidth), GUILayout.Height(50)))
-            {
-                SaveAndLoadSampleScene();
-            }
-            GUILayout.FlexibleSpace();
-            GUILayout.EndHorizontal();
         }
+        // Add back button
+        GUILayout.BeginHorizontal();
+        GUILayout.FlexibleSpace();
+        if (GUILayout.Button("Back to Hub", GUILayout.Width(buttonWidth), GUILayout.Height(50)))
+        {
+            SaveAndLoadSampleScene();
+        }
+        GUILayout.FlexibleSpace();
+        GUILayout.EndHorizontal();
     }
 
     private void SaveAndLoadSampleScene()
