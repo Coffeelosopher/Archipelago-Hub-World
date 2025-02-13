@@ -10,7 +10,7 @@
 ![Test Coverage DEV](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/dev/coverage.svg?job=coverage&key_text=Test+Coverage+Dev&key_width=115)
 
 
-![Pipeline Status QUAL](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/pipeline.svg?key_text=Current+Dev+Pipeline&key_width=125)
+![Pipeline Status QUAL](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/pipeline.svg?key_text=Current+Qual+Pipeline&key_width=125)
 ![Test Coverage QUAL](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/dev/coverage.svg?job=coverage&key_text=Test+Coverage+Qual&key_width=115)
 
 
