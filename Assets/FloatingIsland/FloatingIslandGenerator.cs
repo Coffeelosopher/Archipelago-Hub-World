@@ -6,9 +6,9 @@ public class FloatingIslandGenerator : MonoBehaviour
 {
     [Header("Grass Top Settings")]
     [Tooltip("Number of segments for the flat top disc")]
-    public int grassSegments = 36;
+    public int grassSegments = 8;
     [Tooltip("Radius of the grass top disc")]
-    public float grassRadius = 20f;
+    public float grassRadius = 10f;
 
     [Header("Rocky Bottom Settings")]
     [Tooltip("Vertical depth of the island (distance from top disc to bottom tip)")]
@@ -16,11 +16,11 @@ public class FloatingIslandGenerator : MonoBehaviour
     [Tooltip("Number of full concentric rings for the rocky bottom (excluding the tip)")]
     public int numBottomRings = 4;
     [Tooltip("Frequency of Perlin noise for horizontal variation on the rock bottom")]
-    public float noiseFrequency = 2f;
+    public float noiseFrequency = 4f;
     [Tooltip("Amplitude of Perlin noise for horizontal variation on the rock bottom")]
-    public float noiseAmplitude = 1f;
+    public float noiseAmplitude = 4.5f;
     [Tooltip("Amplitude of Perlin noise for vertical variation on the rock bottom")]
-    public float verticalNoiseAmplitude = 1f;
+    public float verticalNoiseAmplitude = 2f;
 
     // Cached reference to the island mesh to allow proper cleanup.
     private Mesh islandMesh;
@@ -41,7 +41,6 @@ public class FloatingIslandGenerator : MonoBehaviour
 
     void RegenerateIsland()
     {
-        // Clean up the old mesh, if any, to avoid memory leaks.
         if (islandMesh != null)
         {
             Destroy(islandMesh);
@@ -49,6 +48,17 @@ public class FloatingIslandGenerator : MonoBehaviour
 
         islandMesh = GenerateIslandMesh();
         GetComponent<MeshFilter>().mesh = islandMesh;
+
+        // Ensure the MeshCollider is updated
+        MeshCollider meshCollider = GetComponent<MeshCollider>();
+        if (meshCollider == null)
+        {
+            meshCollider = gameObject.AddComponent<MeshCollider>();
+        }
+
+        meshCollider.sharedMesh = islandMesh;
+        meshCollider.convex = false;
+
     }
 
     Mesh GenerateIslandMesh()
