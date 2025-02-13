@@ -6,13 +6,16 @@
 ![Status](https://img.shields.io/badge/status-alpha-darkred)
 
 
+
+
 ![Latest Release](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/-/badges/release.svg?order_by=release_at&key_text=latest+release)
 ![Pipeline Status](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/CICD/pipeline.svg?key_text=current+pipeline&key_width=100)
 ![Test Coverage](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/coverage.svg?job=coverage&key_text=test+coverage&key_width=90)
 
-
-
-
+![Open Issues](https://img.shields.io/badge/dynamic/json?color=blue&label=Open%20Issues&query=open_issues_count&url=https%3A%2F%2Fgitlab.rlp.net%2Fapi%2Fv4%2Fprojects%2F46274%3Fprivate_token%3D37nDy_asRnRCyh9BxnuB)
+![Forks Count](https://img.shields.io/badge/dynamic/json?color=blue&label=Forks&query=forks_count&url=https%3A%2F%2Fgitlab.rlp.net%2Fapi%2Fv4%2Fprojects%2F46274%3Fprivate_token%3D37nDy_asRnRCyh9BxnuB)
+![Merge Requests](https://img.shields.io/badge/dynamic/json?color=blue&label=Open%20Merge%20Requests&query=$.length&url=https%3A%2F%2Fgitlab.rlp.net%2Fapi%2Fv4%2Fprojects%2F46274%2Fmerge_requests%3Fstate%3Dopened%26private_token%3D37nDy_asRnRCyh9BxnuB)
+![Branches Count](https://img.shields.io/badge/dynamic/json?color=blue&label=Branches&query=$.length&url=https%3A%2F%2Fgitlab.rlp.net%2Fapi%2Fv4%2Fprojects%2F46274%2Frepository%2Fbranches%3Fprivate_token%3D37nDy_asRnRCyh9BxnuB)
 🌟 **Discover, Build, Play, Share** - A community-driven platform where gaming dreams become reality! 🌟
 
 ![Game Hub Banner](./hubworldb.png)
