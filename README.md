@@ -16,6 +16,7 @@
 ![Forks Count](https://img.shields.io/badge/dynamic/json?color=blue&label=Forks&query=forks_count&url=https%3A%2F%2Fgitlab.rlp.net%2Fapi%2Fv4%2Fprojects%2F46274%3Fprivate_token%3D37nDy_asRnRCyh9BxnuB)
 ![Merge Requests](https://img.shields.io/badge/dynamic/json?color=blue&label=Open%20Merge%20Requests&query=$.length&url=https%3A%2F%2Fgitlab.rlp.net%2Fapi%2Fv4%2Fprojects%2F46274%2Fmerge_requests%3Fstate%3Dopened%26private_token%3D37nDy_asRnRCyh9BxnuB)
 ![Branches Count](https://img.shields.io/badge/dynamic/json?color=blue&label=Branches&query=$.length&url=https%3A%2F%2Fgitlab.rlp.net%2Fapi%2Fv4%2Fprojects%2F46274%2Frepository%2Fbranches%3Fprivate_token%3D37nDy_asRnRCyh9BxnuB)
+
 🌟 **Discover, Build, Play, Share** - A community-driven platform where gaming dreams become reality! 🌟
 
 ![Game Hub Banner](./hubworldb.png)
