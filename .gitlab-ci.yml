@@ -61,7 +61,7 @@ get-unity-version:
     - *unity_before_script
     - *cache
     - *license
-    - *unity_after_script
+      #- *unity_after_script
 
 #.test: &test
 #  stage: build_and_test
