@@ -6,12 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-<<<<<<< Updated upstream
-=======
-    path: Assets/Scenes/float/float.unity
-    guid: fc896f9a777cbf2408738369297ab2cf
-  - enabled: 1
->>>>>>> Stashed changes
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
@@ -23,9 +17,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/CoreLevels/testScene.unity
     guid: 7e7f0f481f5b08742a6af0d93e60ed30
-  - enabled: 1
-    path: Assets/Scenes/floattest/floattest.unity
-    guid: 51304d74d9195af41ba73ecf38ea925f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
