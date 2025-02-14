@@ -6,17 +6,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-[InitializeOnLoad]
 public class SceneLoaderWindow : EditorWindow
 {
     private static List<SceneTemplateAsset> sceneTemplates = new List<SceneTemplateAsset>();
     private static readonly string baseSavePath = "Assets/Scenes/";
     private static string projectName = string.Empty;
 
-    static SceneLoaderWindow()
-    {
-        EditorApplication.delayCall += ShowWindowOnLoad;
-    }
+    
 
     [MenuItem("Tools/Level Creator")]
     public static void ShowWindow()
@@ -97,8 +93,8 @@ public class SceneLoaderWindow : EditorWindow
             GUILayout.FlexibleSpace();
             GUILayout.EndHorizontal();
             GUILayout.Space(10);
-            
         }
+
         // Add back button
         GUILayout.BeginHorizontal();
         GUILayout.FlexibleSpace();
@@ -118,7 +114,7 @@ public class SceneLoaderWindow : EditorWindow
         // Load the SampleScene
         EditorSceneManager.OpenScene("Assets/Scenes/SampleScene.unity");
     }
-    
+
     private void InstantiateSceneTemplate(SceneTemplateAsset template)
     {
         if (template == null)
@@ -131,7 +127,7 @@ public class SceneLoaderWindow : EditorWindow
             Debug.LogWarning("Cannot create a new scene while the game is running.");
             return;
         }
-        
+
         string sceneFolder = CreateUniqueSceneFolder(projectName);
         string scenePath = Path.Combine(sceneFolder, $"{projectName}.unity");  // Use projectName as scene name
 
@@ -142,11 +138,11 @@ public class SceneLoaderWindow : EditorWindow
         // Save the scene inside its dedicated folder
         EditorSceneManager.SaveScene(instantiatedScene, scenePath);
         AssetDatabase.Refresh();
-        
-        //Add the scene to the build settings
+
+        // Add the scene to the build settings
         AddSceneToBuildSettings(scenePath);
     }
-    
+
     private void AddSceneToBuildSettings(string scenePath)
     {
         var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
@@ -157,6 +153,7 @@ public class SceneLoaderWindow : EditorWindow
             Debug.Log($"Added {scenePath} to build settings.");
         }
     }
+
     private string CreateUniqueSceneFolder(string projectName)
     {
         EnsureBaseSavePathExists();
