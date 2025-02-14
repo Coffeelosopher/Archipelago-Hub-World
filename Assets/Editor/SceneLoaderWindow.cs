@@ -112,7 +112,7 @@ public class SceneLoaderWindow : EditorWindow
         EditorSceneManager.SaveOpenScenes();
 
         // Load the SampleScene
-        EditorSceneManager.OpenScene("Assets/Scenes/SampleScene.unity");
+        EditorSceneManager.OpenScene("Assets/Scenes/Hub/Scenes/SampleScene.unity");
     }
 
     private void InstantiateSceneTemplate(SceneTemplateAsset template)

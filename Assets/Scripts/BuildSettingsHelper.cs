@@ -1,4 +1,5 @@
-﻿using UnityEditor;
+﻿#if UNITY_EDITOR
+using UnityEditor;
 using UnityEngine;
 
 [InitializeOnLoad]
@@ -25,3 +26,4 @@ public class BuildSettingsHelper
         Debug.Log("All scenes from 'Assets/Scenes' have been added to the build settings.");
     }
 }
+#endif
