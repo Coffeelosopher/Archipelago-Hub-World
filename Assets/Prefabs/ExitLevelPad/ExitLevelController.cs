@@ -8,13 +8,15 @@ using UnityEditor;
 
 public class ExitLevelEditor : MonoBehaviour
 {
-    private string sceneToLoad = "Scenes/Hub/Scenes/SampleScene";
-
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player")) 
         {
-            SceneManager.LoadScene(sceneToLoad);
+            SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene().name);
+            SceneManager.LoadSceneAsync("Scenes/Hub/Scenes/SampleScene", LoadSceneMode.Additive).completed += (op) =>
+            {
+                SceneManager.SetActiveScene(SceneManager.GetSceneByName("Scenes/Hub/Scenes/SampleScene"));
+            };
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }

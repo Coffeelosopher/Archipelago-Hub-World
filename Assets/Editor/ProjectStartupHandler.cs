@@ -32,7 +32,6 @@ public static class ProjectStartupHandler
                 Debug.Log("Opening main scene: " + mainScenePath);
                 EditorSceneManager.OpenScene(mainScenePath);
                 EditorSceneManager.OpenScene("Assets/UI/Menu/Scenes/Menu.unity", OpenSceneMode.Additive);
-                //EditorSceneManager.OpenScene("Assets/Scenes/Hub/Scenes/SampleScene.unity", OpenSceneMode.Additive);
             }
         }
     }
