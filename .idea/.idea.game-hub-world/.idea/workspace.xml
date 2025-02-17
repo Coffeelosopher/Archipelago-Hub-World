@@ -6,8 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="Fixed ProjectStartupHandler.cs">
       <change beforePath="$PROJECT_DIR$/Assets/Editor/ProjectStartupHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Editor/ProjectStartupHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scenes/SampleScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Hub/Scenes/SampleScene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/asdf.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/asdf/Untitled.unity" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/asdf/Untitled.unity.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ShaderGraphSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ShaderGraphSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -103,6 +106,7 @@
       <workItem from="1739288487093" duration="572000" />
       <workItem from="1739797225497" duration="782000" />
       <workItem from="1739799236817" duration="324000" />
+      <workItem from="1739799915443" duration="441000" />
     </task>
     <task id="LOCAL-00001" summary="Fixed ProjectStartupHandler.cs">
       <option name="closed" value="true" />
