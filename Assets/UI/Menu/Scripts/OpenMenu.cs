@@ -30,6 +30,7 @@ public class MenuManager : MonoBehaviour
         // Listen for ESC key in any scene
         if (Input.GetKeyDown(KeyCode.Escape))
         {
+            // Change displayed Text on button accoding to current scene
             if (SceneManager.GetActiveScene().name == "SampleScene")
             {
                 hubButtonText.text = "Respawn";
@@ -44,6 +45,10 @@ public class MenuManager : MonoBehaviour
         }
     }
 
+    
+    /// <summary>
+    /// Toggles the visibility of the menu canvas and pauses or resumes the game.
+    /// </summary>
     public void ToggleMenu()
     {
         menuCanvas.SetActive(!menuCanvas.activeSelf);

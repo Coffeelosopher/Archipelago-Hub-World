@@ -1,25 +1,27 @@
 using UnityEditor;
 using UnityEditor.SceneManagement;
-using UnityEngine;
 
-/// <summary>
-/// Handles project startup events in the Unity Editor.
-/// </summary>
-[InitializeOnLoad]
-public static class ProjectStartupHandler
+namespace Editor
 {
-    static ProjectStartupHandler()
-    {
-        EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
-    }
-
     /// <summary>
-    /// Called when the play mode state changes. Opens the main scene if the default scene is active.
+    /// Handles project startup events in the Unity Editor.
     /// </summary>
-    private static void OnPlayModeStateChanged(PlayModeStateChange state)
+    [InitializeOnLoad]
+    public static class ProjectStartupHandler
     {
-        if (state == PlayModeStateChange.EnteredPlayMode)
+        static ProjectStartupHandler()
         {
+            EditorApplication.update += OnProjectLoad;
+        }
+
+        /// <summary>
+        /// Called when the project is loaded. Opens the main scene if the default scene is active.
+        /// </summary>
+        private static void OnProjectLoad()
+        {
+            // Run only once when Unity finishes initializing
+            EditorApplication.update -= OnProjectLoad;
+
             // Check if the active scene is the default empty scene
             if (IsDefaultSceneActive())
             {
@@ -31,33 +33,33 @@ public static class ProjectStartupHandler
                 }
             }
         }
-    }
 
-    /// <summary>
-    /// Checks if the active scene is the default empty scene.
-    /// </summary>
-    /// <returns>True if the active scene is the default empty scene, otherwise false.</returns>
-    private static bool IsDefaultSceneActive()
-    {
-        // Default scenes have no saved path or are named "Untitled"
-        return string.IsNullOrEmpty(EditorSceneManager.GetActiveScene().path)
-               || EditorSceneManager.GetActiveScene().name.StartsWith("Untitled");
-    }
-
-    /// <summary>
-    /// Gets the path of the main scene from the build settings.
-    /// </summary>
-    /// <returns>The path of the main scene if found, otherwise null.</returns>
-    private static string GetMainScenePath()
-    {
-        // Fetch the first enabled scene in build settings
-        foreach (EditorBuildSettingsScene scene in EditorBuildSettings.scenes)
+        /// <summary>
+        /// Checks if the active scene is the default empty scene.
+        /// </summary>
+        /// <returns>True if the active scene is the default empty scene, otherwise false.</returns>
+        private static bool IsDefaultSceneActive()
         {
-            if (scene.enabled && !string.IsNullOrEmpty(scene.path))
-            {
-                return scene.path;
-            }
+            // Default scenes have no saved path or are named "Untitled"
+            return string.IsNullOrEmpty(EditorSceneManager.GetActiveScene().path) 
+                   || EditorSceneManager.GetActiveScene().name.StartsWith("Untitled");
         }
-        return null;
+
+        /// <summary>
+        /// Gets the path of the main scene from the build settings.
+        /// </summary>
+        /// <returns>The path of the main scene if found, otherwise null.</returns>
+        private static string GetMainScenePath()
+        {
+            // Fetch the first enabled scene in build settings
+            foreach (EditorBuildSettingsScene scene in EditorBuildSettings.scenes)
+            {
+                if (scene.enabled && !string.IsNullOrEmpty(scene.path))
+                {
+                    return scene.path;
+                }
+            }
+            return null;
+        }
     }
 }
