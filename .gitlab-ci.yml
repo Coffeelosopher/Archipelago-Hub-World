@@ -177,7 +177,7 @@ get-unity-version:
   stage: build_and_test
   <<: *unity_defaults
   script:
-    - chmod +x ./ci/build.sh && xvfb-run --auto-servernum --server-args='-screen 0 640x480x2' bash ./ci/build.sh
+    - chmod +x ./ci/build.sh && xvfb-run --auto-servernum --server-args='-screen 0 640x480x24' bash ./ci/build.sh
   artifacts:
     paths:
       - $UNITY_DIR/Builds/
