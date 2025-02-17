@@ -15,7 +15,8 @@ public class BuildSettingsHelper
         // Refresh the AssetDatabase to ensure all assets are imported
         AssetDatabase.Refresh();
 
-        string[] guids = AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes", "Assets/CoreLevels", "Assets/UI"});
+        string[] guids =
+            AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes", "Assets/CoreLevels", "Assets/UI" });
         Debug.Log("Found " + guids.Length + " scenes in 'Assets/Scenes' and 'Assets/CoreLevels'.");
 
         EditorBuildSettingsScene[] scenes = new EditorBuildSettingsScene[guids.Length];

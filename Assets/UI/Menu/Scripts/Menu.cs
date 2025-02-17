@@ -1,4 +1,4 @@
-using Unity.VisualScripting;
+//#if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -21,10 +21,12 @@ public class Menu : MonoBehaviour
     {
         Application.Quit();
 
+        #if UNITY_EDITOR
         if (UnityEditor.EditorApplication.isPlaying)
         {
             UnityEditor.EditorApplication.isPlaying = false;
         }
+        #endif
     }
     
     public void onPlayButton()
@@ -34,5 +36,5 @@ public class Menu : MonoBehaviour
         Cursor.visible = false;
         Time.timeScale = 1;
     }
-    
 }
+//#endif
