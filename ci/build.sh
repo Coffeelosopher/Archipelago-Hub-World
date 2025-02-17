@@ -3,6 +3,7 @@
 set -euo pipefail
 BUILD_NAME="MANUALDRAGON"
 BUILD_TARGET=StandaloneWindows64
+UNITY_EXECUTABLE=/home/runner/Unity/Hub/Editor/6000.0.37f1/Editor/Unity
 echo "Building for $BUILD_TARGET"
 UNITY_DIR=.
 export BUILD_PATH=$UNITY_DIR/Builds/$BUILD_TARGET/
