@@ -40,9 +40,9 @@ get-unity-version:
     - job: get-unity-version
       artifacts: true
 
-        #.unity_after_script: &unity_after_script
-        #  after_script:
-        #    - chmod +x ./ci/return_license.sh && xvfb-run --auto-servernum --server-args='-screen 0 640x480x24' bash ./ci/return_license.sh
+.unity_after_script: &unity_after_script
+  after_script:
+    - chmod +x ./ci/return_license.sh && bash ./ci/return_license.sh
 
 .cache: &cache
   cache:
