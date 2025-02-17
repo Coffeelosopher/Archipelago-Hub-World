@@ -38,7 +38,14 @@ public class PortalController : MonoBehaviour
             if (timeInside >= 1f)
             {
                 if (!string.IsNullOrEmpty(targetScene))
-                    SceneManager.LoadScene(targetScene);
+                {
+                    SceneManager.UnloadSceneAsync("Assets/Scenes/Hub/Scenes/SampleScene");
+                    SceneManager.LoadSceneAsync(targetScene, LoadSceneMode.Additive).completed +=
+                        (op) =>
+                        {
+                            SceneManager.SetActiveScene(SceneManager.GetSceneByName(targetScene));
+                        };
+                }
                 else
                     Debug.LogError("Target scene not set!");
                 yield break;

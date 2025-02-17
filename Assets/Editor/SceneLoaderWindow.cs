@@ -12,8 +12,6 @@ public class SceneLoaderWindow : EditorWindow
     private static readonly string baseSavePath = "Assets/Scenes/";
     private static string projectName = string.Empty;
 
-    
-
     [MenuItem("Tools/Level Creator")]
     public static void ShowWindow()
     {
@@ -112,7 +110,8 @@ public class SceneLoaderWindow : EditorWindow
         EditorSceneManager.SaveOpenScenes();
 
         // Load the SampleScene
-        EditorSceneManager.OpenScene("Assets/Scenes/Hub/Scenes/SampleScene.unity");
+        EditorSceneManager.OpenScene("Scenes/Hub/Scenes/SampleScene.unity");
+        //EditorSceneManager.OpenScene("Assets/UI/Menu/Scenes/MenuScene", OpenSceneMode.Additive);
     }
 
     private void InstantiateSceneTemplate(SceneTemplateAsset template)

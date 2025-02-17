@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/vcs.xml" afterDir="false" />
+    <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="Fixed ProjectStartupHandler.cs">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Editor/ProjectStartupHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Editor/ProjectStartupHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/ExitLevelPad/ExitLevelController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/ExitLevelPad/ExitLevelController.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -16,6 +16,10 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Packages/packages-lock.json" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/e6aa588f9882420485fca490ded58a721dee00/e3/1f458671/GameObject.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
@@ -97,7 +101,19 @@
       <workItem from="1739274752852" duration="2761000" />
       <workItem from="1739284899235" duration="1978000" />
       <workItem from="1739288487093" duration="572000" />
+      <workItem from="1739797225497" duration="782000" />
+      <workItem from="1739799236817" duration="324000" />
+      <workItem from="1739799915443" duration="441000" />
     </task>
+    <task id="LOCAL-00001" summary="Fixed ProjectStartupHandler.cs">
+      <option name="closed" value="true" />
+      <created>1739795900151</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1739795900151</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -113,5 +129,7 @@
   <component name="UnityUnitTestConfiguration" currentTestLauncher="Both" />
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+    <MESSAGE value="Fixed ProjectStartupHandler.cs" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed ProjectStartupHandler.cs" />
   </component>
 </project>
