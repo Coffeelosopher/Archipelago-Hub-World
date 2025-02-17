@@ -26,10 +26,12 @@ public static class ProjectStartupHandler
         if (IsDefaultSceneActive())
         {
             // Open the main scene
-            string mainScenePath = GetMainScenePath();
+            string mainScenePath = GetMainScenePath(); 
             if (!string.IsNullOrEmpty(mainScenePath))
             {
                 EditorSceneManager.OpenScene(mainScenePath);
+                EditorSceneManager.OpenScene(SceneManager.GetSceneByName("Assets/UI/Menu/Scenes/Menu").path, OpenSceneMode.Additive);
+                EditorSceneManager.OpenScene(SceneManager.GetSceneByName("Assets/Scenes/Hub/Scenes/SampleScene").path, OpenSceneMode.Additive);
             }
         }
     }

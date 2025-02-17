@@ -12,7 +12,7 @@ public class BuildSettingsHelper
 
     public static void AddAllScenesToBuildSettings()
     {
-        string[] guids = AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes", "Assets/CoreLevels" });
+        string[] guids = AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes", "Assets/CoreLevels", "Assets/UI" });
 
         EditorBuildSettingsScene[] scenes = new EditorBuildSettingsScene[guids.Length];
 

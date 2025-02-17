@@ -12,8 +12,6 @@ public class SceneLoaderWindow : EditorWindow
     private static readonly string baseSavePath = "Assets/Scenes/";
     private static string projectName = string.Empty;
 
-    
-
     [MenuItem("Tools/Level Creator")]
     public static void ShowWindow()
     {
