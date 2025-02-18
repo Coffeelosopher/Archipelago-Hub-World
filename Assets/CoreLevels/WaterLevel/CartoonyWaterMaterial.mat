@@ -142,9 +142,9 @@ Material:
     - _SrcBlendAlpha: 1
     - _Surface: 0
     - _UVSec: 0
-    - _WaveAmplitude: 0.2
-    - _WaveFrequency: 2
-    - _WaveSpeed: 2
+    - _WaveAmplitude: 1
+    - _WaveFrequency: 1
+    - _WaveSpeed: 1
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
