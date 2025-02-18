@@ -4,9 +4,9 @@ source ./scripts/local_find_unity.sh
 
 set -x
 
-export BUILD_NAME=${BUILD_NAME:-"TopDragonCrasher"}
+export BUILD_NAME=${BUILD_NAME:-"LOCAL_CI_DEBUG_BUILD"}
 
-#BUILD_TARGET=StandaloneLinux64 ./ci/build.sh
-#BUILD_TARGET=StandaloneOSX ./ci/build.sh
+BUILD_TARGET=StandaloneLinux64 ./ci/build.sh
 BUILD_TARGET=StandaloneWindows64 ./ci/build.sh
+#BUILD_TARGET=StandaloneOSX ./ci/build.sh
 #BUILD_TARGET=WebGL ./ci/build.sh
