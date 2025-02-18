@@ -5,7 +5,7 @@ stages:
   - deploy
 
 variables:
-  BUILD_NAME: ExampleProjectName
+  BUILD_NAME: Hub_World
   IMAGE: unityci/editor # https://hub.docker.com/r/unityci/editor
   IMAGE_VERSION: 3 # This will automatically use latest v3.x.x, see https://github.com/game-ci/docker/releases
   UNITY_DIR: $CI_PROJECT_DIR # this needs to be an absolute path. Defaults to the root of your tree.
