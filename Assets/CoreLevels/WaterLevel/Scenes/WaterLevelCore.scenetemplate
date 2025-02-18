@@ -33,6 +33,10 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 2100000, guid: 21627a4a2f09e6b47b070bcb9dbc83ca, type: 2}
     instantiationMode: 0
+  - dependency: {fileID: 2100000, guid: c271844e77fc28542b0b7dadf1eaa8ab, type: 2}
+    instantiationMode: 0
+  - dependency: {fileID: 2100000, guid: 310587881a81dc24e9169b7d4452bd09, type: 2}
+    instantiationMode: 0
   - dependency: {fileID: 7135430086373341786, guid: 7543a9a67f815fa4f859f441666ae588, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}

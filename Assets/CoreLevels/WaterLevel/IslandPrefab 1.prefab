@@ -137,7 +137,7 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
-  textureWidth: 256
+  textureWidth: 5
 --- !u!23 &5449096843741313802
 MeshRenderer:
   m_ObjectHideFlags: 0
