@@ -1,6 +1,7 @@
 stages:
   - prepare
-  - build_and_test
+  - build
+  - test
   - deploy
 
 # If you are looking for a place where to add 'UNITY_LICENSE_FILE' and other secrets, please visit your project's gitlab page:
@@ -64,7 +65,7 @@ get-unity-version:
       #- *unity_after_script
 
 .test: &test
-  stage: build_and_test
+  stage: test
   <<: *unity_defaults
   script:
     - chmod +x ./ci/test.sh && ./ci/test.sh
@@ -174,7 +175,7 @@ test-editmode:
       #    TESTING_TYPE: JUNIT
 
 .build: &build
-  stage: build_and_test
+  stage: build
   <<: *unity_defaults
   script:
     - chmod +x ./ci/build.sh && xvfb-run --auto-servernum --server-args='-screen 0 640x480x24' bash ./ci/build.sh
