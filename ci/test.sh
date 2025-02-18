@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-echo "Testing for $TEST_PLATFORM, Unit Type: $TEST_TYPE "
+echo "Testing for $TEST_PLATFORM, Unit Type: $TESTING_TYPE "
 UNITY_DIR=.
 
 CODE_COVERAGE_PACKAGE="com.unity.testtools.codecoverage"
