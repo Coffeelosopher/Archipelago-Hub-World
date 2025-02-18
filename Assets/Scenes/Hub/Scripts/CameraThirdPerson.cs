@@ -3,8 +3,16 @@ using UnityEngine;
 public class CameraFollower : MonoBehaviour
 {
     public Transform target;
-    public float distance = 10f;
+    
+    [Tooltip("The distance from the target")]
+    public float distance = 6f;
+    
+    [Tooltip("The height above the target")]
     public float height = 0.2f;
+    
+    [Tooltip("Field of view of the camera")]
+    public float fieldOfView = 70f;
+    
     public float smoothSpeed = 0.125f;
     public float rotationSpeed = 5f;
 
@@ -15,6 +23,13 @@ public class CameraFollower : MonoBehaviour
 
     void Start()
     {
+        // Lock and hide the cursor
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        // Set the field of view of the camera
+        Camera.main.fieldOfView = fieldOfView;
+        
         offset = new Vector3(0, height, -distance);
     }
 
@@ -22,6 +37,7 @@ public class CameraFollower : MonoBehaviour
     {
         if (Input.GetMouseButton(1))
         {
+            // Get mouse input
             float mouseX = Input.GetAxis("Mouse X") * rotationSpeed;
             float mouseY = -Input.GetAxis("Mouse Y") * rotationSpeed;
 
