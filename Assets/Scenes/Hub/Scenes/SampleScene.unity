@@ -284,6 +284,7 @@ GameObject:
   m_Component:
   - component: {fileID: 389610794}
   - component: {fileID: 389610795}
+  - component: {fileID: 389610796}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -321,6 +322,18 @@ MonoBehaviour:
   portalPrefab: {fileID: 5212287679650241267, guid: 2868ec3acfff7ce40bdbb1d35a2bc888, type: 3}
   startingPosition: {x: 20, y: 4, z: -20}
   textPrefab: {fileID: 5013085511156293903, guid: ac82b27983414054ba0d6aebfc072e88, type: 3}
+--- !u!114 &389610796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389610793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc98dd2e81b021f43923807d6e2617d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &578256651
 PrefabInstance:
   m_ObjectHideFlags: 0

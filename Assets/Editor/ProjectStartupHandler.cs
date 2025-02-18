@@ -1,6 +1,8 @@
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Handles project startup events in the Unity Editor.
@@ -10,25 +12,27 @@ public static class ProjectStartupHandler
 {
     static ProjectStartupHandler()
     {
-        EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
+        EditorApplication.update += OnProjectLoad;
     }
 
     /// <summary>
-    /// Called when the play mode state changes. Opens the main scene if the default scene is active.
+    /// Called when the project is loaded. Opens the main scene if the default scene is active.
     /// </summary>
-    private static void OnPlayModeStateChanged(PlayModeStateChange state)
+    private static void OnProjectLoad()
     {
-        if (state == PlayModeStateChange.EnteredPlayMode)
+        // Run only once when Unity finishes initializing
+        EditorApplication.update -= OnProjectLoad;
+
+        // Check if the active scene is the default empty scene
+        if (IsDefaultSceneActive())
         {
-            // Check if the active scene is the default empty scene
-            if (IsDefaultSceneActive())
+            // Open the main scene
+            string mainScenePath = GetMainScenePath(); 
+            if (!string.IsNullOrEmpty(mainScenePath))
             {
-                // Open the main scene
-                string mainScenePath = GetMainScenePath();
-                if (!string.IsNullOrEmpty(mainScenePath))
-                {
-                    EditorSceneManager.OpenScene(mainScenePath);
-                }
+                Debug.Log("Opening main scene: " + mainScenePath);
+                EditorSceneManager.OpenScene(mainScenePath);
+                EditorSceneManager.OpenScene("Assets/UI/Menu/Scenes/Menu.unity", OpenSceneMode.Additive);
             }
         }
     }
@@ -40,7 +44,7 @@ public static class ProjectStartupHandler
     private static bool IsDefaultSceneActive()
     {
         // Default scenes have no saved path or are named "Untitled"
-        return string.IsNullOrEmpty(EditorSceneManager.GetActiveScene().path)
+        return string.IsNullOrEmpty(EditorSceneManager.GetActiveScene().path) 
                || EditorSceneManager.GetActiveScene().name.StartsWith("Untitled");
     }
 
@@ -61,3 +65,4 @@ public static class ProjectStartupHandler
         return null;
     }
 }
+#endif

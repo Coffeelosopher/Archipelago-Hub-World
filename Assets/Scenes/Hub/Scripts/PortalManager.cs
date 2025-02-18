@@ -38,7 +38,7 @@ public class PortalManager : MonoBehaviour
             }
         }
 
-        string currentScene = SceneManager.GetActiveScene().name;
+        string currentScene = SceneManager.GetSceneByName("Scenes/Hub/Scenes/SampleScene").name;
         scenes.Remove(currentScene);
 
         Vector3 currentPosition = startingPosition;
