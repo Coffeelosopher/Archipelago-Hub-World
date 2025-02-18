@@ -8,8 +8,7 @@ public class BuildOrderHelper
 {
     // Update this path to your main scene's location
     private const string MainScenePath = "Assets/Scenes/Hub/Scenes/SampleScene.unity";
-
-    [MenuItem("Tools/Ensure Main Scene at Index 0")]
+    
     public static void EnsureMainSceneAtIndexZero()
     {
         List<EditorBuildSettingsScene> scenes = EditorBuildSettings.scenes.ToList();
