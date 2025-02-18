@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 set -euo pipefail
-source ~/.bashrc
+#source ~/.bashrc
 BUILD_NAME="DevTest"
 UNITY_EXECUTABLE=/home/runner/Unity/Hub/Editor/6000.0.37f1/Editor/Unity
 echo "Building for $BUILD_TARGET"
