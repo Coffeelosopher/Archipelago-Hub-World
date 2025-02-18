@@ -63,32 +63,32 @@ get-unity-version:
     - *license
       #- *unity_after_script
 
-#.test: &test
-#  stage: build_and_test
-#  <<: *unity_defaults
-#  script:
-#    - chmod +x ./ci/test.sh && ./ci/test.sh
-#  artifacts:
-#    when: always
-#    expire_in: 2 weeks
-#  # https://gitlab.com/gableroux/unity3d-gitlab-ci-example/-/issues/83
-#  # you may need to remove or replace these to fit your need if you are using your own runners
-#  tags:
-#    - gitlab-org
-#  coverage: /<Linecoverage>(.*?)</Linecoverage>/
+.test: &test
+  stage: build_and_test
+  <<: *unity_defaults
+  script:
+    - chmod +x ./ci/test.sh && ./ci/test.sh
+  artifacts:
+    when: always
+    expire_in: 2 weeks
+  # https://gitlab.com/gableroux/unity3d-gitlab-ci-example/-/issues/83
+  # you may need to remove or replace these to fit your need if you are using your own runners
+  tags:
+    - gitlab-org
+  coverage: /<Linecoverage>(.*?)</Linecoverage>/
 
-# Tests without junit reporting results in GitLab
-#test-playmode:
-#  <<: *test
-#  variables:
-#    TEST_PLATFORM: playmode
-#    TESTING_TYPE: NUNIT
-#
-#test-editmode:
-#  <<: *test
-#  variables:
-#    TEST_PLATFORM: editmode
-#    TESTING_TYPE: NUNIT
+ Tests without junit reporting results in GitLab
+test-playmode:
+  <<: *test
+  variables:
+    TEST_PLATFORM: playmode
+    TESTING_TYPE: NUNIT
+
+test-editmode:
+  <<: *test
+  variables:
+    TEST_PLATFORM: editmode
+    TESTING_TYPE: NUNIT
 
 # uncomment the following blocks if you'd like to have junit reporting unity test results in gitlab
 # We currently have the following issue which prevents it from working right now, but you can give
