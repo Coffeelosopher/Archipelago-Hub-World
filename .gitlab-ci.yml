@@ -1,7 +1,7 @@
 stages:
   - prepare
-  #- build
   - test
+  #- build
   - deploy
 
 variables:
@@ -131,36 +131,37 @@ test-editmode:
 #    TEST_PLATFORM: editmode
 #    TESTING_TYPE: JUNIT
 
-.build: &build
-  stage: build
-  <<: *unity_defaults
-  script:
-    - chmod +x ./ci/build.sh && xvfb-run --auto-servernum --server-args='-screen 0 640x480x24' bash ./ci/build.sh
-  artifacts:
-    paths:
-      - $UNITY_DIR/Builds/
-  # https://gitlab.com/gableroux/unity3d-gitlab-ci-example/-/issues/83
-  # you may need to remove or replace these to fit your need if you are using your own runners
-  tags:
-    - gitlab-org
-
-build-StandaloneLinux64:
-  <<: *build
-  variables:
-    BUILD_TARGET: StandaloneLinux64
-
-#build-StandaloneLinux64-il2cpp:
+#.build: &build
+#  stage: build
+#  <<: *unity_defaults
+#  script:
+#    - chmod +x ./ci/build.sh && xvfb-run --auto-servernum --server-args='-screen 0 640x480x24' bash ./ci/build.sh
+#  artifacts:
+#    paths:
+#      - $UNITY_DIR/Builds/
+#  # https://gitlab.com/gableroux/unity3d-gitlab-ci-example/-/issues/83
+#  # you may need to remove or replace these to fit your need if you are using your own runners
+#  tags:
+#    - gitlab-org
+#
+#build-StandaloneLinux64:
 #  <<: *build
-#  image: $IMAGE:$UNITY_VERSION-linux-il2cpp-$IMAGE_VERSION
 #  variables:
 #    BUILD_TARGET: StandaloneLinux64
-#    SCRIPTING_BACKEND: IL2CPP
-
-build-StandaloneWindows64:
-  <<: *build
-  image: $IMAGE:$UNITY_VERSION-windows-mono-$IMAGE_VERSION
-  variables:
-    BUILD_TARGET: StandaloneWindows64
+#
+#
+#build-StandaloneWindows64:
+#  <<: *build
+#  image: $IMAGE:$UNITY_VERSION-windows-mono-$IMAGE_VERSION
+#  variables:
+#    BUILD_TARGET: StandaloneWindows64
+#
+##build-StandaloneLinux64-il2cpp:
+##  <<: *build
+##  image: $IMAGE:$UNITY_VERSION-linux-il2cpp-$IMAGE_VERSION
+##  variables:
+##    BUILD_TARGET: StandaloneLinux64
+##    SCRIPTING_BACKEND: IL2CPP
 
 pages:
   image: alpine:latest
