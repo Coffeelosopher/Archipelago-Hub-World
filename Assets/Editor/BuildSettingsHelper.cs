@@ -30,6 +30,8 @@ public class BuildSettingsHelper
 
         EditorBuildSettings.scenes = scenes;
         Debug.Log("All scenes have been added to the build settings.");
+        
+        BuildOrderHelper.EnsureMainSceneAtIndexZero();
     }
 }
 #endif
