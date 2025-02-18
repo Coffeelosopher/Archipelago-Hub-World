@@ -15,6 +15,9 @@ public class CameraFirstPerson : MonoBehaviour
     [Tooltip("Field of view of the camera")]
     public float fieldOfView = 70f;
 
+    [Tooltip("Height of the camera from the players center")]
+    public float cameraHeight = 1.0f;
+
     [Header("Camera Constraints")]
     [Tooltip("Minimum vertical angle the camera can look")]
     public float minVerticalAngle = -90f;
@@ -55,6 +58,8 @@ public class CameraFirstPerson : MonoBehaviour
         transform.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
 
         transform.position = player.position;
+        // Moves camera up to head level
+        transform.position += Vector3.up * cameraHeight;
 
         // Rotate the player body horizontally (left and right)
         player.Rotate(Vector3.up * mouseX);
