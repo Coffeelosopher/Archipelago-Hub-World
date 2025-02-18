@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/float123/float123.unity
+    guid: 75e2da94b399ebd4b9c3f14f94297097
+  - enabled: 1
     path: Assets/Scenes/Hub/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
