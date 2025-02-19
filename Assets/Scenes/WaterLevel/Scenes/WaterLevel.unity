@@ -8,8 +8,8 @@ OcclusionCullingSettings:
     smallestOccluder: 5
     smallestHole: 0.25
     backfaceThreshold: 100
-  m_SceneGUID: 00000000000000000000000000000000
-  m_OcclusionCullingData: {fileID: 0}
+  m_SceneGUID: 5425228901f04644099c6669e32be5ef
+  m_OcclusionCullingData: {fileID: 36300000, guid: d4d28cb2425d51c4591d807e91bb6bc6, type: 2}
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
@@ -138,7 +138,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2
   m_IsActive: 1
 --- !u!64 &89711214
 MeshCollider:
@@ -352,10 +352,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: ExitLevel
       objectReference: {fileID: 0}
+    - target: {fileID: 7027166173697465602, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 18
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7027166173697465602, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1107330891}
   m_SourcePrefab: {fileID: 100100000, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
 --- !u!1001 &461276996
 PrefabInstance:
@@ -582,6 +589,25 @@ MonoBehaviour:
   height: 0.2
   smoothSpeed: 1
   rotationSpeed: 5
+--- !u!1 &1107330885 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7027166173697465602, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
+  m_PrefabInstance: {fileID: 346073473}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1107330891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107330885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71caf5ee31b86a44bf2e945a0019c3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_NearDistance: 20
+  m_FarDistance: 30
 --- !u!1 &1231909192
 GameObject:
   m_ObjectHideFlags: 0
@@ -715,6 +741,7 @@ GameObject:
   - component: {fileID: 1296503899}
   - component: {fileID: 1296503898}
   - component: {fileID: 1296503901}
+  - component: {fileID: 1296503902}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -804,6 +831,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.40722656, z: 1}
   m_Center: {x: 0, y: 0.12440491, z: 0}
+--- !u!114 &1296503902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296503897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46c422267c4d81c4c8e69272a18bf008, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ProximityTarget: {fileID: 1296503900}
+  m_TickFrequency: 0.5
 --- !u!1 &1494075795
 GameObject:
   m_ObjectHideFlags: 0
