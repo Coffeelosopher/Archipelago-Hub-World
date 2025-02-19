@@ -25,10 +25,16 @@ public class CameraThirdPerson : MonoBehaviour
 
     private Vector3 offset;
     private float currentAngleX = 0f;
-    private float currentAngleY = 30f;
+    private float currentAngleY = 10f;
 
     void Start()
     {
+        if (target == null)
+        {
+            Debug.LogWarning("No target selected for camera!");
+            return;
+        }
+        
         // Hide the cursor
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -37,6 +43,7 @@ public class CameraThirdPerson : MonoBehaviour
         Camera.main.fieldOfView = fieldOfView;
         
         offset = new Vector3(0, 0, -distance);
+        UpdateCameraPosition();
     }
 
     void Update()
@@ -69,5 +76,16 @@ public class CameraThirdPerson : MonoBehaviour
         // Update all inspector values
         offset = new Vector3(0, 0, -distance);
         Camera.main.fieldOfView = fieldOfView;
+    }
+    
+    private void UpdateCameraPosition()
+    {
+        // Set rotation and position of the camera
+        Quaternion rotation = Quaternion.Euler(currentAngleY, currentAngleX, 0);
+        Vector3 desiredPosition = target.position + rotation * offset;
+
+        // Apply the desired position and rotation to the camera
+        transform.position = desiredPosition;
+        transform.LookAt(target);
     }
 }
