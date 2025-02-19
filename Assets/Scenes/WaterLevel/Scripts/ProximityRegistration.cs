@@ -63,7 +63,7 @@ namespace WizardsCode.Optimization
             FarDistanceSqr = m_FarDistance * m_FarDistance;
 
             //OPTIMIZATION: make the ProximityActivationManager a singleton
-            ProximityActivationManager manager = GameObject.FindObjectOfType<ProximityActivationManager>();
+            ProximityActivationManager manager = GameObject.FindFirstObjectByType<ProximityActivationManager>();
             manager.Add(this);
         }
     }
