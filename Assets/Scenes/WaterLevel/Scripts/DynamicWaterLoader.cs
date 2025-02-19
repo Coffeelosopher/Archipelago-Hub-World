@@ -20,7 +20,6 @@ public class DynamicWaterLoader : MonoBehaviour
 
     void Update()
     {
-        Debug.Log("Player position: " + player.position);
         Vector2Int playerChunk = GetChunkCoordinate(player.position);
         if (playerChunk != currentPlayerChunk)
         {
