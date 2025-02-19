@@ -5,9 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/WaterLevel/Prefabs/IslandPrefab 1.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/WaterLevel/Prefabs/IslandPrefab 1.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/WaterLevel/Scenes/WaterLevel.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/WaterLevel/Scenes/WaterLevel.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/WaterLevel/Scenes/WaterLevel/LightingData.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/WaterLevel/Scenes/WaterLevel/LightingData.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/WaterLevel/Scripts/ProximityActivationManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/WaterLevel/Scripts/ProximityActivationManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/WaterLevel/Scripts/ProximityRegistration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/WaterLevel/Scripts/ProximityRegistration.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/WaterLevel/WaterChunk.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/WaterLevel/WaterChunk.prefab.meta" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
