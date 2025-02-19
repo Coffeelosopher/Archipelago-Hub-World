@@ -77,7 +77,7 @@ public class CameraFirstPerson : MonoBehaviour
         Camera.main.fieldOfView = fieldOfView;
     }
 
-    public void ToggleMeshRenderer(bool show = false)
+    private void ToggleMeshRenderer(bool show = false)
     {
         // Check if the player body has a mesh renderer
         MeshRenderer mr = playerMesh.GetComponent<MeshRenderer>();
