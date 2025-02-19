@@ -1,8 +1,13 @@
+using System;
 using UnityEngine;
 
 public class CameraThirdPerson : MonoBehaviour
 {
+    [Header("Camera Settings")]
     public Transform target;
+    
+    [Tooltip("The player's body game object (for hiding the mesh)")]
+    public GameObject playerMesh;
     
     [Tooltip("The distance from the target")]
     public float distance = 6f;
@@ -38,6 +43,9 @@ public class CameraThirdPerson : MonoBehaviour
         // Hide the cursor
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        
+        // Show the player's body mesh
+        ToggleMeshRenderer(true);
 
         // Set the field of view of the camera
         Camera.main.fieldOfView = fieldOfView;
@@ -77,7 +85,12 @@ public class CameraThirdPerson : MonoBehaviour
         offset = new Vector3(0, 0, -distance);
         Camera.main.fieldOfView = fieldOfView;
     }
-    
+
+    public void OnEnable()
+    {
+        ToggleMeshRenderer(true);
+    }
+
     private void UpdateCameraPosition()
     {
         // Set rotation and position of the camera
@@ -87,5 +100,17 @@ public class CameraThirdPerson : MonoBehaviour
         // Apply the desired position and rotation to the camera
         transform.position = desiredPosition;
         transform.LookAt(target);
+    }
+    
+    private void ToggleMeshRenderer(bool show = true)
+    {
+        // Check if the player body has a mesh renderer
+        if (!playerMesh.GetComponent<MeshRenderer>())
+        {
+            Debug.LogWarning("No mesh renderer found on player body!");
+            return;
+        }
+        // Toggle the player's body mesh
+        playerMesh.GetComponent<MeshRenderer>().enabled = show;
     }
 }

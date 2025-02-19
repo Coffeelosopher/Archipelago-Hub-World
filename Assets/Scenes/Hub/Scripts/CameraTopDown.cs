@@ -94,6 +94,8 @@ public class CameraTopDown : MonoBehaviour
         transform.position = smoothedPosition;
     }
     
+    // TODO - Implement onEnable function and ToggleMeshRenderer(true) function add this function to start()
+    
     public void OnValidate()
     {
         // Update all inspector values

@@ -77,16 +77,25 @@ public class CameraFirstPerson : MonoBehaviour
         Camera.main.fieldOfView = fieldOfView;
     }
 
+    private void OnEnable()
+    {
+        // Lock and hide the cursor
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        
+        // Hide the player's body mesh
+        ToggleMeshRenderer(false);
+    }
+
     private void ToggleMeshRenderer(bool show = false)
     {
         // Check if the player body has a mesh renderer
-        MeshRenderer mr = playerMesh.GetComponent<MeshRenderer>();
-        if (!mr)
+        if (!playerMesh.GetComponent<MeshRenderer>())
         {
             Debug.LogWarning("No mesh renderer found on player body!");
             return;
         }
         // Toggle the player's body mesh
-        mr.enabled = show;
+        playerMesh.GetComponent<MeshRenderer>().enabled = show;
     }
 }

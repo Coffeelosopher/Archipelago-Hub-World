@@ -341,7 +341,7 @@ GameObject:
   - component: {fileID: 435892214}
   m_Layer: 0
   m_Name: Camera Third Person
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -359,6 +359,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 1454957044}
+  playerMesh: {fileID: 1396415791}
   distance: 6
   fieldOfView: 70
   smoothSpeed: 0.9
@@ -442,7 +443,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 70
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -1104,7 +1105,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2056031597}
-  - component: {fileID: 2056031596}
+  - component: {fileID: 2056031598}
   m_Layer: 0
   m_Name: Camera Manager
   m_TagString: Untagged
@@ -1112,18 +1113,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2056031596
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2056031595}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1d98ff55760a614481637c952702397, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &2056031597
 Transform:
   m_ObjectHideFlags: 0
@@ -1139,6 +1128,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2056031598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056031595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1d98ff55760a614481637c952702397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainCamera: {fileID: 435892213}
+  secondCamera: {fileID: 330585543}
 --- !u!1001 &1191855696864737565
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1208,6 +1211,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5711158094763267212, guid: 9f7a9083969a49148a2c2e84b788818c, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6455646022333696474, guid: 9f7a9083969a49148a2c2e84b788818c, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1262,6 +1269,8 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 832575519}
+  - {fileID: 2056031597}
+  - {fileID: 435892217}
   - {fileID: 330585546}
   - {fileID: 1191855696864737565}
   - {fileID: 1785151843}
@@ -1270,5 +1279,3 @@ SceneRoots:
   - {fileID: 1548914510}
   - {fileID: 389610794}
   - {fileID: 5748442071623986970}
-  - {fileID: 2056031597}
-  - {fileID: 435892217}

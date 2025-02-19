@@ -101,6 +101,8 @@ public class CameraTwoAndAHalfD : MonoBehaviour
         Camera.main.fieldOfView = fieldOfView;
     }
     
+    // TODO - Implement onEnable function and ToggleMeshRenderer(true) function add this function to start()
+    
     private void UpdateCameraPosition()
     {
         // Set the camera offset based on camera angle and the target object
