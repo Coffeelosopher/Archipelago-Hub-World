@@ -46,23 +46,39 @@ public class SimplePlaneController : MonoBehaviour
         currentThrust = Mathf.Clamp(currentThrust, minThrust, maxThrust);
 
         // Pitch control with Up and Down arrows
+        float pitch = 0f;
         if (Input.GetKey(KeyCode.DownArrow))
         {
-            transform.Rotate(Vector3.right, -pitchSpeed * Time.deltaTime);
+            pitch = -pitchSpeed * Time.deltaTime;
         }
         else if (Input.GetKey(KeyCode.UpArrow))
         {
-            transform.Rotate(Vector3.right, pitchSpeed * Time.deltaTime);
+            pitch = pitchSpeed * Time.deltaTime;
         }
 
         // Roll control with Left and Right arrows
+        float roll = 0f;
         if (Input.GetKey(KeyCode.LeftArrow))
         {
-            transform.Rotate(Vector3.forward, rollSpeed * Time.deltaTime);
+            roll = rollSpeed * Time.deltaTime;
         }
         else if (Input.GetKey(KeyCode.RightArrow))
         {
-            transform.Rotate(Vector3.forward, -rollSpeed * Time.deltaTime);
+            roll = -rollSpeed * Time.deltaTime;
+        }
+
+        // Apply pitch and roll
+        transform.Rotate(Vector3.right, pitch);
+        transform.Rotate(Vector3.forward, roll);
+
+        // Yaw control with A and D keys
+        if (Input.GetKey(KeyCode.A))
+        {
+            transform.Rotate(Vector3.up, (float)(-rollSpeed * 0.3) * Time.deltaTime);
+        }
+        else if (Input.GetKey(KeyCode.D))
+        {
+            transform.Rotate(Vector3.up, rollSpeed * Time.deltaTime);
         }
     }
 

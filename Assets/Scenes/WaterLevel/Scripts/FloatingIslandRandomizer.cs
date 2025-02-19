@@ -37,13 +37,13 @@ public class FloatingIslandRandomizer : MonoBehaviour
             FloatingIslandGen generator = island.GetComponent<FloatingIslandGen>();
             if (generator != null)
             {
-                generator.grassSegments = Random.Range(6, 12);
-                generator.grassRadius = Random.Range(10f, 10f);
-                generator.islandDepth = Random.Range(10f, 20f);
-                generator.numBottomRings = Random.Range(3, 6);
-                generator.noiseFrequency = Random.Range(3f, 6f);
-                generator.noiseAmplitude = Random.Range(3f, 6f);
-                generator.verticalNoiseAmplitude = Random.Range(1f, 4f);
+                generator.grassSegments = Random.Range(30, 40);
+                generator.grassRadius = Random.Range(50f, 60f);
+                generator.islandDepth = Random.Range(40f, 80f);
+                generator.numBottomRings = Random.Range(6, 10);
+                generator.noiseFrequency = Random.Range(2f, 50f);
+                generator.noiseAmplitude = Random.Range(2f, 50f);
+                generator.verticalNoiseAmplitude = Random.Range(1f, 10f);
                 generator.GenerateIsland();
             }
         }

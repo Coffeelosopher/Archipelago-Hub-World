@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using System.Collections.Generic;
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class FloatingIslandGen : MonoBehaviour
@@ -31,6 +32,11 @@ public class FloatingIslandGen : MonoBehaviour
 
     [Tooltip("Material for the rocky bottom (should support vertex colors)")]
     public Material rockMaterial;
+    
+    [Header("Island Top Prefab")]
+    [Tooltip("Prefab to be placed on top of the island (e.g., island top model)")]
+    public GameObject islandTopPrefab;
+    
 
     // Cached reference to the island mesh.
     private Mesh islandMesh;
@@ -82,6 +88,42 @@ public class FloatingIslandGen : MonoBehaviour
 
         meshCollider.sharedMesh = islandMesh;
         meshCollider.convex = false;
+        
+        // Place the island top prefab on top of the island.
+        if (islandTopPrefab != null)
+        {
+            // Remove any existing island top child (if regenerating the island).
+            Transform existingTop = transform.Find("IslandTop");
+            if (existingTop != null)
+            {
+                Destroy(existingTop.gameObject);
+            }
+            // Instantiate the island top prefab as a child.
+            GameObject islandTopInstance = Instantiate(islandTopPrefab, transform);
+            islandTopInstance.name = "IslandTop";
+            // Place it just above the grass top (at y = 0) to avoid z-fighting.
+            islandTopInstance.transform.localPosition = new Vector3(-2.5f, -20.0f, 0.0f);
+      
+            // Calculate the desired width (diameter) based on grassRadius.
+            float desiredWidth = grassRadius * 2.1f;
+
+            // Combine bounds of all renderers in the prefab.
+            Renderer[] renderers = islandTopInstance.GetComponentsInChildren<Renderer>();
+            if (renderers.Length > 0)
+            {
+                Bounds combinedBounds = renderers[0].bounds;
+                for (int i = 1; i < renderers.Length; i++)
+                {
+                    combinedBounds.Encapsulate(renderers[i].bounds);
+                }
+                // Note: combinedBounds is in world space.
+                float currentWidth = combinedBounds.size.x;
+                // Compute scaling factor.
+                float scaleFactor = desiredWidth / currentWidth;
+                // Scale the island top accordingly.
+                islandTopInstance.transform.localScale *= scaleFactor;
+            }
+        }
     }
 
     private Mesh GenerateIslandMesh()

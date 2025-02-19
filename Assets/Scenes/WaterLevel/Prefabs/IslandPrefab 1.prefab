@@ -65,6 +65,7 @@ MonoBehaviour:
   verticalNoiseAmplitude: 1
   grassMaterial: {fileID: 2100000, guid: 310587881a81dc24e9169b7d4452bd09, type: 2}
   rockMaterial: {fileID: 2100000, guid: c271844e77fc28542b0b7dadf1eaa8ab, type: 2}
+  islandTopPrefab: {fileID: 2075225041066794710, guid: 8dc843ae049908940b8016e8048d913c, type: 3}
 --- !u!114 &-753536020967859992
 MonoBehaviour:
   m_ObjectHideFlags: 0
