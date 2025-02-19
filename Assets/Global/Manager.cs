@@ -1,4 +1,7 @@
-public class Manager
+namespace Global
 {
-    public static string mainHubPath = "Assets/Scenes/MainHub/Scenes/MainHub.unity";
+    public class Manager
+    {
+        public static string mainHubPath = "Assets/Scenes/MainHub/Scenes/MainHub.unity";
+    }
 }
