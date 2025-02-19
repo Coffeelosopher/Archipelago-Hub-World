@@ -1,0 +1,4 @@
+public class Manager
+{
+    public static string mainHubPath = "Assets/Scenes/MainHub/Scenes/MainHub.unity";
+}
