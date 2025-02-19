@@ -359,8 +359,58 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: [{targetCorrespondingSourceObject: {fileID: 7027166173697465602, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}, insertIndex: -1, addedObject: {fileID: 1107330891}}]
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7027166173697465602, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1107330891}
   m_SourcePrefab: {fileID: 100100000, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
+--- !u!1 &551477503
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 551477505}
+  - component: {fileID: 551477504}
+  m_Layer: 0
+  m_Name: TerrainManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &551477504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 551477503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d91f6c1bf772ea4d9cd46e1aa85ff7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waterChunkPrefab: {fileID: 89711213}
+  chunkSize: 1000
+  viewDistance: 2
+--- !u!4 &551477505
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 551477503}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.9190602, y: 6.695395, z: 5.900302}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &591168092
 GameObject:
   m_ObjectHideFlags: 0
@@ -515,7 +565,6 @@ MonoBehaviour:
   distance: 10
   height: 0.2
   smoothSpeed: 1
-  rotationSpeed: 5
 --- !u!1 &764993218
 GameObject:
   m_ObjectHideFlags: 0
@@ -612,8 +661,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a71caf5ee31b86a44bf2e945a0019c3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_NearDistance: 20
-  m_FarDistance: 30
+  m_NearDistance: 150
+  m_FarDistance: 150
 --- !u!1 &1231909192
 GameObject:
   m_ObjectHideFlags: 0
@@ -743,10 +792,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1296503900}
-  - component: {fileID: 1296503899}
-  - component: {fileID: 1296503898}
-  - component: {fileID: 1296503901}
+  - component: {fileID: 1296503903}
   - component: {fileID: 1296503902}
   m_Layer: 0
   m_Name: Player
@@ -767,8 +813,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46c422267c4d81c4c8e69272a18bf008, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ProximityTarget: {fileID: 1296503900}
-  m_TickFrequency: 0.5
+  m_ProximityTarget: {fileID: 1296503903}
+  m_TickFrequency: 0.3
+--- !u!4 &1296503903
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296503897}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1494075795
 GameObject:
   m_ObjectHideFlags: 0
@@ -867,7 +928,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: e5d47ce4486a98d49aad6a5f2e619c42, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 627359b8fafbb9a4087a7dcf20c1ea0e, type: 2}
     - target: {fileID: 919132149155446097, guid: e5d47ce4486a98d49aad6a5f2e619c42, type: 3}
@@ -888,9 +949,11 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1296503903}
   - {fileID: 591168095}
   - {fileID: 1231909194}
   - {fileID: 89711217}
   - {fileID: 1494075796}
   - {fileID: 346073473}
   - {fileID: 764993219}
+  - {fileID: 551477505}

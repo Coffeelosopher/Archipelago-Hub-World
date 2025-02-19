@@ -12,9 +12,6 @@ EditorBuildSettings:
     path: Assets/Scenes/float/float.unity
     guid: d2869b7292b2529418b9da7ebbc54e2e
   - enabled: 1
-    path: Assets/Scenes/water/water.unity
-    guid: 8b78b6f80515536458d397d80be578ba
-  - enabled: 1
     path: Assets/Scenes/WaterLevel/Scenes/WaterLevel.unity
     guid: 5425228901f04644099c6669e32be5ef
   - enabled: 1
