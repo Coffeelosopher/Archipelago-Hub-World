@@ -7,7 +7,7 @@ using UnityEngine;
 public class BuildOrderHelper
 {
     // Update this path to your main scene's location
-    private const string MainScenePath = "Assets/Scenes/Hub/Scenes/SampleScene.unity";
+    private const string MainScenePath = "Assets/Scenes/MainHub/Scenes/MainHub.unity";
     
     public static void EnsureMainSceneAtIndexZero()
     {
