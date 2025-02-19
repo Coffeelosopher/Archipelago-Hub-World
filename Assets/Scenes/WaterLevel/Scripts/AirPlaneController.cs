@@ -78,7 +78,7 @@ public class SimplePlaneController : MonoBehaviour
         }
         else if (Input.GetKey(KeyCode.D))
         {
-            transform.Rotate(Vector3.up, rollSpeed * Time.deltaTime);
+            transform.Rotate(Vector3.up, (float)(rollSpeed * 0.3) * Time.deltaTime);
         }
     }
 
