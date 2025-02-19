@@ -43,6 +43,7 @@ public class CameraTopDown : MonoBehaviour
     public bool freezeZ = false;
     
     private Vector3 offset;
+    private Vector3 desiredPosition;
     
     void Start()
     {
@@ -60,18 +61,22 @@ public class CameraTopDown : MonoBehaviour
 
     void Update()
     {
-        Vector3 desiredPosition = target.position + offset;
+        // Set desired position based on target and offset
+        desiredPosition = target.position + offset;
         
         // Freeze the camera position on the specified axis
         if (freezeX) desiredPosition.x = transform.position.x;
         if (freezeY) desiredPosition.y = transform.position.y;
         if (freezeZ) desiredPosition.z = transform.position.z;
-        
+    }
+
+    void LateUpdate()
+    {
         // Smoothly move the camera to the desired position
         Vector3 smoothedPosition = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed);
         transform.position = smoothedPosition;
     }
-    
+
     // Change the target object to follow
     public void ChangeTarget(Transform newTarget)
     {
@@ -84,16 +89,23 @@ public class CameraTopDown : MonoBehaviour
         target = newTarget;
         
         // Lerps the camera to the new target
-        Vector3 desiredPosition = target.position + offset;
-        Vector3 smoothedPosition = Vector3.Lerp(transform.position, desiredPosition, transitionSmoothSpeed);
+        Vector3 desiredPositionNewTarget = target.position + offset;
+        Vector3 smoothedPosition = Vector3.Lerp(transform.position, desiredPositionNewTarget, transitionSmoothSpeed);
         transform.position = smoothedPosition;
+    }
+    
+    public void OnValidate()
+    {
+        // Update all inspector values
+        offset = new Vector3(offsetX, height, offsetZ);
+        Camera.main.fieldOfView = fieldOfView;
     }
     
     private void UpdateCameraPosition()
     {
         // Set the camera offset based on camera angle and the target object
         offset = new Vector3(offsetX, height, offsetZ);
-        Vector3 desiredPosition = target.position + offset;
+        desiredPosition = target.position + offset;
         transform.position = desiredPosition;
         
         // Set camera rotation

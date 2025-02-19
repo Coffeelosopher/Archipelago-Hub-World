@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class CameraFirstPerson : MonoBehaviour
@@ -25,10 +26,12 @@ public class CameraFirstPerson : MonoBehaviour
     [Tooltip("Maximum vertical angle the camera can look")]
     public float maxVerticalAngle = 90f;
 
-    private float xRotation = 0f; // Tracks vertical rotation
-    private float yRotation = 0f; // Tracks horizontal rotation
+    private float rotationX = 0f; // Tracks vertical rotation
+    private float rotationY = 0f; // Tracks horizontal rotation
+    private float currentMouseX;
+    private float currentMouseY;
 
-    void Start()
+    private void Start()
     {
         // Lock and hide the cursor
         Cursor.lockState = CursorLockMode.Locked;
@@ -41,39 +44,49 @@ public class CameraFirstPerson : MonoBehaviour
         ToggleMeshRenderer(false);
     }
 
-    void Update()
+    private void Update()
     {
         // Get mouse input
-        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+        currentMouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
+        currentMouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
 
         // Rotate the camera vertically (up and down)
-        xRotation -= mouseY; // Subtract to invert vertical movement
-        xRotation = Mathf.Clamp(xRotation, minVerticalAngle, maxVerticalAngle); // Clamp vertical rotation
+        rotationX -= currentMouseY; // Subtract to invert vertical movement
+        rotationX = Mathf.Clamp(rotationX, minVerticalAngle, maxVerticalAngle); // Clamp vertical rotation
         
         // Rotate the camera horizontally (left and right)
-        yRotation += mouseX;
+        rotationY += currentMouseX;
+    }
 
+    private void LateUpdate()
+    {
         // Apply vertical and horizontal rotation to the camera
-        transform.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
+        transform.rotation = Quaternion.Euler(rotationX, rotationY, 0f);
 
         transform.position = player.position;
         // Moves camera up to head level
         transform.position += Vector3.up * cameraHeight;
 
         // Rotate the player body horizontally (left and right)
-        player.Rotate(Vector3.up * mouseX);
+        player.Rotate(Vector3.up * currentMouseX);
     }
 
-    public void ToggleMeshRenderer(bool show)
+    private void OnValidate()
+    {
+        // Update all inspector values
+        Camera.main.fieldOfView = fieldOfView;
+    }
+
+    public void ToggleMeshRenderer(bool show = false)
     {
         // Check if the player body has a mesh renderer
-        if (!playerMesh.GetComponent<MeshRenderer>())
+        MeshRenderer mr = playerMesh.GetComponent<MeshRenderer>();
+        if (!mr)
         {
             Debug.LogWarning("No mesh renderer found on player body!");
             return;
         }
         // Toggle the player's body mesh
-        playerMesh.GetComponent<MeshRenderer>().enabled = show;
+        mr.enabled = show;
     }
 }
