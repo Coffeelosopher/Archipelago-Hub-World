@@ -53,5 +53,10 @@ public class MenuManager : MonoBehaviour
     {
         menuCanvas.SetActive(!menuCanvas.activeSelf);
         Time.timeScale = menuCanvas.activeSelf ? 0f : 1f; // Pause game
+        if (!menuCanvas.activeSelf)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 }
