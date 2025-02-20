@@ -7,6 +7,9 @@ public class CameraTwoAndAHalfD : MonoBehaviour
     [Tooltip("The target object to follow")]
     public Transform target;
     
+    [Tooltip("The player's body game object (for hiding the mesh)")]
+    public GameObject playerMesh;
+    
     [Tooltip("The offset on the X axis")]
     public float offsetX = 0f;
     
@@ -55,6 +58,8 @@ public class CameraTwoAndAHalfD : MonoBehaviour
         // Set the field of view of the camera
         Camera.main.fieldOfView = fieldOfView;
         
+        ToggleMeshRenderer(true);
+        
         UpdateCameraPosition();
     }
 
@@ -101,7 +106,10 @@ public class CameraTwoAndAHalfD : MonoBehaviour
         Camera.main.fieldOfView = fieldOfView;
     }
     
-    // TODO - Implement onEnable function and ToggleMeshRenderer(true) function add this function to start()
+    public void OnEnable()
+    {
+        ToggleMeshRenderer(true);
+    }
     
     private void UpdateCameraPosition()
     {
@@ -112,5 +120,18 @@ public class CameraTwoAndAHalfD : MonoBehaviour
         
         // Set camera rotation
         transform.rotation = Quaternion.Euler(cameraAngle, rotationY, 0.0f);
+    }
+    
+    private void ToggleMeshRenderer(bool show = true)
+    {
+        // Check if the player body has a mesh renderer
+        MeshRenderer mr = playerMesh.GetComponent<MeshRenderer>();
+        if (!mr)
+        {
+            Debug.LogWarning("No mesh renderer found on player body!");
+            return;
+        }
+        // Toggle the player's body mesh
+        mr.enabled = show;
     }
 }

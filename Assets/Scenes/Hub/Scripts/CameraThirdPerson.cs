@@ -105,12 +105,13 @@ public class CameraThirdPerson : MonoBehaviour
     private void ToggleMeshRenderer(bool show = true)
     {
         // Check if the player body has a mesh renderer
-        if (!playerMesh.GetComponent<MeshRenderer>())
+        MeshRenderer mr = playerMesh.GetComponent<MeshRenderer>();
+        if (!mr)
         {
             Debug.LogWarning("No mesh renderer found on player body!");
             return;
         }
         // Toggle the player's body mesh
-        playerMesh.GetComponent<MeshRenderer>().enabled = show;
+        mr.enabled = show;
     }
 }

@@ -8,6 +8,9 @@ public class CameraTopDown : MonoBehaviour
     [Tooltip("The target object to follow")]
     public Transform target;
     
+    [Tooltip("The player's body game object (for hiding the mesh)")]
+    public GameObject playerMesh;
+    
     [Tooltip("The offset on the X axis")]
     public float offsetX = 0f;
     
@@ -56,7 +59,11 @@ public class CameraTopDown : MonoBehaviour
         // Set the field of view of the camera
         Camera.main.fieldOfView = fieldOfView;
 
+        // Hide the player's body mesh
+        ToggleMeshRenderer(true);
+        
         UpdateCameraPosition();
+        
     }
 
     void Update()
@@ -78,15 +85,21 @@ public class CameraTopDown : MonoBehaviour
     }
 
     // Change the target object to follow
-    public void ChangeTarget(Transform newTarget)
+    public void ChangeTarget(Transform newTarget, GameObject newPlayerMesh)
     {
         if (newTarget == null)
         {
             Debug.LogWarning("No target selected for camera to lock onto!");
             return;
         }
+        if (newPlayerMesh == null)
+        {
+            Debug.LogWarning("No player mesh selected for camera to hide!");
+            return;
+        }
 
         target = newTarget;
+        playerMesh = newPlayerMesh;
         
         // Lerps the camera to the new target
         Vector3 desiredPositionNewTarget = target.position + offset;
@@ -94,13 +107,16 @@ public class CameraTopDown : MonoBehaviour
         transform.position = smoothedPosition;
     }
     
-    // TODO - Implement onEnable function and ToggleMeshRenderer(true) function add this function to start()
-    
     public void OnValidate()
     {
         // Update all inspector values
         offset = new Vector3(offsetX, height, offsetZ);
         Camera.main.fieldOfView = fieldOfView;
+    }
+    
+    public void OnEnable()
+    {
+        ToggleMeshRenderer(true);
     }
     
     private void UpdateCameraPosition()
@@ -112,5 +128,18 @@ public class CameraTopDown : MonoBehaviour
         
         // Set camera rotation
         transform.rotation = Quaternion.Euler(cameraAngle, rotationY, 0.0f);
+    }
+    
+    private void ToggleMeshRenderer(bool show = true)
+    {
+        // Check if the player body has a mesh renderer
+        MeshRenderer mr = playerMesh.GetComponent<MeshRenderer>();
+        if (!mr)
+        {
+            Debug.LogWarning("No mesh renderer found on player body!");
+            return;
+        }
+        // Toggle the player's body mesh
+        mr.enabled = show;
     }
 }

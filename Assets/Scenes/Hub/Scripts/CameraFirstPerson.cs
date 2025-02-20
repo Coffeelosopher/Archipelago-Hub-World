@@ -11,7 +11,7 @@ public class CameraFirstPerson : MonoBehaviour
     public GameObject playerMesh;
 
     [Tooltip("Mouse sensitivity for looking around")]
-    public float mouseSensitivity = 100f;
+    public float mouseSensitivity = 120f;
 
     [Tooltip("Field of view of the camera")]
     public float fieldOfView = 70f;
@@ -28,8 +28,8 @@ public class CameraFirstPerson : MonoBehaviour
 
     private float rotationX = 0f; // Tracks vertical rotation
     private float rotationY = 0f; // Tracks horizontal rotation
-    private float currentMouseX;
-    private float currentMouseY;
+    private float currentMouseX; // Tracks current mouse movement on X axis
+    private float currentMouseY; // Tracks current mouse movement on Y axis
 
     private void Start()
     {
@@ -90,12 +90,13 @@ public class CameraFirstPerson : MonoBehaviour
     private void ToggleMeshRenderer(bool show = false)
     {
         // Check if the player body has a mesh renderer
-        if (!playerMesh.GetComponent<MeshRenderer>())
+        MeshRenderer mr = playerMesh.GetComponent<MeshRenderer>();
+        if (!mr)
         {
             Debug.LogWarning("No mesh renderer found on player body!");
             return;
         }
         // Toggle the player's body mesh
-        playerMesh.GetComponent<MeshRenderer>().enabled = show;
+        mr.enabled = show;
     }
 }
