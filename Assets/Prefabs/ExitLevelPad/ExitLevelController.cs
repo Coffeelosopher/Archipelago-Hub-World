@@ -15,7 +15,7 @@ public class ExitLevelEditor : MonoBehaviour
             SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene().name);
             SceneManager.LoadSceneAsync(Global.Manager.mainHubPath, LoadSceneMode.Additive).completed += (op) =>
             {
-                SceneManager.SetActiveScene(SceneManager.GetSceneByName("Scenes/Hub/Scenes/SampleScene"));
+                SceneManager.SetActiveScene(SceneManager.GetSceneByName(Global.Manager.mainHubPath));
             };
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
