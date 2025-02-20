@@ -20,7 +20,7 @@ public class ProceduralWaterMesh : MonoBehaviour
         ConvertToLowPoly(mesh);
         
         boxCollider = gameObject.AddComponent<BoxCollider>();
-        boxCollider.size = new Vector3(sizeX, 3, sizeZ);
+        boxCollider.size = new Vector3(sizeX, 20, sizeZ);
     }
 
     /// <summary>
