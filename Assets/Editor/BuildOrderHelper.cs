@@ -1,25 +1,21 @@
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 public class BuildOrderHelper
 {
-    // Update this path to your main scene's location
-    private const string MainScenePath = "Assets/Scenes/Hub/Scenes/SampleScene.unity";
-    
     public static void EnsureMainSceneAtIndexZero()
     {
         List<EditorBuildSettingsScene> scenes = EditorBuildSettings.scenes.ToList();
 
         // Find the main scene in the current build settings
-        EditorBuildSettingsScene mainScene = scenes.FirstOrDefault(s => s.path == MainScenePath);
+        EditorBuildSettingsScene mainScene = scenes.FirstOrDefault(s => s.path == Global.Manager.mainHubPath);
 
         if (mainScene == null)
         {
             // Add the main scene if missing
-            scenes.Insert(0, new EditorBuildSettingsScene(MainScenePath, true));
+            scenes.Insert(0, new EditorBuildSettingsScene(Global.Manager.mainHubPath, true));
             Debug.LogWarning("Main scene not found. Added to build settings at index 0.");
         }
         else if (scenes.IndexOf(mainScene) != 0)

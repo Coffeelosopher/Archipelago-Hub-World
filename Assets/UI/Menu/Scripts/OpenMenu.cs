@@ -31,7 +31,7 @@ public class MenuManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             // Change displayed Text on button accoding to current scene
-            if (SceneManager.GetActiveScene().name == "SampleScene")
+            if (SceneManager.GetActiveScene().name == "MainHub")
             {
                 hubButtonText.text = "Respawn";
             }

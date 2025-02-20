@@ -11,6 +11,7 @@ public class PortalController : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        Debug.Log("Player entered portal");
         if (other.CompareTag("Player"))
         {
             playerInside = true;
@@ -35,11 +36,11 @@ public class PortalController : MonoBehaviour
         while (playerInside)
         {
             timeInside += Time.deltaTime;
-            if (timeInside >= 1f)
+            if (timeInside >= 0.1f)
             {
                 if (!string.IsNullOrEmpty(targetScene))
                 {
-                    SceneManager.UnloadSceneAsync("Assets/Scenes/Hub/Scenes/SampleScene");
+                    SceneManager.UnloadSceneAsync(Global.Manager.mainHubPath);
                     SceneManager.LoadSceneAsync(targetScene, LoadSceneMode.Additive).completed +=
                         (op) =>
                         {

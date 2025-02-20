@@ -1,22 +1,29 @@
-//#if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class Menu : MonoBehaviour
 {
     [SerializeField] private GameObject menuCanvas;
+    /// <summary>
+    /// Handles the event when the Hub button is pressed.
+    /// Deactivates the menu canvas, unloads the current scene, and loads the main hub scene.
+    /// </summary>
     public void onHubButton()
     {
         menuCanvas.SetActive(false);
+        
           
         SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene().name);
-        SceneManager.LoadSceneAsync("Scenes/Hub/Scenes/SampleScene", LoadSceneMode.Additive).completed += (op) =>
+        SceneManager.LoadSceneAsync(Global.Manager.mainHubPath, LoadSceneMode.Additive).completed += (op) =>
         {
-            SceneManager.SetActiveScene(SceneManager.GetSceneByName("Scenes/Hub/Scenes/SampleScene"));
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName(Global.Manager.mainHubName));
         };
         Time.timeScale = 1f;
     }
-    
+     
+    /// <summary>
+    /// Handles the event when the Quit button is pressed. Application.Quit() only works in the built .exe file.
+    /// </summary>
     public void onQuitButton()
     {
         Application.Quit();
@@ -29,10 +36,13 @@ public class Menu : MonoBehaviour
         #endif
     }
     
-    public void onPlayButton()
+    /// <summary>
+    /// Resumes the game by setting the menu canvas to inactive and setting the time scale to 1.
+    /// </summary>
+    public void onResumeButton()
     {
         menuCanvas.SetActive(false);
-        if (!SceneManager.GetSceneByName("Scenes/Hub/Scenes/SampleScene").isLoaded)
+        if (!SceneManager.GetSceneByName(Global.Manager.mainHubName).isLoaded)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -45,4 +55,3 @@ public class Menu : MonoBehaviour
         Time.timeScale = 1;
     }
 }
-//#endif
