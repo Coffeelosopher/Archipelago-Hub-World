@@ -3,14 +3,20 @@ using UnityEngine.SceneManagement;
 using UnityEditor;
 using System.Collections.Generic;
 
+/// <summary>
+/// Manages the creation and placement of portals in the scene.
+/// </summary>
 public class PortalManager : MonoBehaviour
 {
     public GameObject portalPrefab;
     public Vector3 startingPosition;
     public GameObject textPrefab;
-
+    
     private GameObject player;
 
+    /// <summary>
+    /// Initializes the PortalManager, finds the player, and creates portals for each scene.
+    /// </summary>
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
@@ -63,6 +69,11 @@ public class PortalManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Creates a text object above the portal displaying the scene name.
+    /// </summary>
+    /// <param name="portal">The portal GameObject.</param>
+    /// <param name="sceneName">The name of the scene.</param>
     private void CreateTextAbovePortal(GameObject portal, string sceneName)
     {
         if (textPrefab == null)

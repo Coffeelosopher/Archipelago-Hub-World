@@ -11,11 +11,12 @@ public class Menu : MonoBehaviour
     public void onHubButton()
     {
         menuCanvas.SetActive(false);
+        
           
         SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene().name);
         SceneManager.LoadSceneAsync(Global.Manager.mainHubPath, LoadSceneMode.Additive).completed += (op) =>
         {
-            SceneManager.SetActiveScene(SceneManager.GetSceneByName(Global.Manager.mainHubPath));
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName(Global.Manager.mainHubName));
         };
         Time.timeScale = 1f;
     }
@@ -41,7 +42,7 @@ public class Menu : MonoBehaviour
     public void onResumeButton()
     {
         menuCanvas.SetActive(false);
-        if (!SceneManager.GetSceneByName(Global.Manager.mainHubPath).isLoaded)
+        if (!SceneManager.GetSceneByName(Global.Manager.mainHubName).isLoaded)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;

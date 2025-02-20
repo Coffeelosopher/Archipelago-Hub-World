@@ -17,9 +17,11 @@ public class IslandManager : MonoBehaviour
 
     void Start()
     {
-        
-        GenerateIslandsInCircle();
-        islandPositions.Add(new Vector3(0, 120, 0)); // Start position of the player
+        // if (SceneManager.GetActiveScene().name == SceneManager.GetSceneByName(Global.Manager.mainHubName).name)
+        // {
+            GenerateIslandsInCircle();
+            islandPositions.Add(new Vector3(0, 120, 0)); // Start position of the player
+        // }
     }
 
 
@@ -43,7 +45,7 @@ public class IslandManager : MonoBehaviour
             }
         }
 
-        string currentScene = SceneManager.GetSceneByName(Global.Manager.mainHubPath).name;
+        string currentScene = SceneManager.GetSceneByName(Global.Manager.mainHubName).name;
         scenes.Remove(currentScene);
         
         for (int i = 0; i < scenes.Count; i++)
