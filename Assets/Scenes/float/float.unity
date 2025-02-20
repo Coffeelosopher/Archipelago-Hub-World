@@ -295,7 +295,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1677452035}
   - {fileID: 226895412}
   - {fileID: 1610145598}
   m_Father: {fileID: 0}
@@ -307,7 +306,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 585036340}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0bb6c0e4d88604e40aa60b877c8f8557, type: 3}
   m_Name: 
@@ -389,7 +388,7 @@ CharacterController:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Height: 2.26
   m_Radius: 0.5
@@ -441,6 +440,7 @@ GameObject:
   - component: {fileID: 1677452034}
   - component: {fileID: 1677452033}
   - component: {fileID: 1677452036}
+  - component: {fileID: 1677452037}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -489,7 +489,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 70
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -516,11 +516,11 @@ Transform:
   m_GameObject: {fileID: 1677452032}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 44.94048, y: 7.05, z: 63.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 585036341}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1677452036
 MonoBehaviour:
@@ -566,6 +566,25 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+--- !u!114 &1677452037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1677452032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40e3e768fe5c630488b7f4baf4dd0901, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 585036341}
+  distance: 6
+  fieldOfView: 70
+  smoothSpeed: 0.9
+  rotationSpeed: 5
+  minVerticalAngle: -70
+  maxVerticalAngle: 70
 --- !u!1 &1948610349
 GameObject:
   m_ObjectHideFlags: 0
@@ -740,5 +759,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 1948610351}
   - {fileID: 1964977769}
+  - {fileID: 1677452035}
   - {fileID: 585036341}
   - {fileID: 156232020}
