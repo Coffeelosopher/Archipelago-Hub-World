@@ -13,10 +13,14 @@ public class ProceduralWaterMesh : MonoBehaviour
 
     private Mesh mesh;
 
+    private BoxCollider boxCollider;
     void Start()
     {
         GenerateMesh();
         ConvertToLowPoly(mesh);
+        
+        boxCollider = gameObject.AddComponent<BoxCollider>();
+        boxCollider.size = new Vector3(sizeX, 3, sizeZ);
     }
 
     /// <summary>

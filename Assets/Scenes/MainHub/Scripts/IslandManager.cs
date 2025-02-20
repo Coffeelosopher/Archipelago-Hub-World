@@ -19,6 +19,7 @@ public class IslandManager : MonoBehaviour
     void Start()
     {
         GenerateIslandsInCircle();
+        islandPositions.Add(new Vector3(0, 120, 0)); // Start position of the player
     }
 
 
@@ -42,7 +43,7 @@ public class IslandManager : MonoBehaviour
             }
         }
 
-        string currentScene = SceneManager.GetSceneByName("Scenes/Hub/Scenes/SampleScene").name;
+        string currentScene = SceneManager.GetSceneByName(Global.Manager.mainHubPath).name;
         scenes.Remove(currentScene);
         
         for (int i = 0; i < scenes.Count; i++)
@@ -82,7 +83,7 @@ public class IslandManager : MonoBehaviour
             // Instantiate the portal
             GameObject portal = Instantiate(portalPrefab, position + Vector3.up * 30, Quaternion.identity);
             
-            //scale the portal by 3
+            //scale the portal by 30
             portal.transform.localScale = new Vector3(30, 30, 30);
             
             Debug.Log("Created portal for scene: " + scenes[i]);
@@ -121,7 +122,7 @@ public class IslandManager : MonoBehaviour
             return;
         }
 
-        GameObject textObject = Instantiate(textPrefab, portal.transform.position + Vector3.up * 8, Quaternion.identity);
+        GameObject textObject = Instantiate(textPrefab, portal.transform.position + Vector3.up * 20, Quaternion.identity);
         textObject.name = sceneName + "_Text";
 
         TMPro.TextMeshPro textMesh = textObject.GetComponent<TMPro.TextMeshPro>();
