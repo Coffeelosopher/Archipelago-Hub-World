@@ -419,7 +419,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ProximityTarget: {fileID: 764993219}
-  m_TickFrequency: 0.5
+  m_TickFrequency: 0.1
 --- !u!1 &791068528 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8502841609948439806, guid: c2d247afb01517e41a341cedb5f1e9c1, type: 3}

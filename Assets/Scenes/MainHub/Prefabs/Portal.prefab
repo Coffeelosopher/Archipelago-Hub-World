@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 207103475772945104}
   - component: {fileID: 2153743617093429175}
   - component: {fileID: 6773782898600874442}
+  - component: {fileID: -5030913009394088224}
   m_Layer: 0
   m_Name: Portal
   m_TagString: Untagged
@@ -150,3 +151,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetScene: 
+--- !u!114 &-5030913009394088224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5212287679650241267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71caf5ee31b86a44bf2e945a0019c3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_NearDistance: 1000
+  m_FarDistance: 1000

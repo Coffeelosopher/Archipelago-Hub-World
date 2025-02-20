@@ -8,9 +8,9 @@ using UnityEngine;
 public class ProximityRegistration : MonoBehaviour
 {
     [SerializeField, Tooltip("The distance at which the object is considered nearby and thus should be enabled.")]
-    float m_NearDistance = 20;
+    float m_NearDistance = 1000;
     [SerializeField, Tooltip("The distance at which the object is considered far away and thus should be disabled.")]
-    float m_FarDistance = 30;
+    float m_FarDistance = 1000;
 
     /// <summary>
     /// The square of the distance at which the object is considered nearby and thus should be enabled.

@@ -10,7 +10,6 @@ public class IslandManager : MonoBehaviour
     public float maxHeight = 50f; // Maximum height for islands
     public float minDistanceBetweenIslands = 50f; // Minimum distance between islands
     
-    
     public GameObject portalPrefab;
     public GameObject textPrefab;
 
@@ -18,6 +17,7 @@ public class IslandManager : MonoBehaviour
 
     void Start()
     {
+        
         GenerateIslandsInCircle();
         islandPositions.Add(new Vector3(0, 120, 0)); // Start position of the player
     }
@@ -121,7 +121,7 @@ public class IslandManager : MonoBehaviour
             Debug.LogError("Text prefab is not assigned in the PortalManager!");
             return;
         }
-
+        
         GameObject textObject = Instantiate(textPrefab, portal.transform.position + Vector3.up * 20, Quaternion.identity);
         textObject.name = sceneName + "_Text";
 
