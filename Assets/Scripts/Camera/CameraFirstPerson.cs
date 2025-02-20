@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class CameraFirstPerson : MonoBehaviour
@@ -11,7 +10,7 @@ public class CameraFirstPerson : MonoBehaviour
     public GameObject playerMesh;
 
     [Tooltip("Mouse sensitivity for looking around")]
-    public float mouseSensitivity = 120f;
+    public float mouseSensitivity = 300f;
 
     [Tooltip("Field of view of the camera")]
     public float fieldOfView = 70f;

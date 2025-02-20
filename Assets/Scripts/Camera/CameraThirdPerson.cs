@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class CameraThirdPerson : MonoBehaviour
@@ -14,9 +13,6 @@ public class CameraThirdPerson : MonoBehaviour
     
     [Tooltip("Field of view of the camera")]
     public float fieldOfView = 70f;
-    
-    [Tooltip("Smoothness of the camera movement following the target")]
-    public float smoothSpeed = 0.9f;
     
     [Tooltip("Speed of the camera rotation")]
     public float rotationSpeed = 5f;
@@ -75,7 +71,7 @@ public class CameraThirdPerson : MonoBehaviour
         Vector3 desiredPosition = target.position + rotation * offset;
 
         // Smoothly move the camera to the desired position
-        transform.position = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed);
+        transform.position = Vector3.Lerp(transform.position, desiredPosition, 1.0f);
         transform.LookAt(target);
     }
     

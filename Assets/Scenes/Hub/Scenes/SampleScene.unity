@@ -262,7 +262,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 1454957044}
   playerMesh: {fileID: 1396415791}
-  mouseSensitivity: 100
+  mouseSensitivity: 300
   fieldOfView: 70
   cameraHeight: 1
   minVerticalAngle: -90
@@ -338,7 +338,7 @@ GameObject:
   - component: {fileID: 435892217}
   - component: {fileID: 435892216}
   - component: {fileID: 435892215}
-  - component: {fileID: 435892214}
+  - component: {fileID: 435892218}
   m_Layer: 0
   m_Name: Camera Third Person
   m_TagString: MainCamera
@@ -346,26 +346,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &435892214
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 435892213}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40e3e768fe5c630488b7f4baf4dd0901, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  target: {fileID: 1454957044}
-  playerMesh: {fileID: 1396415791}
-  distance: 6
-  fieldOfView: 70
-  smoothSpeed: 0.9
-  rotationSpeed: 5
-  minVerticalAngle: -70
-  maxVerticalAngle: 70
 --- !u!114 &435892215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -476,6 +456,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &435892218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435892213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40e3e768fe5c630488b7f4baf4dd0901, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 1454957044}
+  playerMesh: {fileID: 1396415791}
+  distance: 6
+  fieldOfView: 70
+  rotationSpeed: 5
+  minVerticalAngle: -70
+  maxVerticalAngle: 70
 --- !u!1001 &578256651
 PrefabInstance:
   m_ObjectHideFlags: 0
