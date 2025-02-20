@@ -13,7 +13,8 @@ public class IslandPreviewWindow : EditorWindow
     public static FloatingIslandGen currentIsland;
 
     // Optional: a reference to the prefab (can be assigned manually if desired)
-    public GameObject islandPrefab;
+    public GameObject islandPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Scenes/MainHub/Prefabs/IslandPrefab 1.prefab");
+
 
     [MenuItem("Tools/Island Preview")]
     public static void ShowWindow()
@@ -25,7 +26,6 @@ public class IslandPreviewWindow : EditorWindow
 
     private void OnEnable()
     {
-        islandPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Scenes/MainHub/Prefabs/IslandPrefab 1.prefab");
         // Create a new scene and set it active
         CreateNewScene();
         InitializePreviewCamera();
@@ -90,7 +90,7 @@ public class IslandPreviewWindow : EditorWindow
             Debug.LogError("No island prefab assigned!");
             return;
         }
-
+        
         // Instantiate the prefab using PrefabUtility (to keep the prefab connection)
         GameObject islandInstance = (GameObject)PrefabUtility.InstantiatePrefab(islandPrefab);
         FloatingIslandGen generator = islandInstance.GetComponent<FloatingIslandGen>();
@@ -107,6 +107,7 @@ public class IslandPreviewWindow : EditorWindow
             generator.verticalNoiseAmplitude = Random.Range(1f, 10f);
             generator.GenerateIsland();
         }
+        
     }
 
     /// <summary>
