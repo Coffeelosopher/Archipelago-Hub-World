@@ -53,12 +53,13 @@ public class IslandManager : MonoBehaviour
 
             Vector3 position;
             bool positionValid;
+            float currentRadius = radius;
 
             do
             {
                 // Random angle and distance for each island
                 float angle = Random.Range(0f, Mathf.PI * 2);
-                float distance = Random.Range(0f, radius);
+                float distance = Random.Range(0f, currentRadius);
                 float xPos = Mathf.Cos(angle) * distance;
                 float zPos = Mathf.Sin(angle) * distance;
                 float yPos = Random.Range(minHeight, maxHeight);
@@ -73,6 +74,12 @@ public class IslandManager : MonoBehaviour
                         positionValid = false;
                         break;
                     }
+                }
+
+                // Increase the radius if no valid position is found
+                if (!positionValid)
+                {
+                    currentRadius += minDistanceBetweenIslands;
                 }
             } while (!positionValid);
 
