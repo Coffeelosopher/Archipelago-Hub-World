@@ -31,16 +31,29 @@ public class ProximityActivationManager : MonoBehaviour
             return m_ProximityTarget; 
         }
     }
+    /// <summary>
+    /// Unity's Start method, called on the frame when a script is enabled just before any of the Update methods are called the first time.
+    /// Starts the coroutine to evaluate proximity.
+    /// </summary>
     private void Start()
     {
         StartCoroutine(EvalauteCo());
     }
+    
+    /// <summary>
+    /// Adds a ProximityRegistration object to the frequently managed objects set and disables it.
+    /// </summary>
+    /// <param name="obj">The ProximityRegistration object to add.</param>
     internal void Add(ProximityRegistration obj)
     {
         obj.Disable();
         m_FrequentlyManagedObjects.Add(obj);
     }
 
+    /// <summary>
+    /// Coroutine that evaluates the proximity of objects at different frequencies.
+    /// </summary>
+    /// <returns>IEnumerator for the coroutine.</returns>
     private IEnumerator EvalauteCo()
     {
         while (true)
@@ -68,6 +81,10 @@ public class ProximityActivationManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Evaluates all objects in the given set for proximity to the target.
+    /// </summary>
+    /// <param name="set">The set of ProximityRegistration objects to evaluate.</param>
     private void EvaluateAll(HashSet<ProximityRegistration> set)
     {
         for (int i = set.Count - 1; i >= 0; i--)
@@ -76,6 +93,11 @@ public class ProximityActivationManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Evaluates a single ProximityRegistration object for proximity to the target and updates its state accordingly.
+    /// </summary>
+    /// <param name="obj">The ProximityRegistration object to evaluate.</param>
+    /// <param name="currentSet">The current set the object belongs to.</param>
     private void Evaluate(ProximityRegistration obj, HashSet<ProximityRegistration> currentSet)
     {
         if (!ProximityTarget) return;

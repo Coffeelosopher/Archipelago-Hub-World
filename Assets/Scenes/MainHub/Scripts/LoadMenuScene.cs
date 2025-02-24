@@ -1,11 +1,19 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// This class is responsible for loading the Menu Scene if it is not already loaded.
+/// </summary>
 public class LoadMenuScene : MonoBehaviour
 {
-    // If the Menu Scene is not already loaded, it is loaded.
-    // This is necessary due to the way Unity loads scenes in the built project.
+    /// <summary>
+    /// A flag to ensure the scene is loaded only once.
+    /// </summary>
     float loadScene = 0;
+
+    /// <summary>
+    /// Checks if the Menu Scene is loaded and loads it if not.
+    /// </summary>
     void Update()
     {
         if(loadScene == 0)

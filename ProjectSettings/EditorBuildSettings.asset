@@ -9,9 +9,6 @@ EditorBuildSettings:
     path: Assets/Scenes/MainHub/Scenes/MainHub.unity
     guid: 5425228901f04644099c6669e32be5ef
   - enabled: 1
-    path: Assets/Scenes/eric test/eric test.unity
-    guid: 75eb63cf303bb8e47b6212d62f7a0cf6
-  - enabled: 1
     path: Assets/Scenes/float/float.unity
     guid: d2869b7292b2529418b9da7ebbc54e2e
   - enabled: 1

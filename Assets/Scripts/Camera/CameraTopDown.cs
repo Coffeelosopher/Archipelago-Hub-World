@@ -1,5 +1,9 @@
 using UnityEngine;
 
+/// <summary>
+/// Controls the top-down camera behavior, including following a target, 
+/// adjusting position and rotation, and handling various camera settings.
+/// </summary>
 public class CameraTopDown : MonoBehaviour
 {
     [Header("Camera Settings")]
@@ -82,7 +86,11 @@ public class CameraTopDown : MonoBehaviour
         transform.position = smoothedPosition;
     }
 
-    // Change the target object to follow
+    /// <summary>
+    /// Changes the target object for the camera to follow and the player mesh to hide.
+    /// </summary>
+    /// <param name="newTarget">The new target Transform for the camera to follow.</param>
+    /// <param name="newPlayerMesh">The new player GameObject whose mesh will be hidden.</param>
     public void ChangeTarget(Transform newTarget, GameObject newPlayerMesh)
     {
         if (newTarget == null)
@@ -117,6 +125,9 @@ public class CameraTopDown : MonoBehaviour
         ToggleMeshRenderer(true);
     }
     
+    /// <summary>
+    /// Updates the camera position based on the target and offset values.
+    /// </summary>
     private void UpdateCameraPosition()
     {
         // Set the camera offset based on camera angle and the target object
@@ -128,6 +139,10 @@ public class CameraTopDown : MonoBehaviour
         transform.rotation = Quaternion.Euler(cameraAngle, rotationY, 0.0f);
     }
     
+    /// <summary>
+    /// Toggles the visibility of the player's body mesh.
+    /// </summary>
+    /// <param name="show">If true, the mesh is shown; otherwise, it is hidden.</param>
     private void ToggleMeshRenderer(bool show = true)
     {
         // Check if the player body has a mesh renderer

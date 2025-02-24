@@ -3,6 +3,9 @@ using Unity.Jobs;
 using Unity.Collections;
 using Unity.Burst;
 
+/// <summary>
+/// Class responsible for generating and animating a cartoony water mesh.
+/// </summary>
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class CartoonyWater : MonoBehaviour
 {
@@ -28,6 +31,9 @@ public class CartoonyWater : MonoBehaviour
 
     private JobHandle waveJobHandle;
 
+    /// <summary>
+    /// Initializes the water mesh and sets up the necessary data structures.
+    /// </summary>
     void Start()
     {
         GenerateMesh();
@@ -44,6 +50,9 @@ public class CartoonyWater : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Schedules the wave job to animate the water mesh.
+    /// </summary>
     void Update()
     {
         WaveJob waveJob = new WaveJob
@@ -59,6 +68,10 @@ public class CartoonyWater : MonoBehaviour
         waveJobHandle = waveJob.Schedule(baseVertices.Length, 64);
     }
 
+    /// <summary>
+    /// Completes the wave job and updates the mesh with the displaced vertices.
+    /// Also updates the vertex colors if enabled.
+    /// </summary>
     void LateUpdate()
     {
         waveJobHandle.Complete();
@@ -80,12 +93,18 @@ public class CartoonyWater : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Disposes of the native arrays to free up memory.
+    /// </summary>
     void OnDestroy()
     {
         if (displacedVertices.IsCreated) displacedVertices.Dispose();
         if (nativeVertices.IsCreated) nativeVertices.Dispose();
     }
 
+    /// <summary>
+    /// Job struct for animating the water mesh vertices using wave calculations.
+    /// </summary>
     [BurstCompile]
     struct WaveJob : IJobParallelFor
     {
@@ -96,6 +115,10 @@ public class CartoonyWater : MonoBehaviour
         public float frequency;
         public float speed;
 
+        /// <summary>
+        /// Executes the wave calculation for each vertex.
+        /// </summary>
+        /// <param name="i">The index of the vertex to process.</param>
         public void Execute(int i)
         {
             Vector3 vertex = baseVertices[i];
@@ -105,6 +128,9 @@ public class CartoonyWater : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Generates the initial water mesh with specified dimensions and cell size.
+    /// </summary>
     void GenerateMesh()
     {
         int resX = Mathf.RoundToInt(sizeX / cellSize);
@@ -151,6 +177,10 @@ public class CartoonyWater : MonoBehaviour
         GetComponent<MeshFilter>().mesh = mesh;
     }
 
+    /// <summary>
+    /// Converts the mesh to a low-poly version by duplicating vertices for each triangle.
+    /// </summary>
+    /// <param name="mesh">The mesh to convert.</param>
     void ConvertToLowPoly(Mesh mesh)
     {
         Vector3[] oldVertices = mesh.vertices;
