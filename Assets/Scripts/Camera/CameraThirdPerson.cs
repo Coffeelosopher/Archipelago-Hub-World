@@ -73,6 +73,9 @@ public class CameraThirdPerson : MonoBehaviour
         // Smoothly move the camera to the desired position
         transform.position = Vector3.Lerp(transform.position, desiredPosition, 1.0f);
         transform.LookAt(target);
+
+        // Rotate the player to match the camera's horizontal rotation
+        target.rotation = Quaternion.Euler(0, currentAngleX, 0);
     }
     
     public void OnValidate()

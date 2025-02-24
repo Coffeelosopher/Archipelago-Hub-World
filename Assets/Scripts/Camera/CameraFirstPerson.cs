@@ -82,6 +82,11 @@ public class CameraFirstPerson : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         
+        // Set the camera's rotation to match the player's rotation
+        rotationX = player.eulerAngles.x;
+        rotationY = player.eulerAngles.y;
+        transform.rotation = Quaternion.Euler(rotationX, rotationY, 0f);
+
         // Hide the player's body mesh
         ToggleMeshRenderer(false);
     }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class SimplePlaneController : MonoBehaviour
+public class AirPlaneController : MonoBehaviour
 {
     private Rigidbody rb;
 
