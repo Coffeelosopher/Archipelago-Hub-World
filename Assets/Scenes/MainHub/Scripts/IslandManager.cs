@@ -2,29 +2,48 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// Manages the generation and placement of islands and portals in a circular pattern.
+/// </summary>
 public class IslandManager : MonoBehaviour
 {
+    /// <summary>
+    /// Prefab for the island.
+    /// </summary>
     public GameObject islandPrefab;
-    public float radius = 1000f; // Radius of the circle
-    public float minHeight = 10f; // Minimum height for islands
-    public float maxHeight = 50f; // Maximum height for islands
-    public float minDistanceBetweenIslands = 50f; // Minimum distance between islands
     
+    public float radius = 1000f;
+    public float minHeight = 10f;
+    public float maxHeight = 50f;
+    public float minDistanceBetweenIslands = 50f;
+
+    /// <summary>
+    /// Prefab for the portal.
+    /// </summary>
     public GameObject portalPrefab;
+
+    /// <summary>
+    /// Prefab for the text above the portal.
+    /// </summary>
     public GameObject textPrefab;
 
+    /// <summary>
+    /// List of positions where islands are placed.
+    /// </summary>
     private List<Vector3> islandPositions = new List<Vector3>();
 
+    /// <summary>
+    /// Initializes the island manager and generates islands in a circle.
+    /// </summary>
     void Start()
     {
-        // if (SceneManager.GetActiveScene().name == SceneManager.GetSceneByName(Global.Manager.mainHubName).name)
-        // {
-            GenerateIslandsInCircle();
-            islandPositions.Add(new Vector3(0, 120, 0)); // Start position of the player
-        // }
+        GenerateIslandsInCircle();
+        islandPositions.Add(new Vector3(0, 120, 0)); // Start position of the player
     }
 
-
+    /// <summary>
+    /// Generates islands in a circular pattern and places portals on them.
+    /// </summary>
     void GenerateIslandsInCircle()
     {
         List<string> scenes = new List<string>();
@@ -50,7 +69,6 @@ public class IslandManager : MonoBehaviour
         
         for (int i = 0; i < scenes.Count; i++)
         {
-
             Vector3 position;
             bool positionValid;
             float currentRadius = radius;
@@ -92,7 +110,7 @@ public class IslandManager : MonoBehaviour
             // Instantiate the portal
             GameObject portal = Instantiate(portalPrefab, position + Vector3.up * 30, Quaternion.identity);
             
-            //scale the portal by 30
+            // Scale the portal by 30
             portal.transform.localScale = new Vector3(30, 30, 30);
             
             Debug.Log("Created portal for scene: " + scenes[i]);
@@ -123,6 +141,11 @@ public class IslandManager : MonoBehaviour
         }
     }
     
+    /// <summary>
+    /// Creates a text object above the portal displaying the scene name.
+    /// </summary>
+    /// <param name="portal">The portal GameObject.</param>
+    /// <param name="sceneName">The name of the scene to display.</param>
     private void CreateTextAbovePortal(GameObject portal, string sceneName)
     {
         if (textPrefab == null)

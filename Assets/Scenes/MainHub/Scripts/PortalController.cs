@@ -2,13 +2,29 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
 
+/// <summary>
+/// Controls the portal behavior, including detecting player entry and exit,
+/// and transitioning to the target scene.
+/// </summary>
 public class PortalController : MonoBehaviour
 {
+    /// <summary>
+    /// The name of the target scene to load when the player enters the portal.
+    /// </summary>
     public string targetScene; 
+
     private bool playerInside = false;
     private float timeInside = 0f;
+
+    /// <summary>
+    /// The coroutine that checks if the player is inside the portal.
+    /// </summary>
     private Coroutine checkCoroutine;
 
+    /// <summary>
+    /// Called when another collider enters the portal's trigger collider.
+    /// </summary>
+    /// <param name="other">The collider that entered the trigger.</param>
     void OnTriggerEnter(Collider other)
     {
         Debug.Log("Player entered portal");
@@ -20,6 +36,10 @@ public class PortalController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Called when another collider exits the portal's trigger collider.
+    /// </summary>
+    /// <param name="other">The collider that exited the trigger.</param>
     void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -31,6 +51,10 @@ public class PortalController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Coroutine that checks if the player is inside the portal and handles scene transition.
+    /// </summary>
+    /// <returns>An IEnumerator for the coroutine.</returns>
     private IEnumerator CheckPlayerInside()
     {
         while (playerInside)

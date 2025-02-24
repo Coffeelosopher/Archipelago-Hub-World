@@ -9,9 +9,6 @@ EditorBuildSettings:
     path: Assets/Scenes/MainHub/Scenes/MainHub.unity
     guid: 5425228901f04644099c6669e32be5ef
   - enabled: 1
-    path: Assets/Scenes/erictest/erictest.unity
-    guid: b38a72670c624924f83f2ab9349d3d6f
-  - enabled: 1
     path: Assets/Scenes/float/float.unity
     guid: d2869b7292b2529418b9da7ebbc54e2e
   - enabled: 1
@@ -29,9 +26,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/UI/Menu/Scenes/Menu.unity
     guid: d8a8a3a90d0928740b495bf0cc04ce14
-  - enabled: 1
-    path: Assets/Scenes/erictest_001/erictest.unity
-    guid: 520d9740298bd9449abd6dd14776d311
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
