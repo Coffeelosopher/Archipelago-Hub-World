@@ -7,6 +7,9 @@
     <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="Fixed ProjectStartupHandler.cs">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scenes/MainHub.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scenes/MainHub.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Settings/PC_RPAsset.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Settings/PC_RPAsset.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/GraphicsSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/GraphicsSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -47,7 +50,7 @@
 }</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Standalone Player" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="$PROJECT_DIR$/../build\SpaceTest.exe" />
+      <option name="EXE_PATH" value="$USER_HOME$/Downloads/newtest\SpaceTest.exe" />
       <option name="PROGRAM_PARAMETERS" value="" />
       <option name="WORKING_DIRECTORY" value="C:\Dev\VStudio\TOP\build" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -114,7 +117,7 @@
       <workItem from="1739802396743" duration="550000" />
       <workItem from="1739803288864" duration="672000" />
       <workItem from="1740152924649" duration="633000" />
-      <workItem from="1740380983550" duration="400000" />
+      <workItem from="1740380983550" duration="3803000" />
     </task>
     <task id="LOCAL-00001" summary="Fixed ProjectStartupHandler.cs">
       <option name="closed" value="true" />
