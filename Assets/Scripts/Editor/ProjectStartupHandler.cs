@@ -2,7 +2,6 @@
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Handles project startup events in the Unity Editor.
@@ -12,11 +11,12 @@ public static class ProjectStartupHandler
 {
     static ProjectStartupHandler()
     {
+        // Subscribe a new method to the EditorApplication.update event
         EditorApplication.update += OnProjectLoad;
     }
 
     /// <summary>
-    /// Called when the project is loaded. Opens the main scene if the default scene is active.
+    /// Called when when the EditorApplication.update Event is called. Opens the main scene if the default scene is active.
     /// </summary>
     private static void OnProjectLoad()
     {
