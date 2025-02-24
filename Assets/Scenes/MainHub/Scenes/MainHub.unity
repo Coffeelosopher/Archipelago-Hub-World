@@ -326,6 +326,33 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e5d47ce4486a98d49aad6a5f2e619c42, type: 3}
   m_PrefabInstance: {fileID: 1851804839}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &699843092 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5896199434535410808, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
+  m_PrefabInstance: {fileID: 1726148034739304479}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &699843096
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 699843092}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2432090755550338912, guid: e29e4c62616de00449135c90f11887d0, type: 3}
 --- !u!1 &764993218
 GameObject:
   m_ObjectHideFlags: 0
@@ -441,7 +468,7 @@ MonoBehaviour:
   radius: 500
   minHeight: 80
   maxHeight: 200
-  minDistanceBetweenIslands: 100
+  minDistanceBetweenIslands: 500
   portalPrefab: {fileID: 5212287679650241267, guid: 7d979a4bb30c8054bb8b6974c9230cb3, type: 3}
   textPrefab: {fileID: 5013085511156293903, guid: ac82b27983414054ba0d6aebfc072e88, type: 3}
 --- !u!1001 &829637866
@@ -741,12 +768,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2816325821042834971, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2816325821042834971, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2816325821042834971, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2816325821042834971, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2816325821042834971, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 70
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 2816325821042834971, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
       propertyPath: m_LocalPosition.z
@@ -787,7 +826,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5896199434535410808, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 699843096}
   m_SourcePrefab: {fileID: 100100000, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
