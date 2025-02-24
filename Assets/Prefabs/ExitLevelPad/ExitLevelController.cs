@@ -12,6 +12,11 @@ public class ExitLevelEditor : MonoBehaviour
     {
         if (other.CompareTag("Player")) 
         {
+            if (SceneManager.sceneCount == 1)
+            {
+                SceneManager.LoadScene(Global.Manager.mainHubPath);
+                return;
+            }
             SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene().name);
             SceneManager.LoadSceneAsync(Global.Manager.mainHubPath, LoadSceneMode.Additive).completed += (op) =>
             {
