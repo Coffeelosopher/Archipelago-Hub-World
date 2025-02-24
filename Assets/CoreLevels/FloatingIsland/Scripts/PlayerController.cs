@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
     public float speed = 5f;
     public float jumpHeight = 2f;
     public float gravity = 9.81f;
+    public bool isGrounded = true;
 
     [Header("Ground Check Settings")]
     [Tooltip("Transform at the player's feet used for ground detection")]
@@ -44,7 +45,7 @@ public class PlayerController : MonoBehaviour
 
     void HandleGravityAndJump()
     {
-        bool isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
 
         if (isGrounded && velocity.y < 0)
         {

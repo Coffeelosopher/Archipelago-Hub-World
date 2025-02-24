@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class CameraFirstPerson : MonoBehaviour
@@ -25,10 +26,19 @@ public class CameraFirstPerson : MonoBehaviour
     [Tooltip("Maximum vertical angle the camera can look")]
     public float maxVerticalAngle = 90f;
 
+    [Header("View Bobbing Settings")]
+    [Tooltip("Amount of bobbing")]
+    public float bobbingAmount = 0.05f;
+
+    [Tooltip("Speed of bobbing")]
+    public float bobbingSpeed = 14f;
+    
     private float rotationX = 0f; // Tracks vertical rotation
     private float rotationY = 0f; // Tracks horizontal rotation
     private float currentMouseX; // Tracks current mouse movement on X axis
     private float currentMouseY; // Tracks current mouse movement on Y axis
+    private float bobbingTimer = 0f; // Timer for view bobbing
+    private PlayerController playerController; // Reference to the player controller
 
     private void Start()
     {
@@ -41,6 +51,9 @@ public class CameraFirstPerson : MonoBehaviour
         
         // Hide the player's body mesh
         ToggleMeshRenderer(false);
+        
+        // Get the player controller component
+        playerController = player.GetComponent<PlayerController>();
     }
 
     private void Update()
@@ -55,6 +68,7 @@ public class CameraFirstPerson : MonoBehaviour
         
         // Rotate the camera horizontally (left and right)
         rotationY += currentMouseX;
+        
     }
 
     private void LateUpdate()
@@ -62,10 +76,44 @@ public class CameraFirstPerson : MonoBehaviour
         // Apply vertical and horizontal rotation to the camera
         transform.rotation = Quaternion.Euler(rotationX, rotationY, 0f);
 
+
+        if (playerController.isGrounded)
+        {
+
+            // Calculate bobbing effect
+            float waveslice = 0.0f;
+            float horizontal = Input.GetAxis("Horizontal");
+            float vertical = Input.GetAxis("Vertical");
+
+            if (Math.Abs(horizontal) == 0 && Math.Abs(vertical) == 0)
+            {
+                bobbingTimer = 0.0f;
+            }
+            else
+            {
+                waveslice = Mathf.Sin(bobbingTimer);
+                bobbingTimer += bobbingSpeed * Time.deltaTime;
+                if (bobbingTimer > Mathf.PI * 2)
+                {
+                    bobbingTimer -= Mathf.PI * 2;
+                }
+            }
+
+            if (waveslice != 0)
+            {
+                float translateChange = waveslice * bobbingAmount;
+                float totalAxes = Mathf.Abs(horizontal) + Mathf.Abs(vertical);
+                totalAxes = Mathf.Clamp(totalAxes, 0.0f, 1.0f);
+                translateChange *= totalAxes;
+                transform.position += Vector3.up * translateChange;
+            }
+        }
+
+        /*
         transform.position = player.position;
         // Moves camera up to head level
         transform.position += Vector3.up * cameraHeight;
-
+        */
         // Rotate the player body horizontally (left and right)
         player.Rotate(Vector3.up * currentMouseX);
     }
