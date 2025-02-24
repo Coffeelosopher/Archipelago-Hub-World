@@ -1,4 +1,4 @@
-Codename HubWorld
+Archipelago
 
 Copyright (c) 2025 Scherer, Velten and Nicklis, Nico and Kippler, Andreas and Bormann, Tim and  Horwedel, Jonas and Grabo, Eric and Guer, Frederik 
 
