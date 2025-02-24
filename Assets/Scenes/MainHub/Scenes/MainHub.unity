@@ -389,6 +389,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1048406549023780195, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
+      propertyPath: sprintSpeed
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 1048406549023780195, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
       propertyPath: playerCamera
       value: 
       objectReference: {fileID: 1973183548}

@@ -31,7 +31,7 @@ public class CameraFirstPerson : MonoBehaviour
     public float bobbingAmount = 0.05f;
 
     [Tooltip("Speed of bobbing")]
-    public float bobbingSpeed = 14f;
+    public float baseBobbingSpeed = 14f;
     
     private float rotationX = 0f; // Tracks vertical rotation
     private float rotationY = 0f; // Tracks horizontal rotation
@@ -92,7 +92,12 @@ public class CameraFirstPerson : MonoBehaviour
             else
             {
                 waveslice = Mathf.Sin(bobbingTimer);
-                bobbingTimer += bobbingSpeed * Time.deltaTime;
+                float currentSpeed = playerController.speed;
+                if (Input.GetKey(KeyCode.LeftShift))
+                {
+                    currentSpeed = playerController.sprintSpeed;
+                }
+                bobbingTimer += baseBobbingSpeed * (currentSpeed / playerController.speed) * Time.deltaTime;
                 if (bobbingTimer > Mathf.PI * 2)
                 {
                     bobbingTimer -= Mathf.PI * 2;

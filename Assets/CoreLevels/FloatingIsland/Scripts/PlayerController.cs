@@ -4,7 +4,8 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement Settings")]
-    public float speed = 5f;
+    public float speed = 8f;
+    public float sprintSpeed = 16f;
     public float jumpHeight = 2f;
     public float gravity = 9.81f;
     public bool isGrounded = true;
@@ -35,12 +36,17 @@ public class PlayerController : MonoBehaviour
         HandleGravityAndJump();
     }
 
+
     void HandleMovement()
     {
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
+
+        // Check if the Shift key is pressed for sprinting
+        float currentSpeed = Input.GetKey(KeyCode.LeftShift) ? sprintSpeed : speed;
+
         Vector3 move = transform.right * x + transform.forward * z;
-        controller.Move(move * speed * Time.deltaTime);
+        controller.Move(move * currentSpeed * Time.deltaTime);
     }
 
     void HandleGravityAndJump()
