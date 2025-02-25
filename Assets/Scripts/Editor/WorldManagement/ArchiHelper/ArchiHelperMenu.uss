@@ -1,0 +1,132 @@
+.hellouserlabel {
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(68, 138, 255);
+    -unity-text-align: middle-left;
+}
+
+.loginButton {
+    background-color: rgb(68, 138, 255);
+    color: white;
+    border-radius: 5px;
+    border-width: 0px;
+    padding: 5px 10px;
+    font-size: 16px;
+    cursor: link;
+}
+
+.loginButton:hover {
+    background-color: rgb(75, 150, 255);
+    transition: background-color 0.3s ease-out;
+}
+
+.loginButton:active {
+    background-color: rgb(40, 100, 200);
+}
+
+.horizontalLayout {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(200, 200, 200);
+    width: 100%;
+}
+
+.loginInputField {
+    flex: 1;
+    height: 30px;
+    font-size: 20px;
+}
+.unity-text-field__placeholder > .unity-base-text-field__input {
+    color: #969696
+}
+
+
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    padding-top: 2px;
+    padding-bottom: 2px;
+
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(200, 200, 200);
+}
+
+.submenu {
+    display: flex;
+    flex-direction: row;
+    height: 40px;
+}
+
+
+.menuButton {
+    background-color: rgb(68, 138, 180);
+    color: white;
+    border-radius: 5px;
+    border-width: 0px;
+    margin: 2px;
+    font-size: 16px;
+    cursor: link;
+    flex: 1;
+}
+.selectedMenuButton{
+    background-color: rgb(40, 100, 150);
+    color: white;
+    border-radius: 5px;
+    border-width: 0px;
+    margin: 2px;
+    font-size: 16px;
+    cursor: link;
+    flex: 1;
+}
+.selectedMenuButton:hover {
+    background-color: rgb(35, 90, 140);
+    transition: background-color 0.3s ease-out;
+}
+
+
+.menuButton:hover {
+    background-color: rgb(75, 170, 210);
+    transition: background-color 0.3s ease-out;
+}
+.menuButton:active {
+    background-color: rgb(40, 100, 150);
+    transition: background-color 0.05s ease-out;
+}
+
+
+
+.pageHeader {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(120, 120, 120);
+}
+
+.refreshButton {
+    background-color: rgb(24, 109, 116);
+    color: white;
+    border-radius: 5px;
+    border-width: 0px;
+    padding: 5px 10px;
+    font-size: 16px;
+    cursor: link;
+    width: 30%;
+    transition: width 0.5s ease-out;
+}
+.refreshButton:hover {
+    background-color: rgb(31, 151, 161);
+    transition: background-color 0.3s ease-out, width 0.5s ease-out;
+}
+.refreshButton:active {
+    transition: background-color 0.05s ease-out, width 0.5s ease-out;
+    background-color: rgb(18, 84, 89);
+}

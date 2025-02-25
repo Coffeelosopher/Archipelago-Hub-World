@@ -1,0 +1,97 @@
+﻿
+    using UnityEngine;
+    using UnityEditor;
+    using UnityEditor.SceneTemplate;
+    using UnityEditor.SceneManagement;
+    using UnityEngine;
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using PlasticGui;
+
+
+    public class CreateWorldProcess : MonoBehaviour
+    {
+        private const string baseSavePath = "Assets/Scenes/";
+        
+        
+        /// <summary>
+        /// Instantiates a new scene from the given template and saves it.
+        /// </summary>
+        /// <param name="template">The scene template to instantiate.</param>
+        public static void InstantiateSceneTemplate(SceneTemplateAsset template, string projectName)
+        {
+            if (template == null)
+            {
+                Debug.LogError("Scene template is null!");
+                return;
+            }
+            if (Application.isPlaying)
+            {
+                Debug.LogWarning("Cannot create a new scene while the game is running.");
+                return;
+            }
+
+            string sceneFolder = CreateUniqueSceneFolder(projectName);
+            string scenePath = Path.Combine(sceneFolder, $"{projectName}.unity");  // Use projectName as scene name
+
+            Debug.Log($"Instantiating scene template: {template.name}, Saving to: {scenePath}");
+
+            var instantiatedScene = SceneTemplateService.Instantiate(template, false, null).scene;
+
+            // Save the scene inside its dedicated folder
+            EditorSceneManager.SaveScene(instantiatedScene, scenePath);
+            AssetDatabase.Refresh();
+
+            // Add the scene to the build settings
+            AddSceneToBuildSettings(scenePath);
+        }
+        
+        private static string CreateUniqueSceneFolder(string projectName)
+        {
+            EnsureBaseSavePathExists();
+
+            string folderPath = Path.Combine(baseSavePath, projectName);
+            int index = 1;
+            string uniqueFolder = folderPath;
+
+            // Ensure unique folder name
+            while (Directory.Exists(uniqueFolder))
+            {
+                uniqueFolder = $"{folderPath}_{index:D3}";
+                index++;
+            }
+
+            Directory.CreateDirectory(uniqueFolder);
+            AssetDatabase.Refresh();
+
+            return uniqueFolder;
+        }
+
+        private static void AddSceneToBuildSettings(string scenePath)
+        {
+            var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+            if (!scenes.Exists(scene => scene.path == scenePath))
+            {
+                scenes.Add(new EditorBuildSettingsScene(scenePath, true));
+                EditorBuildSettings.scenes = scenes.ToArray();
+                Debug.Log($"Added {scenePath} to build settings.");
+
+            }
+        }
+        
+        private static void EnsureBaseSavePathExists()
+        {
+            if (!Directory.Exists(baseSavePath))
+            {
+                Directory.CreateDirectory(baseSavePath);
+                AssetDatabase.Refresh();
+            }
+        }
+
+
+
+
+
+
+    }

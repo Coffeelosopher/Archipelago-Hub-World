@@ -1,0 +1,386 @@
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
+using UnityEditor.SceneTemplate;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+
+public class ArchiHelperMenu : EditorWindow
+{
+    /// <summary>
+    /// Menu has multiple Pages:
+    /// Login: User enters his Username (inf4201) and presses login (no password)
+    /// Main: User can select "create new world", "download worlds", "upload my worlds", "delete my worlds"
+    /// -> "create new world"-page has a textfield for the world name and a button to create the world and modes
+    /// -> "download worlds"-page has a world list browser
+    /// -> "upload my worlds"-shows current working changes and allows to upload them
+    /// -> "delete my worlds"-shows a list of worlds and allows to delete them (from repo)
+    ///
+    /// All Pages have a Login info bord at the top showing the current user and a logout button
+    /// </summary>
+    [SerializeField]
+    private VisualTreeAsset m_VisualTreeAsset;
+    
+
+    [MenuItem("Tools/ArchiHelperMenu")]
+    public static void ShowArchiHelper()
+    {
+        ArchiHelperMenu wnd = GetWindow<ArchiHelperMenu>();
+        wnd.titleContent = new GUIContent("ArchiHelper");
+    }
+    
+    
+    /// <summary>
+    /// Contains all scene templates that can be used to create new levels.
+    /// </summary>
+    private static List<SceneTemplateAsset> sceneTemplates = new List<SceneTemplateAsset>();
+    
+
+    private static string projectName = string.Empty;
+
+    
+    private string gUsername = "";
+    //0 = empty, 1 = My Worlds, 2 = Create World, 3 = Download Worlds, 4 = Sync/Publish Worlds
+    private int gCurrentPageIndex = 0;
+    private VisualElement gPageContainer;
+
+    public void CreateGUI()
+    {
+        VisualElement root = rootVisualElement;
+        m_VisualTreeAsset.CloneTree(root);
+        var styleSheetPath = "Assets/Editor/WorldManagement/ArchiHelper/ArchiHelperMenu.uss";
+        var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>(styleSheetPath);
+        if (!root.styleSheets.Contains(styleSheet))
+        {
+            root.styleSheets.Add(styleSheet);
+        }
+        
+        CreateUserBanner(root);
+
+        gPageContainer = new VisualElement();
+        gPageContainer.AddToClassList("pageContainer");
+        
+        CreateMenu(root);
+        
+        root.Add(gPageContainer);
+        
+        
+    }
+
+
+    
+
+#region UserBanner
+private void CreateUserBanner(VisualElement root)
+{
+
+    var userLabel = new Label();
+    string loginButtonText = "";
+    var loginButton = new Button();
+    var userInfoBox = root.Q<VisualElement>(name: "userInfoBox");
+    
+    if (string.IsNullOrEmpty(AppDataManager.getUsername()))
+    {
+        Debug.Log("No username found in login.json.");
+        userLabel = new Label("Hello");
+        
+        var usernameInput = new TextField();
+        usernameInput.AddToClassList("loginInputField");
+        
+        SetPlaceholderText(usernameInput, "inf####");
+        
+        loginButton.text = "Login";
+        loginButton.clicked += () =>
+        {
+            AppDataManager.login(usernameInput.text);
+            reloadArchiHelper(root);
+
+        };
+        
+        userLabel.AddToClassList("hellouserlabel");
+        userInfoBox.Add(userLabel);
+        
+        userInfoBox.Add(usernameInput);
+ 
+        loginButton.AddToClassList("loginButton");
+        userInfoBox.Add(loginButton);
+    }
+    else
+    {
+        userLabel = new Label("Hello " + AppDataManager.getUsername() + "!");
+        loginButton.text = "Logout";
+        loginButton.clicked += () =>
+        {
+            AppDataManager.logout();
+            reloadArchiHelper(root);
+        };
+        userLabel.AddToClassList("hellouserlabel");
+        userInfoBox.Add(userLabel);
+
+        loginButton.AddToClassList("loginButton");
+        userInfoBox.Add(loginButton);
+    }
+
+
+}
+//creates a placeholder text for the provided textfield
+public static void SetPlaceholderText( TextField textField, string placeholder)
+{
+    string placeholderClass = TextField.ussClassName + "__placeholder";
+
+    onFocusOut();
+    textField.RegisterCallback<FocusInEvent>(evt => onFocusIn());
+    textField.RegisterCallback<FocusOutEvent>(evt => onFocusOut());
+
+    void onFocusIn()
+    {
+        if (textField.ClassListContains(placeholderClass))
+        {
+            textField.value = string.Empty;
+            textField.RemoveFromClassList(placeholderClass);
+        }
+    }
+
+    void onFocusOut()
+    {
+        if (string.IsNullOrEmpty(textField.text))
+        {
+            textField.SetValueWithoutNotify(placeholder);
+            textField.AddToClassList(placeholderClass);
+        }
+    }
+}
+
+private void reloadArchiHelper(VisualElement root)
+{
+    root.Clear();
+    CreateGUI();
+}
+
+#endregion
+
+#region Menu
+
+private void CreateMenu(VisualElement root)
+{
+    var menu = new VisualElement();
+    menu.AddToClassList("menu");
+    root.Add(menu);
+    
+    var menubar1 = new VisualElement();
+    var menubar2 = new VisualElement();
+    
+    menubar1.AddToClassList("submenu");
+    menubar2.AddToClassList("submenu");
+    
+    menu.Add(menubar1);
+    menu.Add(menubar2);
+
+    var myWorldsButton = new Button();
+    myWorldsButton.text = "My Worlds";
+    myWorldsButton.AddToClassList("menuButton");
+    myWorldsButton.clicked += () => menuButtonHandler(1, myWorldsButton);
+    menubar1.Add(myWorldsButton);
+
+    var createWorldButton = new Button();
+    createWorldButton.text = "Create World";
+    createWorldButton.AddToClassList("menuButton");
+    createWorldButton.clicked += () => menuButtonHandler(2, createWorldButton);
+    menubar1.Add(createWorldButton);
+
+    var downloadWorldsButton = new Button();
+    downloadWorldsButton.text = "Download Worlds";
+    downloadWorldsButton.AddToClassList("menuButton");
+    downloadWorldsButton.clicked += () => menuButtonHandler(3, downloadWorldsButton);
+    menubar2.Add(downloadWorldsButton);
+
+    var publishWorldsButton = new Button();
+    publishWorldsButton.text = "Sync/Publish Worlds";
+    publishWorldsButton.AddToClassList("menuButton");
+    publishWorldsButton.clicked += () => menuButtonHandler(4, publishWorldsButton);
+    menubar2.Add(publishWorldsButton);
+}
+private void menuButtonHandler(int menuID, Button sender)
+{
+    gCurrentPageIndex = menuID;
+    
+    foreach (var child in sender.parent.parent.Children())
+    {
+        foreach (var grandChild in child.Children())
+        {
+            if (grandChild is Button button)
+            {
+                button.RemoveFromClassList("selectedMenuButton");
+                button.AddToClassList("menuButton");
+            }
+        }
+    }
+    
+    sender.AddToClassList("selectedMenuButton");
+    sender.RemoveFromClassList("menuButton");
+    
+    RefreshPage();
+
+}
+
+
+private void RefreshPage()
+{
+    gPageContainer.Clear();
+    switch (gCurrentPageIndex)
+    {
+        case 1:
+            CreateMyWorldsPage(gPageContainer);
+            break;
+        case 2:
+            CreateCreateWorldPage(gPageContainer);
+            break;
+        case 3:
+            CreateDownloadWorldsPage(gPageContainer);
+            break;
+        case 4:
+            CreateSyncWorldsPage(gPageContainer);
+            break;
+        default:
+            break;
+    }
+    
+}
+
+private async void refreshButtonClicked(Button button)
+{
+    button.style.width = new Length(100, LengthUnit.Percent);
+    button.text = "Refreshing...";
+    await Task.Yield();
+    refreshAsync(button);
+}
+
+private async Task refreshAsync(Button button)
+{
+    Debug.Log("calling refresh");
+    await GitManager.SparseRefreshRepoAsync();
+    button.text = "\u21BB Refresh";
+    button.style.width = new Length(30, LengthUnit.Percent);
+    Debug.Log("Refreshed");
+}
+
+
+private void CreateMyWorldsPage(VisualElement page)
+{
+    var header = new VisualElement();
+    header.AddToClassList("pageHeader");
+    page.Add(header);
+    
+    
+    var refreshButton = new Button();
+    refreshButton.text = "\u21BB Refresh";
+    refreshButton.AddToClassList("refreshButton");
+    refreshButton.clicked += () => refreshButtonClicked(refreshButton);
+    header.Add(refreshButton);
+    
+    var myWorldsList = new VisualElement();
+    myWorldsList.AddToClassList("worldList");
+    page.Add(myWorldsList);
+}
+
+
+
+private void CreateCreateWorldPage(VisualElement page)
+{
+    LoadSceneTemplates();
+    
+    var createWorldLabel = new Label("Create World");
+    createWorldLabel.AddToClassList("pageTitle");
+    page.Add(createWorldLabel);
+    
+    
+    var projectNameInput = new TextField();
+    projectNameInput.AddToClassList("projectNameInput");
+    projectNameInput.RegisterValueChangedCallback(evt => projectName = evt.newValue);
+    page.Add(projectNameInput);
+    
+    foreach (SceneTemplateAsset template in sceneTemplates)
+    {
+        var button = new Button(() =>
+        {
+            if (!string.IsNullOrEmpty(projectName))
+            {
+                CreateWorldProcess.InstantiateSceneTemplate(template, projectName);
+            }
+            else
+            {
+                EditorUtility.DisplayDialog("Error", "Please enter a project name before creating the scene.", "OK");
+            }
+        })
+        {
+            text = $"Create {template.name} Game"
+        };
+        button.style.width = new Length(90, LengthUnit.Percent);
+        button.style.height = 50;
+        button.AddToClassList("sceneTemplateButton");
+        page.Add(button);
+        page.Add(new VisualElement { style = { height = 10 } }); // Add spacing between buttons
+    }
+}
+
+private static void LoadSceneTemplates()
+{
+    sceneTemplates.Clear();
+    string[] guids = AssetDatabase.FindAssets("t:SceneTemplateAsset", new[] { "Assets/CoreLevels" });
+
+    foreach (string guid in guids)
+    {
+        string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+        SceneTemplateAsset template = AssetDatabase.LoadAssetAtPath<SceneTemplateAsset>(assetPath);
+        if (template != null)
+        {
+            sceneTemplates.Add(template);
+        }
+    }
+}
+
+
+private void CreateDownloadWorldsPage(VisualElement page)
+{
+    
+    var downloadWorldsLabel = new Label("Download Worlds");
+    downloadWorldsLabel.AddToClassList("pageTitle");
+    page.Add(downloadWorldsLabel);
+    
+    var downloadWorldsList = new VisualElement();
+    downloadWorldsList.AddToClassList("worldList");
+    page.Add(downloadWorldsList);
+
+    
+    var downloadWorldsListButton = new Button();
+    downloadWorldsListButton.text = "Refresh";
+    downloadWorldsListButton.AddToClassList("worldListButton");
+    downloadWorldsListButton.clicked += () => Debug.Log("Refresh");
+    downloadWorldsList.Add(downloadWorldsListButton);
+}
+
+private void CreateSyncWorldsPage(VisualElement page)
+{
+    
+    var syncWorldsLabel = new Label("Sync/Publish Worlds");
+    syncWorldsLabel.AddToClassList("pageTitle");
+    page.Add(syncWorldsLabel);
+    
+    var syncWorldsList = new VisualElement();
+    syncWorldsList.AddToClassList("worldList");
+    page.Add(syncWorldsList);
+
+    
+    var syncWorldsListButton = new Button();
+    syncWorldsListButton.text = "Refresh";
+    syncWorldsListButton.AddToClassList("worldListButton");
+    syncWorldsListButton.clicked += () => Debug.Log("Refresh");
+    syncWorldsList.Add(syncWorldsListButton);
+}
+
+
+#endregion
+
+
+}
