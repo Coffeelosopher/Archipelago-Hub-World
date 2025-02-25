@@ -23,8 +23,8 @@ public class CharacterSwapper : MonoBehaviour
         humanRigidbody = human.GetComponent<Rigidbody>();
         
         // Set the initial active state
-        plane.SetActive(true);
-        human.SetActive(false);
+        plane.SetActive(false);
+        human.SetActive(true);
     }
 
 
