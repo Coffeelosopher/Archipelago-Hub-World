@@ -12,7 +12,7 @@
 
     public class CreateWorldProcess : MonoBehaviour
     {
-        private const string baseSavePath = "Assets/Scenes/";
+        private const string baseSavePath = "Assets/UserContent/MyWorlds";
         
         
         /// <summary>

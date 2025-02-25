@@ -49,7 +49,7 @@ public class ArchiHelperMenu : EditorWindow
     {
         VisualElement root = rootVisualElement;
         m_VisualTreeAsset.CloneTree(root);
-        var styleSheetPath = "Assets/Editor/WorldManagement/ArchiHelper/ArchiHelperMenu.uss";
+        var styleSheetPath = "Assets/Scripts/Editor/WorldManagement/ArchiHelper/ArchiHelperMenu.uss";
         var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>(styleSheetPath);
         if (!root.styleSheets.Contains(styleSheet))
         {
@@ -279,9 +279,35 @@ private void CreateMyWorldsPage(VisualElement page)
     refreshButton.clicked += () => refreshButtonClicked(refreshButton);
     header.Add(refreshButton);
     
+    var localLabel = new Label("Local:");
+    localLabel.AddToClassList("onOffTypeLabel");
+    page.Add(localLabel);
+    
     var myWorldsList = new VisualElement();
     myWorldsList.AddToClassList("worldList");
     page.Add(myWorldsList);
+    
+    fetchWorldsList(myWorldsList);
+    
+    var remoteLabel = new Label("Online Available:");
+    remoteLabel.AddToClassList("onOffTypeLabel");
+    page.Add(remoteLabel);
+}
+
+//fetch worlds list by listing folder names in Assets/UserContent/MyWorlds/*
+//create a button for each world
+
+private void fetchWorldsList(VisualElement list)
+{
+    string[] worldFolders = AssetDatabase.GetSubFolders("Assets/UserContent/MyWorlds");
+    foreach (string folder in worldFolders)
+    {
+        string worldName = folder.Substring(folder.LastIndexOf('/') + 1);
+        var button = new Button();
+        button.text = worldName;
+        button.AddToClassList("worldButton");
+        list.Add(button);
+    }
 }
 
 
