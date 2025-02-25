@@ -23,11 +23,15 @@ public class PlayerController : MonoBehaviour
     private CharacterController controller;
     private Vector3 velocity;
 
+    public GameObject robot;
+
+    private Animator Animator;
     void Start()
     {
         controller = GetComponent<CharacterController>();
         Cursor.lockState = CursorLockMode.Locked;
         groundMask = LayerMask.GetMask("Island");
+        Animator = robot.GetComponent<Animator>();
     }
 
     void Update()
@@ -47,6 +51,8 @@ public class PlayerController : MonoBehaviour
 
         Vector3 move = transform.right * x + transform.forward * z;
         controller.Move(move * currentSpeed * Time.deltaTime);
+        
+        Animator.SetFloat("speed", move.magnitude);
     }
 
     void HandleGravityAndJump()
