@@ -651,7 +651,7 @@ Transform:
   m_GameObject: {fileID: 554352699}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 22.8, y: 64.30232, z: -19.1}
+  m_LocalPosition: {x: 0, y: 130, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -971,8 +971,8 @@ MonoBehaviour:
   islandPrefab: {fileID: 7135430086373341786, guid: 7543a9a67f815fa4f859f441666ae588, type: 3}
   radius: 500
   minHeight: 80
-  maxHeight: 200
-  minDistanceBetweenIslands: 500
+  maxHeight: 400
+  minDistanceBetweenIslands: 200
   portalPrefab: {fileID: 5212287679650241267, guid: 7d979a4bb30c8054bb8b6974c9230cb3, type: 3}
   textPrefab: {fileID: 5013085511156293903, guid: ac82b27983414054ba0d6aebfc072e88, type: 3}
 --- !u!1001 &829637866
@@ -1447,15 +1447,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2816325821042834971, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.6
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2816325821042834971, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 74.2
+      value: 120
       objectReference: {fileID: 0}
     - target: {fileID: 2816325821042834971, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -13.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2816325821042834971, guid: 3f14e10a03ca57445a4042f371cddb35, type: 3}
       propertyPath: m_LocalRotation.w

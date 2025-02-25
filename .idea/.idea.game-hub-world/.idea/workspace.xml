@@ -7,6 +7,7 @@
     <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scenes/MainHub.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scenes/MainHub.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/float/float.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/float/float.unity" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -111,6 +112,7 @@
       <workItem from="1739803288864" duration="672000" />
       <workItem from="1740152924649" duration="633000" />
       <workItem from="1740380983550" duration="3803000" />
+      <workItem from="1740467545168" duration="3323000" />
     </task>
     <task id="LOCAL-00001" summary="Fixed ProjectStartupHandler.cs">
       <option name="closed" value="true" />
