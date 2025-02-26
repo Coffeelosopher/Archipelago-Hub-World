@@ -52,7 +52,11 @@ public class PlayerController : MonoBehaviour
         Vector3 move = transform.right * x + transform.forward * z;
         controller.Move(move * currentSpeed * Time.deltaTime);
         
-        Animator.SetFloat("speed", move.magnitude);
+        // Set animator bools
+        bool isMoving = x != 0 || z != 0;
+        bool isSprinting = Input.GetKey(KeyCode.LeftShift);
+        Animator.SetBool("isWalking", isMoving && !isSprinting);
+        Animator.SetBool("isRunning", isMoving && isSprinting);
     }
 
     void HandleGravityAndJump()
