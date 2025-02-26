@@ -66,6 +66,8 @@ public class PlayerController : MonoBehaviour
         bool isSprinting = Input.GetKey(KeyCode.LeftShift);
         Animator.SetBool("isWalking", isMoving && !isSprinting);
         Animator.SetBool("isRunning", isMoving && isSprinting);
+        Animator.SetBool("isFlying", false);
+        Animator.SetBool("isHovering", false);
     }
 
     void HandleGravityAndJump()

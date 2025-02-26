@@ -10,6 +10,7 @@ public class CameraThirdPerson : MonoBehaviour
     
     [Tooltip("The distance from the target")]
     public float distance = 6f;
+    public float height = 2f;
     
     [Tooltip("Field of view of the camera")]
     public float fieldOfView = 70f;
@@ -46,7 +47,7 @@ public class CameraThirdPerson : MonoBehaviour
         // Set the field of view of the camera
         Camera.main.fieldOfView = fieldOfView;
         
-        offset = new Vector3(0, 0, -distance);
+        offset = new Vector3(0, height, -distance);
         UpdateCameraPosition();
     }
 
