@@ -1,2 +1,111 @@
 [OUTPUT] Already up to date.
 [OUTPUT] Already up to date.
+[OUTPUT] Already up to date.
+[OUTPUT] Already up to date.
+[OUTPUT] Already up to date.
+[OUTPUT] Already up to date.
+[OUTPUT] Already up to date.
+[OUTPUT] Already up to date.
+[OUTPUT] Already up to date.
+[OUTPUT] Already up to date.
+[OUTPUT] Already up to date.
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] On branch main
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] You are in a sparse checkout with 100% of tracked files present.
+[OUTPUT] Untracked files:
+[OUTPUT]   (use "git add <file>..." to include in what will be committed)
+[OUTPUT] 	tim/
+[OUTPUT] nothing added to commit but untracked files present (use "git add" to track)
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] On branch main
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] You are in a sparse checkout with 100% of tracked files present.
+[OUTPUT] Untracked files:
+[OUTPUT]   (use "git add <file>..." to include in what will be committed)
+[OUTPUT] 	tim/
+[OUTPUT] nothing added to commit but untracked files present (use "git add" to track)
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] On branch main
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] You are in a sparse checkout with 100% of tracked files present.
+[OUTPUT] Untracked files:
+[OUTPUT]   (use "git add <file>..." to include in what will be committed)
+[OUTPUT] 	inf4102/
+[OUTPUT] 	tim/
+[OUTPUT] nothing added to commit but untracked files present (use "git add" to track)
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] On branch main
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] You are in a sparse checkout with 100% of tracked files present.
+[OUTPUT] Untracked files:
+[OUTPUT]   (use "git add <file>..." to include in what will be committed)
+[OUTPUT] 	inf4102/
+[OUTPUT] 	tim/
+[OUTPUT] nothing added to commit but untracked files present (use "git add" to track)
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] On branch main
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] You are in a sparse checkout with 100% of tracked files present.
+[OUTPUT] Untracked files:
+[OUTPUT]   (use "git add <file>..." to include in what will be committed)
+[OUTPUT] 	inf4102/
+[OUTPUT] 	tim/
+[OUTPUT] nothing added to commit but untracked files present (use "git add" to track)
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] On branch main
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] You are in a sparse checkout with 100% of tracked files present.
+[OUTPUT] Untracked files:
+[OUTPUT]   (use "git add <file>..." to include in what will be committed)
+[OUTPUT] 	inf4102/
+[OUTPUT] nothing added to commit but untracked files present (use "git add" to track)
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] On branch main
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] You are in a sparse checkout with 100% of tracked files present.
+[OUTPUT] Untracked files:
+[OUTPUT]   (use "git add <file>..." to include in what will be committed)
+[OUTPUT] 	inf4102/
+[OUTPUT] nothing added to commit but untracked files present (use "git add" to track)
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] On branch main
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] You are in a sparse checkout with 100% of tracked files present.
+[OUTPUT] Untracked files:
+[OUTPUT]   (use "git add <file>..." to include in what will be committed)
+[OUTPUT] 	inf4102/
+[OUTPUT] nothing added to commit but untracked files present (use "git add" to track)
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] On branch main
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] You are in a sparse checkout with 100% of tracked files present.
+[OUTPUT] Untracked files:
+[OUTPUT]   (use "git add <file>..." to include in what will be committed)
+[OUTPUT] 	inf4102/
+[OUTPUT] nothing added to commit but untracked files present (use "git add" to track)
+[OUTPUT] On branch main
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] You are in a sparse checkout with 100% of tracked files present.
+[OUTPUT] Untracked files:
+[OUTPUT]   (use "git add <file>..." to include in what will be committed)
+[OUTPUT] 	inf4102/
+[OUTPUT] nothing added to commit but untracked files present (use "git add" to track)
+[OUTPUT] Your branch is up to date with 'origin/main'.
+[OUTPUT] [main ec07e9c] Added world
+[OUTPUT]  1 file changed, 0 insertions(+), 0 deletions(-)
+[OUTPUT]  create mode 100644 inf4102/Test22/game.bundle
+[OUTPUT] Your branch is ahead of 'origin/main' by 1 commit.
+[OUTPUT]   (use "git push" to publish your local commits)
+[OUTPUT] [main 2d6d650] Added world
+[OUTPUT]  1 file changed, 0 insertions(+), 0 deletions(-)
+[OUTPUT]  create mode 100644 inf4102/TimTest/game.bundle
+[OUTPUT] D	inf4102/Test22/game.bundle
+[OUTPUT] Your branch is ahead of 'origin/main' by 1 commit.
+[OUTPUT]   (use "git push" to publish your local commits)
+[OUTPUT] [main b1c7346] Added world
+[OUTPUT]  1 file changed, 0 insertions(+), 0 deletions(-)
+[OUTPUT]  create mode 100644 inf4102/Heute/game.bundle
+[OUTPUT] D	inf4102/Test22/game.bundle
+[OUTPUT] Your branch is ahead of 'origin/main' by 1 commit.
+[OUTPUT]   (use "git push" to publish your local commits)

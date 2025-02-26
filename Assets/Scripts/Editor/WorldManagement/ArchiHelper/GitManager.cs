@@ -9,9 +9,10 @@ using Debug = UnityEngine.Debug;
 public class GitManager : MonoBehaviour
 {
     private static string gitReadToken = "fAHsg_chDrvEa54mB7yX";
-    private static string repoURL = $"https://oauth2:{gitReadToken}@gitlab.rlp.net/top/25s/hub-world/communitycontent.git";
+    private static string baseURL = "gitlab.rlp.net/top/25s/hub-world/communitycontent.git";
+    private static string pullRepoURL = $"https://oauth2:{gitReadToken}@{baseURL}";
     private static string appDataPath = AppDataManager.appDataPath;
-    private static string workingRepo = System.IO.Path.Combine(appDataPath, "gitmanager", "workingrepo");
+    public static string workingRepo = System.IO.Path.Combine(appDataPath, "gitmanager", "workingrepo");
 
     public static async Task SparseRefreshRepoAsync()
     {
@@ -37,12 +38,24 @@ public class GitManager : MonoBehaviour
         return Task.CompletedTask;
     }
     
-    public static void AddBundleToSparse(string bundleName)
+    public static void AddBundleToSparse(string bundleName, string moveToPath)
     {
-        RunGitCommand(workingRepo, $"add {bundleName}.bundle", 
+        string moveToPathRelative = Path.Combine(AppDataManager.getUsername(), bundleName, "game.bundle").Replace("\\", "/");
+        
+        Debug.LogWarning("HERE:"+moveToPathRelative+":HERE");
+        
+        RunGitCommand(workingRepo, $"add {moveToPathRelative}", 
             () => Debug.Log("Adding bundle to tracking"));
+        //add path to sparse
+        RunGitCommand(workingRepo, $"sparse-checkout add /{moveToPathRelative}", 
+            () => Debug.Log("Adding bundle to sparse"));
+        
+        CommitCommand();
+        
         CheckoutReapplyCommand();
         CheckoutCommand();
+        
+        PushCommand();
     }
     public static void AddUnityPackageToSparse(string unityPackageName)
     {
@@ -50,7 +63,20 @@ public class GitManager : MonoBehaviour
             () => Debug.Log("Adding unitypackage to tracking"));
         CheckoutReapplyCommand();
         CheckoutCommand();
+
     }
+    public static void addWorldToSparse(string worldName)
+    {
+        //add entire world folder to sparse with subfolders and files
+        //path: workingRepo/AppDataManager.GetUsername()/worldName/*
+        RunGitCommand(workingRepo, $"add {AppDataManager.getUsername()}/{worldName}", 
+            () => Debug.Log("Adding world to tracking"));
+        CheckoutReapplyCommand();
+        CheckoutCommand();
+
+    }
+    
+    
     
     
     #region commands
@@ -103,7 +129,7 @@ public class GitManager : MonoBehaviour
     
     private static void CloneCommand()
     {
-        RunGitCommand(workingRepo, $"-c credential.helper= clone --filter=blob:none --no-checkout {repoURL} .", 
+        RunGitCommand(workingRepo, $"-c credential.helper= clone --filter=blob:none --no-checkout {pullRepoURL} .", 
             () => Debug.Log("Cloning Repo"));
     }
 
@@ -130,6 +156,16 @@ public class GitManager : MonoBehaviour
         RunGitCommand(workingRepo, "checkout", 
             () => Debug.Log("Checkout"));
     }
+    private static void CommitCommand()
+    {
+        RunGitCommand(workingRepo, "commit -m \"Added world\"", 
+            () => Debug.Log("Commit"));
+    }
+    private static void PushCommand()
+    {
+        RunGitCommand(workingRepo, $"push https://{AppDataManager.getUsername()}@{baseURL} main", 
+            () => Debug.Log("Push"));
+    }
     private static void LogOutput(string data)
     {
         if (!string.IsNullOrEmpty(data))
@@ -142,7 +178,7 @@ public class GitManager : MonoBehaviour
     {
         if (!string.IsNullOrEmpty(data))
         {
-            Debug.LogError("[ERROR] " + data);
+            Debug.Log("[ERROR] " + data);
             File.AppendAllText("error_log.txt", "[ERROR] " + data + Environment.NewLine);
         }
     }

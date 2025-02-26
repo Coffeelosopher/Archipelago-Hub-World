@@ -7,22 +7,15 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using UnityEditor.Build.Profile;
+using UnityEngine.SocialPlatforms;
 
 public static class ADManagerEditor
 {
-    private const string GroupName = "SceneBundles";
+    private const string GroupName = "archihelper";
 
-    [MenuItem("Assets/Add to ADManager", false, 20)]
-    private static void AddSceneToAddressables()
+    public static void AddSceneToAddressables(string folderPath, string worldName)
     {
-        
-        var selected = Selection.activeObject;
-        if (!(selected is SceneAsset sceneAsset)) return;
-
-        string scenePath = AssetDatabase.GetAssetPath(selected);
-        
-        // Remove from build settings
-        RemoveFromSceneList(scenePath);
 
         // Setup Addressables
         AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.Settings;
@@ -31,32 +24,63 @@ public static class ADManagerEditor
             Debug.LogError("Addressables not initialized. Create settings via Window/Asset Management/Addressables/Groups");
             return;
         }
+        
+        
 
         // Create or find group
         AddressableAssetGroup group = GetOrCreateGroup(settings);
+        
+        //create list of entrys in group, then iterate through and remove them
+        List<AddressableAssetEntry> entries = group.entries.ToList();
+        foreach (AddressableAssetEntry entry in entries)
+        {
+            group.RemoveAssetEntry(entry);
+        }
+        
+        
+        
+        
+        string gameScenePath = Path.Combine(folderPath, worldName + ".unity");
 
         // Add scene and dependencies
-        AddAssetToGroup(scenePath, group, settings);
+        AddAssetToGroup(gameScenePath, group, settings);
         //AddDependenciesToGroup(scenePath, group, settings);
 
         AssetDatabase.SaveAssets();
-        Debug.Log($"Added {sceneAsset.name} and dependencies to Addressables group {GroupName}");
+        Debug.Log($"Added {worldName} and dependencies to Addressables group {GroupName}");
+        
+        BuildAddressableGroup(group, settings);
+        
+    }
+    
+    private static void BuildAddressableGroup(AddressableAssetGroup group, AddressableAssetSettings settings)
+    {
+        
+        string buildPath = Path.Combine(AppDataManager.appDataPath, "gitmanager", "bundleoutput");
+        
+        //remove old bundles by deleting the files in the folder NOT THE FOLDER
+        if (Directory.Exists(buildPath))
+        {
+            foreach (string file in Directory.GetFiles(buildPath))
+            {
+                File.Delete(file);
+            }
+        }
+        
+        
+        
+        //find the Addressable Profile "ArchiHelper" and modify the Local.BuildPath to the workingRepo
+        string profileID = settings.profileSettings.GetProfileId("ArchiHelper");
+        settings.profileSettings.SetValue(profileID, "Local.BuildPath", buildPath);
+        
+        //build the addressables
+        AddressableAssetSettings.BuildPlayerContent();
+        
+        
     }
 
-    [MenuItem("Assets/Add to ADManager", true)]
-    private static bool ValidateAddSceneToAddressables()
-    {
-        return Selection.activeObject is SceneAsset;
-    }
 
-    private static void RemoveFromSceneList(string scenePath)
-    {
-        string[] scenes = EditorBuildSettings.scenes
-            .Where(scene => scene.path != scenePath)
-            .Select(scene => scene.path)
-            .ToArray();
-        EditorBuildSettings.scenes = scenes.Select(scene => new EditorBuildSettingsScene(scene, true)).ToArray();
-    }
+    
 
     private static AddressableAssetGroup GetOrCreateGroup(AddressableAssetSettings settings)
     {
@@ -83,23 +107,5 @@ public static class ADManagerEditor
         AddressableAssetEntry entry = settings.CreateOrMoveEntry(guid, group);
         entry.address = Path.GetFileNameWithoutExtension(assetPath);
     }
-
-    private static void AddDependenciesToGroup(string assetPath, AddressableAssetGroup group, AddressableAssetSettings settings)
-    {
-        string[] dependencies = AssetDatabase.GetDependencies(assetPath, true);
-        
-        foreach (string dependency in dependencies)
-        {
-            // Skip scenes, scripts, and the original asset
-            if (dependency.EndsWith(".cs") || 
-                dependency.EndsWith(".unity") || 
-                dependency == assetPath) continue;
-
-            // Skip folders and non-assets
-            if (AssetDatabase.IsValidFolder(dependency)) continue;
-            if (string.IsNullOrEmpty(AssetDatabase.GUIDFromAssetPath(dependency).ToString())) continue;
-
-            AddAssetToGroup(dependency, group, settings);
-        }
-    }
+    
 }

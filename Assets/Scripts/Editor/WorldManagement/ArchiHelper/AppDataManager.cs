@@ -24,7 +24,7 @@ public class AppDataManager : MonoBehaviour
         }
     }
 
-    //for simpler usage
+    //for simpler code usage
     public static void login(string username) { loginLogoutHandler(username, true); }
 
     public static void logout() { loginLogoutHandler("", false); }

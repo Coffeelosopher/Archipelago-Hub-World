@@ -293,20 +293,23 @@ private void CreateMyWorldsPage(VisualElement page)
     remoteLabel.AddToClassList("onOffTypeLabel");
     page.Add(remoteLabel);
 }
-
-//fetch worlds list by listing folder names in Assets/UserContent/MyWorlds/*
-//create a button for each world
-
 private void fetchWorldsList(VisualElement list)
 {
     string[] worldFolders = AssetDatabase.GetSubFolders("Assets/UserContent/MyWorlds");
     foreach (string folder in worldFolders)
     {
         string worldName = folder.Substring(folder.LastIndexOf('/') + 1);
-        var button = new Button();
-        button.text = worldName;
-        button.AddToClassList("worldButton");
-        list.Add(button);
+        var worldentry = new VisualElement();
+        var label = new Label(worldName);
+        var uploadButton = new Button();
+        
+        worldentry.AddToClassList("worldEntry");
+        uploadButton.AddToClassList("uploadButton");
+        
+        uploadButton.text = "\u2191";
+        label.text = worldName;
+        worldentry.Add(label);
+        list.Add(worldentry);
     }
 }
 
@@ -388,21 +391,58 @@ private void CreateDownloadWorldsPage(VisualElement page)
 
 private void CreateSyncWorldsPage(VisualElement page)
 {
+    var header = new VisualElement();
+    header.AddToClassList("pageHeader");
+    page.Add(header);
     
-    var syncWorldsLabel = new Label("Sync/Publish Worlds");
-    syncWorldsLabel.AddToClassList("pageTitle");
-    page.Add(syncWorldsLabel);
     
-    var syncWorldsList = new VisualElement();
-    syncWorldsList.AddToClassList("worldList");
-    page.Add(syncWorldsList);
+    var refreshButton = new Button();
+    refreshButton.text = "\u21BB Refresh";
+    refreshButton.AddToClassList("refreshButton");
+    refreshButton.clicked += () => refreshButtonClicked(refreshButton);
+    header.Add(refreshButton);
+    
+    var localLabel = new Label("Not Uploaded yet:");
+    localLabel.AddToClassList("onOffTypeLabel");
+    page.Add(localLabel);
+    
+    var myWorldsList = new VisualElement();
+    myWorldsList.AddToClassList("worldList");
+    page.Add(myWorldsList);
+    
+    fetchWorldsListUpload(myWorldsList);
+    
+    var remoteLabel = new Label("Online Worlds:");
+    remoteLabel.AddToClassList("onOffTypeLabel");
+    page.Add(remoteLabel);
+}
 
-    
-    var syncWorldsListButton = new Button();
-    syncWorldsListButton.text = "Refresh";
-    syncWorldsListButton.AddToClassList("worldListButton");
-    syncWorldsListButton.clicked += () => Debug.Log("Refresh");
-    syncWorldsList.Add(syncWorldsListButton);
+private void fetchWorldsListUpload(VisualElement list)
+{
+    string[] worldFolders = AssetDatabase.GetSubFolders("Assets/UserContent/MyWorlds");
+    foreach (string folder in worldFolders)
+    {
+        string worldName = folder.Substring(folder.LastIndexOf('/') + 1);
+        var worldentry = new VisualElement();
+        var label = new Label(worldName);
+        var uploadButton = new Button();
+        
+        worldentry.AddToClassList("worldEntry");
+        uploadButton.AddToClassList("uploadButton");
+        
+        uploadButton.clicked += () => publishNewWorld(folder, worldName);
+        
+        uploadButton.text = "\u2191";
+        label.text = worldName;
+        worldentry.Add(label);
+        worldentry.Add(uploadButton);
+        list.Add(worldentry);
+    }
+}
+
+private void publishNewWorld(string folder, string worldname)
+{
+    UploadWorld.Publish(folder, worldname);
 }
 
 
