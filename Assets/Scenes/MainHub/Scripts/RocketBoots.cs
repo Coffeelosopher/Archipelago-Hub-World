@@ -22,7 +22,7 @@ public class RocketBoots : MonoBehaviour
 
     public GameObject robot;
     private Animator Animator;
-    
+
     [Header("Camera Reference")]
     [Tooltip("Assign the first-person camera (the same one that runs RocketCamera).")]
     public Transform firstPersonCamera;
@@ -33,6 +33,9 @@ public class RocketBoots : MonoBehaviour
     private float yaw = 0f;
     private float pitch = 0f;
 
+    /// <summary>
+    /// Initializes the RocketBoots component.
+    /// </summary>
     private void Start()
     {
         rb = player.GetComponent<Rigidbody>();
@@ -44,6 +47,9 @@ public class RocketBoots : MonoBehaviour
         Animator = robot.GetComponent<Animator>();
     }
 
+    /// <summary>
+    /// Updates the RocketBoots component every frame.
+    /// </summary>
     private void Update()
     {
         // Determine boosting state (Shift held = boosting)
@@ -75,7 +81,7 @@ public class RocketBoots : MonoBehaviour
             // Optionally force the rocket to remain upright by resetting pitch & roll.
             targetRotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationResetSpeed);
-            
+
             Animator.SetBool("isWalking", false);
             Animator.SetBool("isRunning", false);
             Animator.SetBool("isFlying", false);
@@ -83,6 +89,9 @@ public class RocketBoots : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Updates the RocketBoots component at a fixed time interval.
+    /// </summary>
     private void FixedUpdate()
     {
         if (isBoosting)

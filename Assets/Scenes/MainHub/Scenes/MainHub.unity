@@ -680,6 +680,11 @@ MonoBehaviour:
   PlayerCamFirst: {fileID: 78416949}
   CameraManager: {fileID: 375385207}
   fireAnimation: {fileID: 1506730585}
+  groundCheck: {fileID: 110823529}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  groundDistance: 0.4
 --- !u!114 &442776590
 MonoBehaviour:
   m_ObjectHideFlags: 0

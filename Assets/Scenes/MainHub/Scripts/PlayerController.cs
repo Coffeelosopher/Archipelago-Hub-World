@@ -1,31 +1,48 @@
 using System.Collections;
 using UnityEngine;
 
+/// <summary>
+/// Controls the player's movement, jumping, and gravity handling.
+/// </summary>
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement Settings")]
+    [Tooltip("The normal movement speed of the player.")]
     public float speed = 8f;
+
+    [Tooltip("The sprinting speed of the player.")]
     public float sprintSpeed = 16f;
+
+    [Tooltip("The height the player can jump.")]
     public float jumpHeight = 2f;
+
+    [Tooltip("The gravity force applied to the player.")]
     public float gravity = 9.81f;
+
+    [Tooltip("Indicates if the player is grounded.")]
     public bool isGrounded = true;
 
     [Header("Ground Check Settings")]
-    [Tooltip("Transform at the player's feet used for ground detection")]
+    [Tooltip("Transform at the player's feet used for ground detection.")]
     public Transform groundCheck;
 
-    [Tooltip("Radius of the sphere for ground detection")]
+    [Tooltip("Radius of the sphere for ground detection.")]
     public float groundDistance = 0.4f;
 
-    [Tooltip("LayerMask that defines what is considered ground")]
+    [Tooltip("LayerMask that defines what is considered ground.")]
     public LayerMask groundMask;
 
     private CharacterController controller;
     private Vector3 velocity;
 
+    [Tooltip("The robot GameObject associated with the player.")]
     public GameObject robot;
 
     private Animator Animator;
+
+    /// <summary>
+    /// Initializes the player controller.
+    /// </summary>
     void Start()
     {
         controller = GetComponent<CharacterController>();
@@ -34,13 +51,18 @@ public class PlayerController : MonoBehaviour
         Animator = robot.GetComponent<Animator>();
     }
 
+    /// <summary>
+    /// Updates the player controller every frame.
+    /// </summary>
     void Update()
     {
         HandleMovement();
         HandleGravityAndJump();
     }
 
-
+    /// <summary>
+    /// Handles the player's movement and updates the animator.
+    /// </summary>
     void HandleMovement()
     {
         float x = Input.GetAxis("Horizontal");
@@ -51,7 +73,7 @@ public class PlayerController : MonoBehaviour
 
         Vector3 move = transform.right * x + transform.forward * z;
         controller.Move(move * currentSpeed * Time.deltaTime);
-        
+
         // Set animator bools
         bool isMoving = x != 0 || z != 0;
         bool isSprinting = Input.GetKey(KeyCode.LeftShift);
@@ -61,6 +83,9 @@ public class PlayerController : MonoBehaviour
         Animator.SetBool("isHovering", false);
     }
 
+    /// <summary>
+    /// Handles the player's gravity and jumping mechanics.
+    /// </summary>
     void HandleGravityAndJump()
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
@@ -80,7 +105,9 @@ public class PlayerController : MonoBehaviour
         controller.Move(velocity * Time.deltaTime);
     }
 
-    // For visualization in the editor.
+    /// <summary>
+    /// Draws gizmos in the editor for visualization.
+    /// </summary>
     void OnDrawGizmosSelected()
     {
         if (groundCheck != null)
