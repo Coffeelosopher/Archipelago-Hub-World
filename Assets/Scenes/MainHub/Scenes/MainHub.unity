@@ -148,7 +148,7 @@ Transform:
   m_GameObject: {fileID: 78416944}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.249, z: 0}
+  m_LocalPosition: {x: 0, y: 3.65, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -273,10 +273,10 @@ MonoBehaviour:
   playerMesh: {fileID: 1968352969}
   mouseSensitivity: 300
   fieldOfView: 70
-  cameraHeight: 1
+  cameraHeight: 2
   minVerticalAngle: -90
   maxVerticalAngle: 90
-  bobbingAmount: 0.015
+  bobbingAmount: 0.35
   baseBobbingSpeed: 14
 --- !u!1 &110823528
 GameObject:
