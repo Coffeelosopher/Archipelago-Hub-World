@@ -87,6 +87,13 @@ public class CameraThirdPerson : MonoBehaviour
 
     public void OnEnable()
     {
+        // Reset the camera's horizontal angle to match the player's current rotation.
+        if (target != null)
+        {
+            currentAngleX = target.eulerAngles.y;
+            currentAngleY = target.eulerAngles.x;
+            UpdateCameraPosition();
+        }
         ToggleMeshRenderer(true);
     }
 

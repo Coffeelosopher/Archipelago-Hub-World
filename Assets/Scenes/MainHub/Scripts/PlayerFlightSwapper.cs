@@ -4,9 +4,9 @@ using UnityEngine;
 public class PlayerFlightSwapper : MonoBehaviour
 {
     
-    public PlayerController PlayerController;
-    public RocketBoots RocketBootsBoost;
-    public CharacterController CharacterController;
+    private PlayerController PlayerController;
+    private RocketBoots RocketBootsBoost;
+    private CharacterController CharacterController;
     public Camera RocketCam;
     public Camera PlayerCamThird;
     public Camera PlayerCamFirst;

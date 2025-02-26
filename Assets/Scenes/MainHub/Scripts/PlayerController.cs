@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -26,12 +27,21 @@ public class PlayerController : MonoBehaviour
     public GameObject robot;
 
     private Animator Animator;
+    
+    private RocketBoots RocketBootsBoost;
+    private Rigidbody rb;
+
     void Start()
     {
         controller = GetComponent<CharacterController>();
         Cursor.lockState = CursorLockMode.Locked;
         groundMask = LayerMask.GetMask("Island");
         Animator = robot.GetComponent<Animator>();
+     
+        RocketBootsBoost = transform.GetComponent<RocketBoots>();
+        rb = transform.GetComponent<Rigidbody>();
+        rb.freezeRotation = true;
+        RocketBootsBoost.enabled = false;
     }
 
     void Update()
@@ -39,13 +49,12 @@ public class PlayerController : MonoBehaviour
         HandleMovement();
         HandleGravityAndJump();
     }
-
-
+    
     void HandleMovement()
     {
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
-
+        
         // Check if the Shift key is pressed for sprinting
         float currentSpeed = Input.GetKey(KeyCode.LeftShift) ? sprintSpeed : speed;
 

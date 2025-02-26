@@ -61,8 +61,7 @@ public class RocketBoots : MonoBehaviour
             // *** THIRD-PERSON MODE ***
             // Allow free mouse look using WASD movement.
             float yaw = Input.GetAxis("Mouse X") * rotationSpeed;
-            float pitch = -Input.GetAxis("Mouse Y") * rotationSpeed;
-            transform.Rotate(pitch, yaw, 0, Space.Self);
+            transform.Rotate(0, yaw, 0, Space.Self);
 
             // Optionally force the rocket to remain upright by resetting pitch & roll.
             targetRotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);
@@ -80,17 +79,25 @@ public class RocketBoots : MonoBehaviour
         }
         else
         {
+
             // *** NORMAL MOVEMENT ***
             // WASD (plus vertical keys) control movement.
             Vector3 thrustDirection = Vector3.zero;
+            
+            // Get horizontal (flat) directions from the current transform, so the 
+            // player doesn't move up or down when looking up or down.
+            Vector3 flatForward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+            Vector3 flatRight = Vector3.ProjectOnPlane(transform.right, Vector3.up).normalized;
+
             if (Input.GetKey(KeyCode.W))
-                thrustDirection += transform.forward;
+                thrustDirection += flatForward;
             if (Input.GetKey(KeyCode.S))
-                thrustDirection -= transform.forward;
+                thrustDirection -= flatForward;
             if (Input.GetKey(KeyCode.A))
-                thrustDirection -= transform.right;
+                thrustDirection -= flatRight;
             if (Input.GetKey(KeyCode.D))
-                thrustDirection += transform.right;
+                thrustDirection += flatRight;
+            
             if (Input.GetKey(KeyCode.Space))
                 thrustDirection += transform.up;
             if (Input.GetKey(KeyCode.LeftControl))
