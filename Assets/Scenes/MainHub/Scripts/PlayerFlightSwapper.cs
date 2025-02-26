@@ -13,11 +13,13 @@ public class PlayerFlightSwapper : MonoBehaviour
     
     public GameObject CameraManager;
     
+    public GameObject fireAnimation;
+    
     private Rigidbody rb;
     
     
     private float lastSpacePressTime = 0f;
-    private float spacePressTimeThreshold = 0.5f;
+    private float spacePressTimeThreshold = 0.2f;
 
     private void Start()
     {
@@ -53,6 +55,7 @@ public class PlayerFlightSwapper : MonoBehaviour
             RocketCam.enabled = true;
             CameraManager.SetActive(false);
             rb.freezeRotation = false;
+            fireAnimation.SetActive(true);
         }
         else
         {
@@ -63,7 +66,10 @@ public class PlayerFlightSwapper : MonoBehaviour
             PlayerCamFirst.enabled = true;
             PlayerCamThird.enabled = true;
             rb.freezeRotation = true;
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
             CameraManager.SetActive(true);
+            fireAnimation.SetActive(false);
         }
     }
 }

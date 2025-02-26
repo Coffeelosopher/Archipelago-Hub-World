@@ -19,6 +19,9 @@ public class RocketBoots : MonoBehaviour
     public float mouseSensitivity = 5f;
 
     public GameObject player;
+
+    public GameObject robot;
+    private Animator Animator;
     
     [Header("Camera Reference")]
     [Tooltip("Assign the first-person camera (the same one that runs RocketCamera).")]
@@ -38,6 +41,7 @@ public class RocketBoots : MonoBehaviour
         targetRotation = transform.rotation;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        Animator = robot.GetComponent<Animator>();
     }
 
     private void Update()
@@ -55,6 +59,10 @@ public class RocketBoots : MonoBehaviour
 
             Quaternion newRotation = Quaternion.Euler(pitch, yaw, 0);
             transform.rotation = newRotation;
+            Animator.SetBool("isWalking", false);
+            Animator.SetBool("isRunning", false);
+            Animator.SetBool("isFlying", true);
+            Animator.SetBool("isHovering", false);
         }
         else
         {
@@ -67,6 +75,11 @@ public class RocketBoots : MonoBehaviour
             // Optionally force the rocket to remain upright by resetting pitch & roll.
             targetRotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationResetSpeed);
+            
+            Animator.SetBool("isWalking", false);
+            Animator.SetBool("isRunning", false);
+            Animator.SetBool("isFlying", false);
+            Animator.SetBool("isHovering", true);
         }
     }
 
