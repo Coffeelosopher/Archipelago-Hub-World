@@ -37,11 +37,6 @@ public class PlayerController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         groundMask = LayerMask.GetMask("Island");
         Animator = robot.GetComponent<Animator>();
-     
-        RocketBootsBoost = transform.GetComponent<RocketBoots>();
-        rb = transform.GetComponent<Rigidbody>();
-        rb.freezeRotation = true;
-        RocketBootsBoost.enabled = false;
     }
 
     void Update()

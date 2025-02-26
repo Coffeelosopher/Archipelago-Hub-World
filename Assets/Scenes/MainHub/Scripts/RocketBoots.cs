@@ -19,13 +19,15 @@ public class RocketBoots : MonoBehaviour
     public float mouseSensitivity = 5f;
 
     public GameObject player;
+    public Transform target;
 
     public GameObject robot;
     private Animator Animator;
     
     [Header("Camera Reference")]
-    [Tooltip("Assign the first-person camera (the same one that runs RocketCamera).")]
-    public Transform firstPersonCamera;
+    [Tooltip("Assign the rocketCam.")]
+    public Camera RocketCam;
+    public GameObject CameraManager;
 
     private Rigidbody rb;
     private bool isBoosting = false;
@@ -33,6 +35,8 @@ public class RocketBoots : MonoBehaviour
     private float yaw = 0f;
     private float pitch = 0f;
 
+    public Vector3 firstPersonOffset = new Vector3(0, 1.5f, 0);
+    
     private void Start()
     {
         rb = player.GetComponent<Rigidbody>();
@@ -52,13 +56,16 @@ public class RocketBoots : MonoBehaviour
         if (isBoosting)
         {
             // *** BOOST MODE ***
-            // *** First-person mouse control while boosting ***
+            RocketCam.enabled = true;
+            CameraManager.SetActive(false);
+            
             yaw += Input.GetAxis("Mouse X") * mouseSensitivity;
             pitch -= Input.GetAxis("Mouse Y") * mouseSensitivity;
             pitch = Mathf.Clamp(pitch, -90f, 90f);
-
+            
             Quaternion newRotation = Quaternion.Euler(pitch, yaw, 0);
             transform.rotation = newRotation;
+            
             Animator.SetBool("isWalking", false);
             Animator.SetBool("isRunning", false);
             Animator.SetBool("isFlying", true);
@@ -66,14 +73,16 @@ public class RocketBoots : MonoBehaviour
         }
         else
         {
-            // *** THIRD-PERSON MODE ***
+            RocketCam.enabled = false;
+            CameraManager.SetActive(true);
+            
             // Allow free mouse look using WASD movement.
-            float yaw = Input.GetAxis("Mouse X") * rotationSpeed;
-            transform.Rotate(0, yaw, 0, Space.Self);
+            // float yaw = Input.GetAxis("Mouse X") * rotationSpeed;
+            // transform.Rotate(0, yaw, 0, Space.Self);
 
             // Optionally force the rocket to remain upright by resetting pitch & roll.
-            targetRotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationResetSpeed);
+            // targetRotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);
+            // transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationResetSpeed);
             
             Animator.SetBool("isWalking", false);
             Animator.SetBool("isRunning", false);

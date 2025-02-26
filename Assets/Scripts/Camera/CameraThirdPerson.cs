@@ -23,11 +23,12 @@ public class CameraThirdPerson : MonoBehaviour
     public float minVerticalAngle = -70f;
     
     [Tooltip("Maximum vertical angle the camera can look")]
-    public float maxVerticalAngle = 70f;
+    public float maxVerticalAngle = 50f;
 
     private Vector3 offset;
     private float currentAngleX = 0f;
     private float currentAngleY = 10f;
+    private float cameraPitch = 0f;
 
     void Start()
     {

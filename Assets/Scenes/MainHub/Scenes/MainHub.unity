@@ -587,7 +587,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5752552384232949282, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
       propertyPath: m_Constraints
-      value: 0
+      value: 112
       objectReference: {fileID: 0}
     - target: {fileID: 5752552384232949282, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
       propertyPath: m_ImplicitCom
@@ -639,22 +639,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3001434913184747792, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
   m_PrefabInstance: {fileID: 442776576}
   m_PrefabAsset: {fileID: 0}
---- !u!143 &442776578 stripped
-CharacterController:
-  m_CorrespondingSourceObject: {fileID: 6826638830276322107, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
-  m_PrefabInstance: {fileID: 442776576}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &442776579 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1048406549023780195, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
-  m_PrefabInstance: {fileID: 442776576}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 442776577}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0bb6c0e4d88604e40aa60b877c8f8557, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &442776582 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5549447123211313346, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
@@ -672,9 +656,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adb84faeb9759094e81cb0216e5cede1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PlayerController: {fileID: 442776579}
-  RocketBootsBoost: {fileID: 442776590}
-  CharacterController: {fileID: 442776578}
   RocketCam: {fileID: 484670133}
   PlayerCamThird: {fileID: 1973183552}
   PlayerCamFirst: {fileID: 78416949}
@@ -687,7 +668,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 442776577}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 411fb0137d59e4e418e71eca223848c4, type: 3}
   m_Name: 
@@ -699,8 +680,11 @@ MonoBehaviour:
   rotationResetSpeed: 5
   mouseSensitivity: 5
   player: {fileID: 442776577}
+  target: {fileID: 442776582}
   robot: {fileID: 407478893}
-  firstPersonCamera: {fileID: 484670128}
+  RocketCam: {fileID: 484670133}
+  CameraManager: {fileID: 375385207}
+  firstPersonOffset: {x: 0, y: 1.5, z: 0}
 --- !u!1 &484670127
 GameObject:
   m_ObjectHideFlags: 0
@@ -750,8 +734,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 442776582}
   thirdPersonOffset: {x: 0, y: 2, z: -5}
-  smoothSpeed: 5
   firstPersonOffset: {x: 0, y: 1.5, z: 0}
+  minVerticalAngle: -70
+  maxVerticalAngle: 50
+  cameraPitchSpeed: 5
 --- !u!114 &484670131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -811,7 +797,7 @@ Camera:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 484670127}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_ClearFlags: 1
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
@@ -1624,7 +1610,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1876375917517166, guid: ef30331bc4c461842a1da74c1c8052ab, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4765786546748092, guid: ef30331bc4c461842a1da74c1c8052ab, type: 3}
       propertyPath: m_LocalScale.x
@@ -1992,7 +1978,7 @@ MonoBehaviour:
   fieldOfView: 70
   rotationSpeed: 5
   minVerticalAngle: -70
-  maxVerticalAngle: 70
+  maxVerticalAngle: 50
 --- !u!1001 &1726148034739304479
 PrefabInstance:
   m_ObjectHideFlags: 0
