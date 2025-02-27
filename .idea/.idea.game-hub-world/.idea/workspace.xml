@@ -5,10 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scenes/MainHub.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scenes/MainHub.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketCamera.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketCamera.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,7 +55,7 @@
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "Merging 97-cameraRework",
+    "git-widget-placeholder": "97-cameraRework",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",

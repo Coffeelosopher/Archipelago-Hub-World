@@ -17,10 +17,10 @@ public class RocketCamera : MonoBehaviour
     
     [Header("Camera Constraints")]
     [Tooltip("Minimum vertical angle the camera can look")]
-    public float minVerticalAngle = -70f;
+    public float minVerticalAngle = -90f;
     
     [Tooltip("Maximum vertical angle the camera can look")]
-    public float maxVerticalAngle = 60f;
+    public float maxVerticalAngle = 90f;
 
     [Tooltip("Speed of the camera pitch rotation")]
     public float cameraPitchSpeed = 5f;
