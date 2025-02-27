@@ -278,6 +278,7 @@ MonoBehaviour:
   maxVerticalAngle: 90
   bobbingAmount: 0.35
   baseBobbingSpeed: 14
+  rotationResetSpeed: 5
 --- !u!1 &110823528
 GameObject:
   m_ObjectHideFlags: 0
@@ -480,6 +481,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 1973183547}
   secondCamera: {fileID: 78416944}
+  RocketCam: {fileID: 484670129}
 --- !u!1 &407478893 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0fe362a547ab18642934ae07124edc0d, type: 3}
@@ -587,7 +589,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5752552384232949282, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
       propertyPath: m_Constraints
-      value: 0
+      value: 112
       objectReference: {fileID: 0}
     - target: {fileID: 5752552384232949282, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
       propertyPath: m_ImplicitCom
@@ -639,22 +641,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3001434913184747792, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
   m_PrefabInstance: {fileID: 442776576}
   m_PrefabAsset: {fileID: 0}
---- !u!143 &442776578 stripped
-CharacterController:
-  m_CorrespondingSourceObject: {fileID: 6826638830276322107, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
-  m_PrefabInstance: {fileID: 442776576}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &442776579 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1048406549023780195, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
-  m_PrefabInstance: {fileID: 442776576}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 442776577}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0bb6c0e4d88604e40aa60b877c8f8557, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &442776582 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5549447123211313346, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
@@ -672,10 +658,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adb84faeb9759094e81cb0216e5cede1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PlayerController: {fileID: 442776579}
+  PlayerController: {fileID: 442776594}
   RocketBootsBoost: {fileID: 442776590}
-  CharacterController: {fileID: 442776578}
-  RocketCam: {fileID: 484670133}
+  CharacterController: {fileID: 442776591}
+  RocketCam: {fileID: 484670127}
   PlayerCamThird: {fileID: 1973183552}
   PlayerCamFirst: {fileID: 78416949}
   CameraManager: {fileID: 375385207}
@@ -692,7 +678,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 442776577}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 411fb0137d59e4e418e71eca223848c4, type: 3}
   m_Name: 
@@ -700,12 +686,27 @@ MonoBehaviour:
   thrustForce: 50
   boostThrustForce: 200
   maxSpeed: 100
-  rotationSpeed: 3
   rotationResetSpeed: 5
-  mouseSensitivity: 5
   player: {fileID: 442776577}
   robot: {fileID: 407478893}
-  firstPersonCamera: {fileID: 484670128}
+  RocketCam: {fileID: 484670127}
+  CameraManager: {fileID: 375385207}
+--- !u!143 &442776591 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 6826638830276322107, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
+  m_PrefabInstance: {fileID: 442776576}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &442776594 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1048406549023780195, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
+  m_PrefabInstance: {fileID: 442776576}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442776577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bb6c0e4d88604e40aa60b877c8f8557, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &484670127
 GameObject:
   m_ObjectHideFlags: 0
@@ -725,7 +726,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &484670128
 Transform:
   m_ObjectHideFlags: 0
@@ -755,8 +756,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 442776582}
   thirdPersonOffset: {x: 0, y: 2, z: -5}
-  smoothSpeed: 5
   firstPersonOffset: {x: 0, y: 1.5, z: 0}
+  minVerticalAngle: -90
+  maxVerticalAngle: 90
+  mouseSensitivity: 5
 --- !u!114 &484670131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1433,13 +1436,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 0fe362a547ab18642934ae07124edc0d, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'Armature'\n\tTransform 'Bone.025.L'\n\tTransform
-        'Bone.033.L'\n\tTransform 'Bone.025.R'\n\tTransform 'Bone.032.R'\n\tTransform
-        'Bone.028'\n\tTransform 'Bone.030.L'\n\tTransform 'Bone.032.L'\n\tTransform
-        'Bone.004.R'\n\tTransform 'Bone.034.L'\n\tand more ...\n\tFrom animation
-        clip 'mixamo.com'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 0fe362a547ab18642934ae07124edc0d, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -1629,7 +1626,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1876375917517166, guid: ef30331bc4c461842a1da74c1c8052ab, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4765786546748092, guid: ef30331bc4c461842a1da74c1c8052ab, type: 3}
       propertyPath: m_LocalScale.x
@@ -1992,12 +1989,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 442776582}
   playerMesh: {fileID: 407478893}
-  distance: 6
-  height: 5
+  maxDistance: 6
+  minDistance: 0
+  height: 2
   fieldOfView: 70
   rotationSpeed: 5
   minVerticalAngle: -70
   maxVerticalAngle: 70
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  collisionOffset: 0.3
 --- !u!1001 &1726148034739304479
 PrefabInstance:
   m_ObjectHideFlags: 0

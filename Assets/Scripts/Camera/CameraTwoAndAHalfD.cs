@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// CameraTwoAndAHalfD class controls the camera behavior in a 2.5D game environment.
+/// </summary>
 public class CameraTwoAndAHalfD : MonoBehaviour
 {
     [Header("Camera Settings")]
@@ -80,7 +83,10 @@ public class CameraTwoAndAHalfD : MonoBehaviour
         transform.position = smoothedPosition;
     }
     
-    // Change the target object to follow
+    /// <summary>
+    /// Changes the target object that the camera follows. Use this method of desired.
+    /// </summary>
+    /// <param name="newTarget">The new target Transform to follow.</param>
     public void ChangeTarget(Transform newTarget)
     {
         // Check if a new target has been selected
@@ -110,6 +116,9 @@ public class CameraTwoAndAHalfD : MonoBehaviour
         ToggleMeshRenderer(true);
     }
     
+    /// <summary>
+    /// Updates the camera position based on the target and offset values.
+    /// </summary>
     private void UpdateCameraPosition()
     {
         // Set the camera offset based on camera angle and the target object
@@ -121,6 +130,10 @@ public class CameraTwoAndAHalfD : MonoBehaviour
         transform.rotation = Quaternion.Euler(cameraAngle, rotationY, 0.0f);
     }
     
+    /// <summary>
+    /// Toggles the visibility of the player's body mesh.
+    /// </summary>
+    /// <param name="show">If true, the mesh is shown; otherwise, it is hidden.</param>
     private void ToggleMeshRenderer(bool show = true)
     {
         // Check if the player body has a mesh renderer

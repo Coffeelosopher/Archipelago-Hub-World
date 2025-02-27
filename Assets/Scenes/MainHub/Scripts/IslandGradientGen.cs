@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Class responsible for generating gradient textures for island grass and rock.
+/// </summary>
 public class IslandGradientGen : MonoBehaviour
 {
     [Header("Gradient Settings")]
@@ -11,7 +14,11 @@ public class IslandGradientGen : MonoBehaviour
     [Tooltip("Texture width – increase for a smoother gradient")]
     public int textureWidth = 256;
     
-    // Generates a 1D texture from the provided gradient.
+    /// <summary>
+    /// Generates a 1D texture from the provided gradient.
+    /// </summary>
+    /// <param name="gradient">The gradient to generate the texture from.</param>
+    /// <returns>A 1D texture generated from the gradient.</returns>
     private Texture2D GenerateGradientTexture(Gradient gradient)
     {
         Texture2D texture = new Texture2D(textureWidth, 1, TextureFormat.RGBA32, false);
@@ -28,6 +35,10 @@ public class IslandGradientGen : MonoBehaviour
         return texture;
     }
 
+    /// <summary>
+    /// Generates textures for grass and rock using the assigned gradients
+    /// and assigns them to the renderer's materials.
+    /// </summary>
     private void Start()
     {
         // Generate textures for grass and rock using the assigned gradients.

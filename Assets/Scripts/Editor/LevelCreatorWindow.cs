@@ -7,44 +7,64 @@ using System.Collections.Generic;
 using System.IO;
 using Global;
 
-public class SceneLoaderWindow : EditorWindow
+/// <summary>
+/// LevelCreatorWindow is an EditorWindow that allows users to create new game levels
+/// using predefined scene templates.
+/// </summary>
+public class LevelCreatorWindow : EditorWindow
 {
+    /// <summary>
+    /// Contains all scene templates that can be used to create new levels.
+    /// </summary>
     private static List<SceneTemplateAsset> sceneTemplates = new List<SceneTemplateAsset>();
-    private static readonly string baseSavePath = "Assets/Scenes/";
+    
+    private const string baseSavePath = "Assets/Scenes/";
     private static string projectName = string.Empty;
 
+    /// <summary>
+    /// Shows the Level Creator window when 'Level Creator' is selected from the Tools menu.
+    /// </summary>
     [MenuItem("Tools/Level Creator")]
     public static void ShowWindow()
     {
         DockWindow();
     }
 
+    /// <summary>
+    /// Shows the Level Creator window on load.
+    /// </summary>
     private static void ShowWindowOnLoad()
     {
         DockWindow();
     }
 
+    /// <summary>
+    /// Docks the Level Creator window next to the Inspector window.
+    /// </summary>
     private static void DockWindow()
     {
         Type inspectorType = Type.GetType("UnityEditor.InspectorWindow,UnityEditor.dll");
 
         if (inspectorType != null)
         {
-            var window = GetWindow<SceneLoaderWindow>("Level Creator", true, inspectorType);
+            var window = GetWindow<LevelCreatorWindow>("Level Creator", true, inspectorType);
             window.titleContent = new GUIContent("Level Creator");
         }
         else
         {
             Debug.LogError("InspectorWindow type not found!");
-            GetWindow<SceneLoaderWindow>("Level Creator");
+            GetWindow<LevelCreatorWindow>("Level Creator");
         }
     }
-
+    
     private void OnEnable()
     {
         LoadSceneTemplates();
     }
 
+    /// <summary>
+    /// Loads all scene templates from the specified directory.
+    /// </summary>
     private static void LoadSceneTemplates()
     {
         sceneTemplates.Clear();
@@ -61,6 +81,9 @@ public class SceneLoaderWindow : EditorWindow
         }
     }
 
+    /// <summary>
+    /// Draws the GUI for the Level Creator window.
+    /// </summary>
     private void OnGUI()
     {
         GUILayout.Label("Create New Game", EditorStyles.boldLabel);
@@ -94,7 +117,7 @@ public class SceneLoaderWindow : EditorWindow
             GUILayout.Space(10);
         }
 
-        // Add back button
+        // Add 'back to hub' button
         GUILayout.BeginHorizontal();
         GUILayout.FlexibleSpace();
         if (GUILayout.Button("Back to Hub", GUILayout.Width(buttonWidth), GUILayout.Height(50)))
@@ -104,7 +127,10 @@ public class SceneLoaderWindow : EditorWindow
         GUILayout.FlexibleSpace();
         GUILayout.EndHorizontal();
     }
-
+    
+    /// <summary>
+    /// Saves the current scene and loads the SampleScene.
+    /// </summary>
     private void SaveAndLoadSampleScene()
     {
         // Save the current scene
@@ -115,6 +141,10 @@ public class SceneLoaderWindow : EditorWindow
         //EditorSceneManager.OpenScene("Assets/UI/Menu/Scenes/MenuScene", OpenSceneMode.Additive);
     }
 
+    /// <summary>
+    /// Instantiates a new scene from the given template and saves it.
+    /// </summary>
+    /// <param name="template">The scene template to instantiate.</param>
     private void InstantiateSceneTemplate(SceneTemplateAsset template)
     {
         if (template == null)
@@ -143,6 +173,10 @@ public class SceneLoaderWindow : EditorWindow
         AddSceneToBuildSettings(scenePath);
     }
 
+    /// <summary>
+    /// Adds the specified scene to the build settings.
+    /// </summary>
+    /// <param name="scenePath">The path of the scene to add.</param>
     private void AddSceneToBuildSettings(string scenePath)
     {
         var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
@@ -154,6 +188,11 @@ public class SceneLoaderWindow : EditorWindow
         }
     }
 
+    /// <summary>
+    /// Creates a unique folder for the new scene based on the project name at the Assed/Scenes directory.
+    /// </summary>
+    /// <param name="projectName">The name of the project.</param>
+    /// <returns>The path of the created folder.</returns>
     private string CreateUniqueSceneFolder(string projectName)
     {
         EnsureBaseSavePathExists();
@@ -175,6 +214,9 @@ public class SceneLoaderWindow : EditorWindow
         return uniqueFolder;
     }
 
+    /// <summary>
+    /// Ensures that the base save path exists.
+    /// </summary>
     private void EnsureBaseSavePathExists()
     {
         if (!Directory.Exists(baseSavePath))

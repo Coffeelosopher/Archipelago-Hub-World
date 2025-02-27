@@ -1,5 +1,9 @@
 using UnityEngine;
 
+/// <summary>
+/// The RocketBoots class handles the movement and animation of the player character
+/// when using rocket boots, including normal and boost modes.
+/// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class RocketBoots : MonoBehaviour
 {
@@ -12,30 +16,22 @@ public class RocketBoots : MonoBehaviour
     public float maxSpeed = 100f;
 
     [Header("Rotation Settings")]
-    [Tooltip("Mouse sensitivity for rotation in third-person mode.")]
-    public float rotationSpeed = 3f;
     [Tooltip("How quickly the player’s rotation resets when not boosting.")]
     public float rotationResetSpeed = 5f;
-    public float mouseSensitivity = 5f;
 
     public GameObject player;
-
     public GameObject robot;
     private Animator Animator;
 
     [Header("Camera Reference")]
-    [Tooltip("Assign the first-person camera (the same one that runs RocketCamera).")]
-    public Transform firstPersonCamera;
+    [Tooltip("Assign the rocketCam.")]
+    public GameObject RocketCam;
+    public GameObject CameraManager;
 
     private Rigidbody rb;
     private bool isBoosting = false;
     private Quaternion targetRotation;
-    private float yaw = 0f;
-    private float pitch = 0f;
-
-    /// <summary>
-    /// Initializes the RocketBoots component.
-    /// </summary>
+    
     private void Start()
     {
         rb = player.GetComponent<Rigidbody>();
@@ -57,14 +53,10 @@ public class RocketBoots : MonoBehaviour
 
         if (isBoosting)
         {
-            // *** BOOST MODE ***
-            // *** First-person mouse control while boosting ***
-            yaw += Input.GetAxis("Mouse X") * mouseSensitivity;
-            pitch -= Input.GetAxis("Mouse Y") * mouseSensitivity;
-            pitch = Mathf.Clamp(pitch, -90f, 90f);
+            // Switch to rocket camera when boosting.
+            RocketCam.SetActive(true);
+            CameraManager.SetActive(false);
 
-            Quaternion newRotation = Quaternion.Euler(pitch, yaw, 0);
-            transform.rotation = newRotation;
             Animator.SetBool("isWalking", false);
             Animator.SetBool("isRunning", false);
             Animator.SetBool("isFlying", true);
@@ -72,16 +64,14 @@ public class RocketBoots : MonoBehaviour
         }
         else
         {
-            // *** THIRD-PERSON MODE ***
-            // Allow free mouse look using WASD movement.
-            float yaw = Input.GetAxis("Mouse X") * rotationSpeed;
-            float pitch = -Input.GetAxis("Mouse Y") * rotationSpeed;
-            transform.Rotate(pitch, yaw, 0, Space.Self);
+            // Switch back to the last active camera when not boosting.
+            RocketCam.SetActive(false);
+            CameraManager.SetActive(true);
 
             // Optionally force the rocket to remain upright by resetting pitch & roll.
             targetRotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationResetSpeed);
-
+            
             Animator.SetBool("isWalking", false);
             Animator.SetBool("isRunning", false);
             Animator.SetBool("isFlying", false);
@@ -96,23 +86,28 @@ public class RocketBoots : MonoBehaviour
     {
         if (isBoosting)
         {
-            // *** BOOST MODE MOVEMENT ***
             // Only add forward thrust (boost) when Shift is held.
-            rb.AddForce(transform.forward * boostThrustForce, ForceMode.Acceleration);
+            rb.AddForce(RocketCam.transform.forward * boostThrustForce, ForceMode.Acceleration);
         }
         else
         {
-            // *** NORMAL MOVEMENT ***
             // WASD (plus vertical keys) control movement.
             Vector3 thrustDirection = Vector3.zero;
+            
+            // Get horizontal (flat) directions from the current transform, so the 
+            // player doesn't move up or down when looking up or down.
+            Vector3 flatForward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+            Vector3 flatRight = Vector3.ProjectOnPlane(transform.right, Vector3.up).normalized;
+
             if (Input.GetKey(KeyCode.W))
-                thrustDirection += transform.forward;
+                thrustDirection += flatForward;
             if (Input.GetKey(KeyCode.S))
-                thrustDirection -= transform.forward;
+                thrustDirection -= flatForward;
             if (Input.GetKey(KeyCode.A))
-                thrustDirection -= transform.right;
+                thrustDirection -= flatRight;
             if (Input.GetKey(KeyCode.D))
-                thrustDirection += transform.right;
+                thrustDirection += flatRight;
+            
             if (Input.GetKey(KeyCode.Space))
                 thrustDirection += transform.up;
             if (Input.GetKey(KeyCode.LeftControl))

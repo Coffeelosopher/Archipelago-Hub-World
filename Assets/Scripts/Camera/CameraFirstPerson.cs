@@ -1,6 +1,9 @@
 using System;
 using UnityEngine;
 
+/// <summary>
+/// Controls the first-person camera behavior, including rotation and position.
+/// </summary>
 public class CameraFirstPerson : MonoBehaviour
 {
     [Header("Camera Settings")]
@@ -32,6 +35,9 @@ public class CameraFirstPerson : MonoBehaviour
 
     [Tooltip("Speed of bobbing")]
     public float baseBobbingSpeed = 14f;
+    
+    [Tooltip("How quickly the player’s rotation resets when not boosting.")]
+    public float rotationResetSpeed = 5f;
     
     private float rotationX = 0f; // Vertical rotation
     private float rotationY = 0f; // Horizontal rotation
@@ -107,11 +113,19 @@ public class CameraFirstPerson : MonoBehaviour
                 translateChange *= totalAxes;
                 bobbingOffset = Vector3.up * translateChange;
             }
+            transform.position = player.position + (Vector3.up * cameraHeight) + bobbingOffset;
         }
-
+        else
+        {
+            // If the player is not grounded, set the camera's position to the player's position and the bobbing offset
+            // is not applied
+            Vector3 firstPersonOffset = new Vector3(0, cameraHeight, 0);
+            transform.position = player.position + player.TransformVector(firstPersonOffset);
+        }
         // Set the camera's world position based on the player's position,
         // adding a fixed height and the bobbing offset.
-        transform.position = player.position + (Vector3.up * cameraHeight) + bobbingOffset;
+        Quaternion targetRotation = Quaternion.Euler(0, player.eulerAngles.y, 0);
+        player.rotation = Quaternion.Slerp(player.rotation, targetRotation, Time.deltaTime * rotationResetSpeed);
 
         // Rotate the player's body horizontally (so that mouse movement rotates the player)
         player.Rotate(Vector3.up * currentMouseX);
@@ -123,21 +137,30 @@ public class CameraFirstPerson : MonoBehaviour
         Camera.main.fieldOfView = fieldOfView;
     }
 
+    public void initializeRotation()
+    {
+        // Initialize camera rotation to match the player's
+        rotationX = player.eulerAngles.x;
+        rotationY = player.eulerAngles.y;
+        transform.rotation = Quaternion.Euler(rotationX, rotationY, 0f);
+    }
+
     private void OnEnable()
     {
         // Lock and hide the cursor
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        // Initialize camera rotation to match the player's
-        rotationX = player.eulerAngles.x;
-        rotationY = player.eulerAngles.y;
-        transform.rotation = Quaternion.Euler(rotationX, rotationY, 0f);
+        initializeRotation();
 
         // Hide the player's mesh if needed
         ToggleMeshRenderer(false);
     }
 
+    /// <summary>
+    /// Toggles the visibility of the player's body mesh.
+    /// </summary>
+    /// <param name="show">If true, the mesh will be shown; otherwise, it will be hidden.</param>
     private void ToggleMeshRenderer(bool show = false)
     {
         MeshRenderer mr = playerMesh.GetComponent<MeshRenderer>();

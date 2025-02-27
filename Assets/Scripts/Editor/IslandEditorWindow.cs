@@ -5,6 +5,9 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
+/// <summary>
+/// IslandPreviewWindow is an EditorWindow that provides a preview of an island.
+/// </summary>
 public class IslandPreviewWindow : EditorWindow
 {
     public static FloatingIslandGen currentIsland;
@@ -72,7 +75,7 @@ public class IslandPreviewWindow : EditorWindow
             if (prefab != null) propPrefabs.Add(prefab);
         }
     }
-
+    
     private void OnDisable()
     {
         if (currentIsland != null)
@@ -95,6 +98,9 @@ public class IslandPreviewWindow : EditorWindow
         lightGameObject.transform.rotation = Quaternion.Euler(50, -30, 0);
     }
 
+    /// <summary>
+    /// Generates the island using the assigned prefab.
+    /// </summary>
     private void GenerateIsland()
     {
         // If an island already exists, update its parameters.
@@ -293,5 +299,4 @@ public class IslandPreviewWindow : EditorWindow
         DrawPropLibrary();
     }
 }
-
 

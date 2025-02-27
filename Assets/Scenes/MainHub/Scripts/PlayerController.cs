@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -15,30 +16,31 @@ public class PlayerController : MonoBehaviour
 
     [Tooltip("The height the player can jump.")]
     public float jumpHeight = 2f;
-
-    [Tooltip("The gravity force applied to the player.")]
     public float gravity = 9.81f;
 
     [Tooltip("Indicates if the player is grounded.")]
     public bool isGrounded = true;
 
     [Header("Ground Check Settings")]
-    [Tooltip("Transform at the player's feet used for ground detection.")]
+    [Tooltip("Transform at the player's feet used for ground detection")]
     public Transform groundCheck;
 
-    [Tooltip("Radius of the sphere for ground detection.")]
+    [Tooltip("Radius of the sphere for ground detection")]
     public float groundDistance = 0.4f;
 
-    [Tooltip("LayerMask that defines what is considered ground.")]
+    [Tooltip("LayerMask that defines what is considered ground")]
     public LayerMask groundMask;
 
     private CharacterController controller;
     private Vector3 velocity;
 
-    [Tooltip("The robot GameObject associated with the player.")]
     public GameObject robot;
 
     private Animator Animator;
+    
+    private RocketBoots RocketBootsBoost;
+    private Rigidbody rb;
+
 
     /// <summary>
     /// Initializes the player controller.
@@ -73,7 +75,7 @@ public class PlayerController : MonoBehaviour
 
         Vector3 move = transform.right * x + transform.forward * z;
         controller.Move(move * currentSpeed * Time.deltaTime);
-
+        
         // Set animator bools
         bool isMoving = x != 0 || z != 0;
         bool isSprinting = Input.GetKey(KeyCode.LeftShift);
@@ -101,6 +103,15 @@ public class PlayerController : MonoBehaviour
             velocity.y = Mathf.Sqrt(jumpHeight * 2f * gravity);
         }
 
+        // play flying animation while jumping
+        if (!isGrounded)
+        {
+            Animator.SetBool("isWalking", false);
+            Animator.SetBool("isRunning", false);
+            Animator.SetBool("isFlying", false);
+            Animator.SetBool("isHovering", true);
+        }
+        
         velocity.y -= gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
     }

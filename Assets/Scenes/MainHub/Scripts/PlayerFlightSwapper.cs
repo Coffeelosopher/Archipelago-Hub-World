@@ -7,16 +7,14 @@ using UnityEngine;
 /// </summary>
 public class PlayerFlightSwapper : MonoBehaviour
 {
-    
     public PlayerController PlayerController;
     public RocketBoots RocketBootsBoost;
     public CharacterController CharacterController;
-    public Camera RocketCam;
+    public GameObject RocketCam;
     public Camera PlayerCamThird;
     public Camera PlayerCamFirst;
     
     public GameObject CameraManager;
-    
     public GameObject fireAnimation;
     
     public Transform groundCheck;
@@ -58,7 +56,6 @@ public class PlayerFlightSwapper : MonoBehaviour
             }
             lastSpacePressTime = Time.time;
         }
-        
         HandleGroundCheck();
     }
 
@@ -68,13 +65,13 @@ public class PlayerFlightSwapper : MonoBehaviour
     void HandleGroundCheck()
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
-
-
+        
         if (isGrounded && !PlayerController.enabled)
         {
             SwapFlightMode();
+            RocketCam.SetActive(false);
+            CameraManager.SetActive(true);
         }
-
     }
     
     /// <summary>
@@ -87,8 +84,6 @@ public class PlayerFlightSwapper : MonoBehaviour
             PlayerController.enabled = false;
             RocketBootsBoost.enabled = true;
             CharacterController.enabled = false;
-            RocketCam.enabled = true;
-            CameraManager.SetActive(false);
             rb.freezeRotation = false;
             fireAnimation.SetActive(true);
         }
@@ -97,13 +92,11 @@ public class PlayerFlightSwapper : MonoBehaviour
             PlayerController.enabled = true;
             RocketBootsBoost.enabled = false;
             CharacterController.enabled = true;
-            RocketCam.enabled = false;
             PlayerCamFirst.enabled = true;
             PlayerCamThird.enabled = true;
             rb.freezeRotation = true;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
-            CameraManager.SetActive(true);
             fireAnimation.SetActive(false);
         }
     }

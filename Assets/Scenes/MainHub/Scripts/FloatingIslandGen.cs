@@ -3,6 +3,9 @@ using UnityEngine;
 using System.Collections.Generic;
 using Random = UnityEngine.Random;
 
+/// <summary>
+/// Generates a floating island mesh with a grass top and rocky bottom.
+/// </summary>
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class FloatingIslandGen : MonoBehaviour
 {
@@ -37,7 +40,6 @@ public class FloatingIslandGen : MonoBehaviour
     [Tooltip("Prefab to be placed on top of the island (e.g., island top model)")]
     public GameObject islandTopPrefab;
     
-
     // Cached reference to the island mesh.
     private Mesh islandMesh;
 
@@ -88,6 +90,9 @@ public class FloatingIslandGen : MonoBehaviour
         GenerateIsland();
     }
 
+    /// <summary>
+    /// Generates the floating island mesh and sets up the mesh collider and island top prefab.
+    /// </summary>
     public void GenerateIsland()
     {
         if (islandMesh != null)
@@ -167,6 +172,10 @@ public class FloatingIslandGen : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Generates the mesh for the floating island, including the grass top and rocky bottom.
+    /// </summary>
+    /// <returns>The generated island mesh.</returns>
     private Mesh GenerateIslandMesh()
     {
         List<Vector3> vertices = new List<Vector3>();
@@ -175,15 +184,12 @@ public class FloatingIslandGen : MonoBehaviour
         List<Color> colors = new List<Color>();
 
         // Triangle index lists for submeshes:
-        // Submesh 0 = grass top, Submesh 1 = rocky bottom.
         List<int> grassTriangles = new List<int>();
         List<int> stoneTriangles = new List<int>();
-
-        // --- Generate Grass Top (a flat disc) ---
+        
         int grassCenterIndex = vertices.Count;
         vertices.Add(Vector3.zero);
         uvs.Add(new Vector2(0.5f, 0.5f));
-        // (We’ll assign the vertex color later.)
 
         int[] grassEdgeIndices = new int[grassSegments];
         for (int i = 0; i < grassSegments; i++)
@@ -207,11 +213,11 @@ public class FloatingIslandGen : MonoBehaviour
             grassTriangles.Add(grassCenterIndex);
         }
 
-        // --- Generate Rocky Bottom (a cone-like structure with some noise) ---
+        // Generate Rocky Bottom (a cone-like structure with some noise) ---
         int[,] stoneRingIndices = new int[numBottomRings, grassSegments];
         for (int ring = 0; ring < numBottomRings; ring++)
         {
-            float t = (float)ring / numBottomRings; // t in [0, 1)
+            float t = (float)ring / numBottomRings;
             float baseRadius = Mathf.Lerp(grassRadius, 0, t);
             float baseY = Mathf.Lerp(0, -islandDepth, t);
             for (int i = 0; i < grassSegments; i++)
@@ -315,7 +321,11 @@ public class FloatingIslandGen : MonoBehaviour
         return mesh;
     }
 
-    // Converts a mesh with shared vertices into one with flat shading (each triangle has its own vertices).
+    /// <summary>
+    /// Converts a mesh with shared vertices into one with flat shading (each triangle has its own vertices).
+    /// </summary>
+    /// <param name="mesh">The original mesh with shared vertices.</param>
+    /// <returns>The flat-shaded mesh.</returns>
     private Mesh ConvertToFlatShadedMesh(Mesh mesh)
     {
         Vector3[] originalVertices = mesh.vertices;
