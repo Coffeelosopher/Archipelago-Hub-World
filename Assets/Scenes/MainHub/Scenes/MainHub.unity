@@ -686,16 +686,11 @@ MonoBehaviour:
   thrustForce: 50
   boostThrustForce: 200
   maxSpeed: 100
-  rotationSpeed: 3
   rotationResetSpeed: 5
-  mouseSensitivity: 5
   player: {fileID: 442776577}
-  target: {fileID: 442776582}
   robot: {fileID: 407478893}
   RocketCam: {fileID: 484670127}
   CameraManager: {fileID: 375385207}
-  CameraFirstPerson: {fileID: 78416944}
-  firstPersonOffset: {x: 0, y: 1.5, z: 0}
 --- !u!143 &442776591 stripped
 CharacterController:
   m_CorrespondingSourceObject: {fileID: 6826638830276322107, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
@@ -764,7 +759,6 @@ MonoBehaviour:
   firstPersonOffset: {x: 0, y: 1.5, z: 0}
   minVerticalAngle: -90
   maxVerticalAngle: 90
-  cameraPitchSpeed: 5
   mouseSensitivity: 5
 --- !u!114 &484670131
 MonoBehaviour:
@@ -1995,12 +1989,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 442776582}
   playerMesh: {fileID: 407478893}
-  distance: 6
-  height: 5
+  maxDistance: 6
+  minDistance: 0
+  height: 2
   fieldOfView: 70
   rotationSpeed: 5
   minVerticalAngle: -70
-  maxVerticalAngle: 50
+  maxVerticalAngle: 70
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  collisionOffset: 0.3
 --- !u!1001 &1726148034739304479
 PrefabInstance:
   m_ObjectHideFlags: 0

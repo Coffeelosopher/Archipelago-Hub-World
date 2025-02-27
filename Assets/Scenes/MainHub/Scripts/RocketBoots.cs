@@ -86,7 +86,6 @@ public class RocketBoots : MonoBehaviour
     {
         if (isBoosting)
         {
-            // *** BOOST MODE MOVEMENT ***
             // Only add forward thrust (boost) when Shift is held.
             rb.AddForce(RocketCam.transform.forward * boostThrustForce, ForceMode.Acceleration);
         }

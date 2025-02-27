@@ -38,14 +38,6 @@ public class RocketCamera : MonoBehaviour
     public bool FirstPerson { get; set; }
 
     /// <summary>
-    /// Initializes the camera component.
-    /// </summary>
-    // private void Awake()
-    // {
-    //     cam = GetComponent<Camera>();
-    // }
-
-    /// <summary>
     /// Initializes camera rotation to match player's rotation when enabled.
     /// </summary>
     private void OnEnable()
@@ -61,29 +53,25 @@ public class RocketCamera : MonoBehaviour
     /// </summary>
     private void LateUpdate()
     {
-        // if (cam.enabled)
-        // {
-            // Handle mouse input for camera rotation
-            float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
-            float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
 
-            cameraYaw += mouseX;
-            cameraPitch -= mouseY;
-            cameraPitch = Mathf.Clamp(cameraPitch, minVerticalAngle, maxVerticalAngle);
+        cameraYaw += mouseX;
+        cameraPitch -= mouseY;
+        cameraPitch = Mathf.Clamp(cameraPitch, minVerticalAngle, maxVerticalAngle);
 
-            transform.rotation = Quaternion.Euler(cameraPitch, cameraYaw, 0f);
-            target.rotation = transform.rotation;
+        transform.rotation = Quaternion.Euler(cameraPitch, cameraYaw, 0f);
+        target.rotation = transform.rotation;
 
-            // Update camera position based on mode
-            if (FirstPerson)
-            {
-                transform.position = target.position + target.TransformVector(firstPersonOffset);
-            }
-            else
-            {
-                // Third-person offset relative to camera's rotation
-                transform.position = target.position + transform.rotation * thirdPersonOffset;
-            }
-        // }
+        // Update camera position based on mode
+        if (FirstPerson)
+        {
+            transform.position = target.position + target.TransformVector(firstPersonOffset);
+        }
+        else
+        {
+            // Third-person offset relative to camera's rotation
+            transform.position = target.position + transform.rotation * thirdPersonOffset;
+        }
     }
 }

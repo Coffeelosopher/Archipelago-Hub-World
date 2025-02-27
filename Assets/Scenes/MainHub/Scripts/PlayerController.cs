@@ -103,6 +103,7 @@ public class PlayerController : MonoBehaviour
             velocity.y = Mathf.Sqrt(jumpHeight * 2f * gravity);
         }
 
+        // play flying animation while jumping
         if (!isGrounded)
         {
             Animator.SetBool("isWalking", false);
