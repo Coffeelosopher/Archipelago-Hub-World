@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/test/test.unity
     guid: 4bdf61a867084954e95e597c5e38bc0a
   - enabled: 1
+    path: Assets/Scenes/TimTest/TimTest.unity
+    guid: 338c3d9b3b00b2b469b74365ad6c0c37
+  - enabled: 1
     path: Assets/CoreLevels/FloatingIsland/Scenes/FloatingIsland.unity
     guid: 504ba9832b277a54fb249dc4b4801040
   - enabled: 1

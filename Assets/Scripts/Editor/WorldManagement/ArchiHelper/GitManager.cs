@@ -10,9 +10,12 @@ public class GitManager : MonoBehaviour
 {
     private static string gitReadToken = "fAHsg_chDrvEa54mB7yX";
     private static string baseURL = "gitlab.rlp.net/top/25s/hub-world/communitycontent.git";
+    private static string mainRepoURL = $"https://gitlab.rlp.net/top/25s/hub-world/game-hub-world.git";
     private static string pullRepoURL = $"https://oauth2:{gitReadToken}@{baseURL}";
     private static string appDataPath = AppDataManager.appDataPath;
     public static string workingRepo = System.IO.Path.Combine(appDataPath, "gitmanager", "workingrepo");
+    public static string unityRepo = "./";
+    public static string txtOutputPath = System.IO.Path.Combine(appDataPath, "gitmanager", "output.txt");
 
     public static async Task SparseRefreshRepoAsync()
     {
@@ -75,16 +78,23 @@ public class GitManager : MonoBehaviour
         CheckoutCommand();
 
     }
+
+
+    public static void getOnlineWorlds()
+    {
+        RunGitCommand(workingRepo, "ls-tree -r origin/dev-ArchiHelper --name-only Assets/UserContent/",
+            () => Debug.Log("Getting online worlds"),true);
+    }
     
     
     
     
     #region commands
-    private static void RunGitCommand(string workingDir, string arguments, Action onComplete = null)
+    private static void RunGitCommand(string workingDir, string arguments, Action onComplete = null, bool outputToFile = false)
     {
         var startInfo = new ProcessStartInfo
         {
-            WorkingDirectory = workingDir,
+            WorkingDirectory = outputToFile ? "./" : workingDir,
             FileName = "git",
             Arguments = arguments,
             RedirectStandardOutput = true,
@@ -95,8 +105,18 @@ public class GitManager : MonoBehaviour
 
         using var process = new Process();
         process.StartInfo = startInfo;
-        process.OutputDataReceived += (s, e) => LogOutput(e.Data);
-        process.ErrorDataReceived += (s, e) => LogError(e.Data);
+        if (outputToFile)
+        {
+            process.OutputDataReceived += (s, e) => LogTreeOutput(e.Data);
+        }
+        else
+        {
+            process.OutputDataReceived += (s, e) => LogOutput(e.Data);
+            process.ErrorDataReceived += (s, e) => LogError(e.Data);
+        }
+        
+        
+        Debug.LogError("Executing in: " + Environment.CurrentDirectory);
     
         process.Start();
         process.BeginOutputReadLine(); // Start listening for output
@@ -104,6 +124,7 @@ public class GitManager : MonoBehaviour
         process.WaitForExit();
     
         onComplete?.Invoke();
+        
     }
     
     private static void CheckDirectory()
@@ -171,7 +192,15 @@ public class GitManager : MonoBehaviour
         if (!string.IsNullOrEmpty(data))
         {
             Debug.Log("[OUTPUT] " + data);
-            File.AppendAllText("output_log.txt", "[OUTPUT] " + data + Environment.NewLine);
+            //File.AppendAllText(txtOutputPath, "[OUTPUT] " + data + Environment.NewLine);
+        }
+    }
+    
+    private static void LogTreeOutput(string data)
+    {
+        if (!string.IsNullOrEmpty(data))
+        {
+            File.AppendAllText(txtOutputPath, data + Environment.NewLine);
         }
     }
     private static void LogError(string data)
@@ -179,7 +208,7 @@ public class GitManager : MonoBehaviour
         if (!string.IsNullOrEmpty(data))
         {
             Debug.Log("[ERROR] " + data);
-            File.AppendAllText("error_log.txt", "[ERROR] " + data + Environment.NewLine);
+            //File.AppendAllText(txtOutputPath, "[ERROR] " + data + Environment.NewLine);
         }
     }
     #endregion commands

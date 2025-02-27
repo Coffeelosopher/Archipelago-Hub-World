@@ -24,7 +24,7 @@ public class ArchiHelperMenu : EditorWindow
     
 
     [MenuItem("Tools/ArchiHelperMenu")]
-    public static void ShowArchiHelper()
+    public void ShowArchiHelper()
     {
         ArchiHelperMenu wnd = GetWindow<ArchiHelperMenu>();
         wnd.titleContent = new GUIContent("ArchiHelper");
@@ -34,10 +34,10 @@ public class ArchiHelperMenu : EditorWindow
     /// <summary>
     /// Contains all scene templates that can be used to create new levels.
     /// </summary>
-    private static List<SceneTemplateAsset> sceneTemplates = new List<SceneTemplateAsset>();
+    private List<SceneTemplateAsset> sceneTemplates = new List<SceneTemplateAsset>();
     
 
-    private static string projectName = string.Empty;
+    private string projectName = string.Empty;
 
     
     private string gUsername = "";
@@ -125,7 +125,7 @@ private void CreateUserBanner(VisualElement root)
 
 }
 //creates a placeholder text for the provided textfield
-public static void SetPlaceholderText( TextField textField, string placeholder)
+public void SetPlaceholderText( TextField textField, string placeholder)
 {
     string placeholderClass = TextField.ussClassName + "__placeholder";
 
@@ -228,6 +228,7 @@ private void menuButtonHandler(int menuID, Button sender)
 private void RefreshPage()
 {
     gPageContainer.Clear();
+    GitManager.getOnlineWorlds();
     switch (gCurrentPageIndex)
     {
         case 1:
@@ -266,6 +267,7 @@ private async Task refreshAsync(Button button)
 }
 
 
+
 private void CreateMyWorldsPage(VisualElement page)
 {
     var header = new VisualElement();
@@ -295,7 +297,7 @@ private void CreateMyWorldsPage(VisualElement page)
 }
 private void fetchWorldsList(VisualElement list)
 {
-    string[] worldFolders = AssetDatabase.GetSubFolders("Assets/UserContent/MyWorlds");
+    string[] worldFolders = AssetDatabase.GetSubFolders($"Assets/UserContent/{AppDataManager.getUsername()}");
     foreach (string folder in worldFolders)
     {
         string worldName = folder.Substring(folder.LastIndexOf('/') + 1);
@@ -335,7 +337,8 @@ private void CreateCreateWorldPage(VisualElement page)
         {
             if (!string.IsNullOrEmpty(projectName))
             {
-                CreateWorldProcess.InstantiateSceneTemplate(template, projectName);
+                var createWorldProcess = new CreateWorldProcess();
+                createWorldProcess.InstantiateSceneTemplate(template, projectName);
             }
             else
             {
@@ -353,7 +356,7 @@ private void CreateCreateWorldPage(VisualElement page)
     }
 }
 
-private static void LoadSceneTemplates()
+private void LoadSceneTemplates()
 {
     sceneTemplates.Clear();
     string[] guids = AssetDatabase.FindAssets("t:SceneTemplateAsset", new[] { "Assets/CoreLevels" });

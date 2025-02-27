@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 public class UploadWorld : MonoBehaviour
@@ -52,6 +53,17 @@ public class UploadWorld : MonoBehaviour
         }
         
         GitManager.AddBundleToSparse(worldName, moveToPath);
+        
+        //create unitypackage of the island.prefab and dependencies
+        string islandPath = folderpath + "/island.prefab";
+        string islandPackagePath = GitManager.workingRepo + "/" + AppDataManager.getUsername() + "/" + worldName + "/island.unitypackage";
+        AssetDatabase.ExportPackage(islandPath, islandPackagePath, ExportPackageOptions.Recurse);
+        
+        
+        //create unitypackage of the entire folder
+        string repoPackagePath = GitManager.workingRepo + "/" + AppDataManager.getUsername() + "/" + worldName + "/repo.unitypackage";
+        AssetDatabase.ExportPackage(folderpath, repoPackagePath, ExportPackageOptions.Recurse);
+        
         
         
         

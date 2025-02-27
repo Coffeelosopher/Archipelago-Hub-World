@@ -14,12 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_GroupName: archihelper
   m_GUID: 25378373cdd6c154bbd5ed9c31497878
-  m_SerializeEntries:
-  - m_GUID: a22b09f36860fd44297ccb9e81f2d923
-    m_Address: Heute
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
+  m_SerializeEntries: []
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: c5ac7c432a075bb4cab299967d4e760d, type: 2}
   m_SchemaSet:

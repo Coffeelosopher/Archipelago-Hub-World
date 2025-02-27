@@ -12,14 +12,14 @@
 
     public class CreateWorldProcess : MonoBehaviour
     {
-        private const string baseSavePath = "Assets/UserContent/MyWorlds";
+        private string baseSavePath = $"Assets/UserContent/{AppDataManager.getUsername()}";
         
         
         /// <summary>
         /// Instantiates a new scene from the given template and saves it.
         /// </summary>
         /// <param name="template">The scene template to instantiate.</param>
-        public static void InstantiateSceneTemplate(SceneTemplateAsset template, string projectName)
+        public void InstantiateSceneTemplate(SceneTemplateAsset template, string projectName)
         {
             if (template == null)
             {
@@ -47,9 +47,11 @@
             AddSceneToBuildSettings(scenePath);
         }
         
-        private static string CreateUniqueSceneFolder(string projectName)
+        private string CreateUniqueSceneFolder(string projectName)
         {
             EnsureBaseSavePathExists();
+            
+            
 
             string folderPath = Path.Combine(baseSavePath, projectName);
             int index = 1;
@@ -68,7 +70,7 @@
             return uniqueFolder;
         }
 
-        private static void AddSceneToBuildSettings(string scenePath)
+        private void AddSceneToBuildSettings(string scenePath)
         {
             var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
             if (!scenes.Exists(scene => scene.path == scenePath))
@@ -80,7 +82,7 @@
             }
         }
         
-        private static void EnsureBaseSavePathExists()
+        private void EnsureBaseSavePathExists()
         {
             if (!Directory.Exists(baseSavePath))
             {
