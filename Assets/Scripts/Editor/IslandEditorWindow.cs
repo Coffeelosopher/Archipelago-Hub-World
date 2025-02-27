@@ -5,17 +5,23 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
 
+/// <summary>
+/// IslandPreviewWindow is an EditorWindow that provides a preview of an island.
+/// </summary>
 public class IslandPreviewWindow : EditorWindow
 {
     private Camera previewCamera;
     private RenderTexture previewTexture;
+    
     // Holds the current island instance (which should have a FloatingIslandGen component)
     public static FloatingIslandGen currentIsland;
 
     // Optional: a reference to the prefab (can be assigned manually if desired)
     public GameObject islandPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Scenes/MainHub/Prefabs/IslandPrefab 1.prefab");
 
-
+    /// <summary>
+    /// Shows the Island Preview window.
+    /// </summary>
     [MenuItem("Tools/Island Preview")]
     public static void ShowWindow()
     {
@@ -23,7 +29,7 @@ public class IslandPreviewWindow : EditorWindow
         window.minSize = new Vector2(300, 300);
         window.Show();
     }
-
+    
     private void OnEnable()
     {
         // Create a new scene and set it active
@@ -38,7 +44,7 @@ public class IslandPreviewWindow : EditorWindow
         }
         EditorApplication.update += UpdatePreview;
     }
-
+    
     private void OnDisable()
     {
         if (previewCamera != null)
@@ -52,6 +58,9 @@ public class IslandPreviewWindow : EditorWindow
         EditorApplication.update -= UpdatePreview;
     }
 
+    /// <summary>
+    /// Creates a new scene and sets it active.
+    /// </summary>
     private void CreateNewScene()
     {
         // Create and activate a new scene
@@ -65,6 +74,9 @@ public class IslandPreviewWindow : EditorWindow
         light.transform.rotation = Quaternion.Euler(50, -30, 0);
     }
 
+    /// <summary>
+    /// Initializes the preview camera.
+    /// </summary>
     private void InitializePreviewCamera()
     {
         // Create a camera for the preview
@@ -83,6 +95,9 @@ public class IslandPreviewWindow : EditorWindow
         previewCamera.targetTexture = previewTexture;
     }
 
+    /// <summary>
+    /// Generates the island using the assigned prefab.
+    /// </summary>
     private void GenerateIsland()
     {
         if (islandPrefab == null)
@@ -146,6 +161,9 @@ public class IslandPreviewWindow : EditorWindow
         currentIsland.GenerateIsland();
     }
 
+    /// <summary>
+    /// Updates the preview camera to focus on the island.
+    /// </summary>
     private void UpdatePreview()
     {
         if (currentIsland != null && previewCamera != null)
@@ -158,6 +176,9 @@ public class IslandPreviewWindow : EditorWindow
         }
     }
 
+    /// <summary>
+    /// Draws the GUI for the Island Preview window.
+    /// </summary>
     private void OnGUI()
     {
         // Ensure the preview texture is valid
@@ -178,18 +199,29 @@ public class IslandPreviewWindow : EditorWindow
     }
 }
 
+/// <summary>
+/// SceneLoaderWindow2 is an EditorWindow that provides a UI for loading and configuring island scenes.
+/// </summary>
 public class SceneLoaderWindow2 : EditorWindow
 {
+    // The Island prefab for which the scene will be generated
     private GameObject islandPrefab;
+    
     private float grassRadius = 50f;
     private float islandHeight = 20f;
 
+    /// <summary>
+    /// Shows the Level Creator window.
+    /// </summary>
     [MenuItem("Tools/Level Creator")]
     public static void ShowWindow()
     {
         DockWindow();
     }
 
+    /// <summary>
+    /// Docks the Level Creator window next to the Inspector window.
+    /// </summary>
     public static void DockWindow()
     {
         // Get the Inspector window type to dock next to it
@@ -207,6 +239,9 @@ public class SceneLoaderWindow2 : EditorWindow
         }
     }
 
+    /// <summary>
+    /// Draws the GUI for the Level Creator window.
+    /// </summary>
     private void OnGUI()
     {
         EditorGUILayout.LabelField("Island Settings", EditorStyles.boldLabel);
@@ -232,13 +267,23 @@ public class SceneLoaderWindow2 : EditorWindow
     }
 }
 
+/// <summary>
+/// CombinedIslandTool provides a combined tool to open the Island Preview window,
+/// load a hardcoded island prefab, and dock the Level Creator window.
+/// </summary>
 public class CombinedIslandTool
 {
-    // Hardcoded asset path for your island prefab – adjust as necessary.
+    // Hardcoded asset path for the island prefab – adjust as necessary.
     private const string islandPrefabPath = "Assets/Scenes/MainHub/Prefabs/IslandPrefab 1.prefab";
+    
     private const float defaultGrassRadius = 50f;
     private const float defaultIslandHeight = 20f;
 
+    /// <summary>
+    /// Runs when the "Open Combined Island Tool" Tools menu item is selected.
+    /// Opens the Combined Island Tool, which includes the Island Preview window,
+    /// loads the hardcoded island prefab, and docks the Level Creator window.
+    /// </summary>
     [MenuItem("Tools/Open Combined Island Tool")]
     public static void OpenCombinedIslandTool()
     {

@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Controls the third-person camera behavior in the game.
+/// </summary>
 public class CameraThirdPerson : MonoBehaviour
 {
     [Header("Camera Settings")]
@@ -98,6 +101,9 @@ public class CameraThirdPerson : MonoBehaviour
         ToggleMeshRenderer(true);
     }
 
+    /// <summary>
+    /// Updates the camera's position and rotation based on the current angles and offset.
+    /// </summary>
     private void UpdateCameraPosition()
     {
         // Set rotation and position of the camera
@@ -109,6 +115,10 @@ public class CameraThirdPerson : MonoBehaviour
         transform.LookAt(target);
     }
     
+    /// <summary>
+    /// Toggles the visibility of the player's body mesh.
+    /// </summary>
+    /// <param name="show">If true, the mesh is shown; otherwise, it is hidden.</param>
     private void ToggleMeshRenderer(bool show = true)
     {
         // Check if the player body has a mesh renderer

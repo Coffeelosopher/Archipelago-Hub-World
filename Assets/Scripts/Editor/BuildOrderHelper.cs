@@ -3,10 +3,17 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+/// <summary>
+/// Helper class for managing the build order of scenes in the Unity Editor.
+/// </summary>
 public class BuildOrderHelper
 {
+    /// <summary>
+    /// Ensures that the main scene is at index 0 in the build settings.
+    /// </summary>
     public static void EnsureMainSceneAtIndexZero()
     {
+        // Get the list of scenes in the current build settings
         List<EditorBuildSettingsScene> scenes = EditorBuildSettings.scenes.ToList();
 
         // Find the main scene in the current build settings

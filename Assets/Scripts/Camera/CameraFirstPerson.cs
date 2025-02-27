@@ -1,6 +1,9 @@
 using System;
 using UnityEngine;
 
+/// <summary>
+/// Controls the first-person camera behavior, including rotation and position.
+/// </summary>
 public class CameraFirstPerson : MonoBehaviour
 {
     [Header("Camera Settings")]
@@ -152,6 +155,10 @@ public class CameraFirstPerson : MonoBehaviour
         ToggleMeshRenderer(false);
     }
 
+    /// <summary>
+    /// Toggles the visibility of the player's body mesh.
+    /// </summary>
+    /// <param name="show">If true, the mesh will be shown; otherwise, it will be hidden.</param>
     private void ToggleMeshRenderer(bool show = false)
     {
         MeshRenderer mr = playerMesh.GetComponent<MeshRenderer>();

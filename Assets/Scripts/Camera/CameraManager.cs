@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Manages the camera views, allowing toggling between the main and second camera.
+/// </summary>
 public class CameraManager : MonoBehaviour
 {
     [Header("Camera Objects")]
@@ -17,6 +20,9 @@ public class CameraManager : MonoBehaviour
         HandleInput();
     }
 
+    /// <summary>
+    /// Handles the V-Key input to toggle between the main and second camera views.
+    /// </summary>
     private void HandleInput()
     {
         if (Input.GetKeyDown(KeyCode.V))
@@ -25,6 +31,9 @@ public class CameraManager : MonoBehaviour
         }
     }
     
+    /// <summary>
+    /// Toggles between the main and second camera views.
+    /// </summary>
     private void ToggleView() {
         if (mainCamera.activeSelf)
         {
@@ -38,21 +47,29 @@ public class CameraManager : MonoBehaviour
         }
     }
     
+    /// <summary>
+    /// Shows the second camera view and hides the main camera view.
+    /// </summary>
     private void ShowSecondView()
     {
         secondCamera.SetActive(true);
         mainCamera.SetActive(false);
     }
     
+    /// <summary>
+    /// Shows the main camera view and hides the second camera view.
+    /// </summary>
     private void ShowMainView()
     {
         secondCamera.SetActive(false);
         mainCamera.SetActive(true);
     }
     
+    /// <summary>
+    /// Disable all cameras except the main camera, add more cameras here if needed
+    /// </summary>
     private void DisableNonMainCameras()
     {
-        // Disable all cameras except the main camera, add more cameras here if needed
         secondCamera.SetActive(false);
     }
 }

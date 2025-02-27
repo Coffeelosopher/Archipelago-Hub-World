@@ -1,9 +1,18 @@
 using UnityEngine;
 
+/// <summary>
+/// This class makes the GameObject (Text above a portal) face the player.
+/// </summary>
 public class FacePlayer : MonoBehaviour
 {
+    /// <summary>
+    /// Reference to the player GameObject.
+    /// </summary>
     private GameObject player;
 
+    /// <summary>
+    /// Initializes the player GameObject by finding it using the "Player" tag.
+    /// </summary>
     void Start()
     {
         // Find the player
@@ -14,6 +23,9 @@ public class FacePlayer : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Updates the rotation of the GameObject to face the player.
+    /// </summary>
     void Update()
     {
         if (player != null)
