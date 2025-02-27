@@ -119,7 +119,7 @@ public class FloatingIslandGen : MonoBehaviour
             Transform existingTop = transform.Find("IslandTop");
             if (existingTop != null)
             {
-                Destroy(existingTop.gameObject);
+                DestroyImmediate(existingTop.gameObject);
             }
             // Instantiate the island top prefab as a child.
             GameObject islandTopInstance = Instantiate(islandTopPrefab, transform);
