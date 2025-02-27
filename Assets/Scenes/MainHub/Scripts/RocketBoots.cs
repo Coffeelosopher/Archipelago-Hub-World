@@ -12,14 +12,10 @@ public class RocketBoots : MonoBehaviour
     public float maxSpeed = 100f;
 
     [Header("Rotation Settings")]
-    [Tooltip("Mouse sensitivity for rotation in third-person mode.")]
-    public float rotationSpeed = 3f;
     [Tooltip("How quickly the player’s rotation resets when not boosting.")]
     public float rotationResetSpeed = 5f;
-    public float mouseSensitivity = 5f;
 
     public GameObject player;
-    public Transform target;
 
     public GameObject robot;
     private Animator Animator;
@@ -28,15 +24,10 @@ public class RocketBoots : MonoBehaviour
     [Tooltip("Assign the rocketCam.")]
     public GameObject RocketCam;
     public GameObject CameraManager;
-    public GameObject CameraFirstPerson;
 
     private Rigidbody rb;
     private bool isBoosting = false;
     private Quaternion targetRotation;
-    private float yaw = 0f;
-    private float pitch = 0f;
-    
-    public Vector3 firstPersonOffset = new Vector3(0, 1.5f, 0);
     
     private void Start()
     {
@@ -72,12 +63,6 @@ public class RocketBoots : MonoBehaviour
         {
             RocketCam.SetActive(false);
             CameraManager.SetActive(true);
-                
-            
-            
-            // Allow free mouse look using WASD movement.
-            // float yaw = Input.GetAxis("Mouse X") * rotationSpeed;
-            // transform.Rotate(0, yaw, 0, Space.Self);
 
             // Optionally force the rocket to remain upright by resetting pitch & roll.
             targetRotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);

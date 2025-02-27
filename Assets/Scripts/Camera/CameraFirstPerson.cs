@@ -33,6 +33,9 @@ public class CameraFirstPerson : MonoBehaviour
     [Tooltip("Speed of bobbing")]
     public float baseBobbingSpeed = 14f;
     
+    [Tooltip("How quickly the player’s rotation resets when not boosting.")]
+    public float rotationResetSpeed = 5f;
+    
     private float rotationX = 0f; // Vertical rotation
     private float rotationY = 0f; // Horizontal rotation
     private float currentMouseX;  // Mouse input X
@@ -114,9 +117,10 @@ public class CameraFirstPerson : MonoBehaviour
             Vector3 firstPersonOffset = new Vector3(0, cameraHeight, 0);
             transform.position = player.position + player.TransformVector(firstPersonOffset);
         }
-
         // Set the camera's world position based on the player's position,
         // adding a fixed height and the bobbing offset.
+        Quaternion targetRotation = Quaternion.Euler(0, player.eulerAngles.y, 0);
+        player.rotation = Quaternion.Slerp(player.rotation, targetRotation, Time.deltaTime * rotationResetSpeed);
 
         // Rotate the player's body horizontally (so that mouse movement rotates the player)
         player.Rotate(Vector3.up * currentMouseX);
@@ -134,7 +138,6 @@ public class CameraFirstPerson : MonoBehaviour
         rotationX = player.eulerAngles.x;
         rotationY = player.eulerAngles.y;
         transform.rotation = Quaternion.Euler(rotationX, rotationY, 0f);
-        
     }
 
     private void OnEnable()

@@ -7,16 +7,14 @@ using UnityEngine;
 /// </summary>
 public class PlayerFlightSwapper : MonoBehaviour
 {
-    
     public PlayerController PlayerController;
     public RocketBoots RocketBootsBoost;
     public CharacterController CharacterController;
-    public Camera RocketCam;
+    public GameObject RocketCam;
     public Camera PlayerCamThird;
     public Camera PlayerCamFirst;
     
     public GameObject CameraManager;
-    
     public GameObject fireAnimation;
     
     public Transform groundCheck;
@@ -73,8 +71,9 @@ public class PlayerFlightSwapper : MonoBehaviour
         if (isGrounded && !PlayerController.enabled)
         {
             SwapFlightMode();
+            RocketCam.SetActive(false);
+            CameraManager.SetActive(true);
         }
-
     }
     
     /// <summary>

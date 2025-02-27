@@ -278,6 +278,7 @@ MonoBehaviour:
   maxVerticalAngle: 90
   bobbingAmount: 0.35
   baseBobbingSpeed: 14
+  rotationResetSpeed: 5
 --- !u!1 &110823528
 GameObject:
   m_ObjectHideFlags: 0
@@ -657,7 +658,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adb84faeb9759094e81cb0216e5cede1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RocketCam: {fileID: 484670133}
+  PlayerController: {fileID: 442776594}
+  RocketBootsBoost: {fileID: 442776590}
+  CharacterController: {fileID: 442776591}
+  RocketCam: {fileID: 484670127}
   PlayerCamThird: {fileID: 1973183552}
   PlayerCamFirst: {fileID: 78416949}
   CameraManager: {fileID: 375385207}
@@ -692,6 +696,22 @@ MonoBehaviour:
   CameraManager: {fileID: 375385207}
   CameraFirstPerson: {fileID: 78416944}
   firstPersonOffset: {x: 0, y: 1.5, z: 0}
+--- !u!143 &442776591 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 6826638830276322107, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
+  m_PrefabInstance: {fileID: 442776576}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &442776594 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1048406549023780195, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
+  m_PrefabInstance: {fileID: 442776576}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442776577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bb6c0e4d88604e40aa60b877c8f8557, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &484670127
 GameObject:
   m_ObjectHideFlags: 0
@@ -742,8 +762,8 @@ MonoBehaviour:
   target: {fileID: 442776582}
   thirdPersonOffset: {x: 0, y: 2, z: -5}
   firstPersonOffset: {x: 0, y: 1.5, z: 0}
-  minVerticalAngle: -70
-  maxVerticalAngle: 50
+  minVerticalAngle: -90
+  maxVerticalAngle: 90
   cameraPitchSpeed: 5
   mouseSensitivity: 5
 --- !u!114 &484670131

@@ -17,10 +17,10 @@ public class RocketCamera : MonoBehaviour
     
     [Header("Camera Constraints")]
     [Tooltip("Minimum vertical angle the camera can look")]
-    public float minVerticalAngle = -90f;
+    public float minVerticalAngle = -180f;
     
     [Tooltip("Maximum vertical angle the camera can look")]
-    public float maxVerticalAngle = 90f;
+    public float maxVerticalAngle = 180f;
 
     [Tooltip("Speed of the camera pitch rotation")]
     public float cameraPitchSpeed = 5f;
@@ -34,8 +34,6 @@ public class RocketCamera : MonoBehaviour
     private Camera cam;
     
     public bool FirstPerson { get; set; }
-    private float rotationX = 0f; // Vertical rotation
-    private float rotationY = 0f; // Horizontal rotation
 
     private void Awake()
     {
@@ -74,20 +72,6 @@ public class RocketCamera : MonoBehaviour
             {
                 // Third-person offset relative to camera's rotation
                 transform.position = target.position + transform.rotation * thirdPersonOffset;
-            }
-        }
-        else
-        {
-            // Existing follow behavior when camera is disabled
-            if (FirstPerson)
-            {
-                transform.position = target.position + target.TransformVector(firstPersonOffset);
-                transform.rotation = target.rotation;
-            }
-            else
-            { 
-                transform.position = target.position + target.TransformVector(thirdPersonOffset);
-                transform.rotation = target.rotation;
             }
         }
     }
