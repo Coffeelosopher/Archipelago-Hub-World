@@ -7,9 +7,7 @@
     <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Editor/IslandEditorWindow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Editor/IslandEditorWindow.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/MainPrefab/IslandPrefab.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/IslandEditor/MainPrefab/IslandPrefab.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Prefabs/IslandPrefab 1.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Prefabs/IslandPrefab 1.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scenes/MainHub.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scenes/MainHub.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/FloatingIslandGen.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/FloatingIslandGen.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

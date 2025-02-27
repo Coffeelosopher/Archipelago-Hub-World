@@ -101,6 +101,24 @@ public class FloatingIslandGen : MonoBehaviour
         islandMesh = ConvertToFlatShadedMesh(islandMesh);
 
         GetComponent<MeshFilter>().mesh = islandMesh;
+        
+        Transform[] islandTops = transform.GetComponentsInChildren<Transform>(true);
+        List<Transform> islandTopList = new List<Transform>();
+
+        foreach (Transform t in islandTops)
+        {
+            if (t.name == "IslandTop")
+            {
+                islandTopList.Add(t);
+                t.tag = "Island";
+                t.gameObject.layer = LayerMask.NameToLayer("Island");
+            }
+        }
+
+        if (islandTopList.Count > 1)
+        {
+            DestroyImmediate(islandTopList[1].gameObject);
+        }
 
         // Update (or add) a MeshCollider.
         MeshCollider meshCollider = GetComponent<MeshCollider>();

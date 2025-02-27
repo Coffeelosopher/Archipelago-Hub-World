@@ -9,6 +9,7 @@ public class IslandPreviewWindow : EditorWindow
 {
     public static FloatingIslandGen currentIsland;
     public GameObject islandPrefab;
+    private GameObject playerCharacterPrefab;
 
     // Slider-controlled parameters with default values.
     private int grassSegments = 35;
@@ -47,6 +48,8 @@ public class IslandPreviewWindow : EditorWindow
         {
             Debug.LogError("Island prefab not found at specified path!");
         }
+        
+        playerCharacterPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Scenes/MainHub/Player/Player.prefab");
 
         CreateLight();
         LoadPropPrefabs();
@@ -88,7 +91,7 @@ public class IslandPreviewWindow : EditorWindow
         Light lightComp = lightGameObject.AddComponent<Light>();
         lightComp.type = LightType.Directional;
         lightComp.intensity = 1f;
-        lightGameObject.transform.position = new Vector3(0, 10, 0);
+        lightGameObject.transform.position = new Vector3(0, 50, 0);
         lightGameObject.transform.rotation = Quaternion.Euler(50, -30, 0);
     }
 
@@ -111,6 +114,23 @@ public class IslandPreviewWindow : EditorWindow
         GameObject islandInstance = (GameObject)PrefabUtility.InstantiatePrefab(islandPrefab);
         PrefabUtility.UnpackPrefabInstance(islandInstance, PrefabUnpackMode.Completely, InteractionMode.UserAction);
         currentIsland = islandInstance.GetComponent<FloatingIslandGen>();
+        currentIsland.tag = "Island";
+        currentIsland.gameObject.layer = LayerMask.NameToLayer("Island");
+        try
+        {
+
+            // Instantiate the player character prefab into the current (empty) scene.
+            GameObject playerInstance = (GameObject)PrefabUtility.InstantiatePrefab(playerCharacterPrefab);
+            PrefabUtility.UnpackPrefabInstance(playerInstance, PrefabUnpackMode.Completely, InteractionMode.UserAction);
+            playerInstance.transform.position = new Vector3(0, 20, 0);
+
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
+
 
         if (currentIsland != null)
         {
@@ -237,6 +257,9 @@ public class IslandPreviewWindow : EditorWindow
         if (prefab == null) return;
 
         GameObject newProp = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+        
+        newProp.transform.SetParent(currentIsland.transform);
+        
         newProp.transform.position = Vector3.zero;
         Selection.activeGameObject = newProp;
     }
