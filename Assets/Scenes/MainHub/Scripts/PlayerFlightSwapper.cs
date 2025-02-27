@@ -56,7 +56,6 @@ public class PlayerFlightSwapper : MonoBehaviour
             }
             lastSpacePressTime = Time.time;
         }
-        
         HandleGroundCheck();
     }
 
@@ -66,8 +65,7 @@ public class PlayerFlightSwapper : MonoBehaviour
     void HandleGroundCheck()
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
-
-
+        
         if (isGrounded && !PlayerController.enabled)
         {
             SwapFlightMode();

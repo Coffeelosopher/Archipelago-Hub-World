@@ -117,6 +117,8 @@ public class CameraFirstPerson : MonoBehaviour
         }
         else
         {
+            // If the player is not grounded, set the camera's position to the player's position and the bobbing offset
+            // is not applied
             Vector3 firstPersonOffset = new Vector3(0, cameraHeight, 0);
             transform.position = player.position + player.TransformVector(firstPersonOffset);
         }

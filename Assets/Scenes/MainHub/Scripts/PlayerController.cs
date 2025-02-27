@@ -103,6 +103,14 @@ public class PlayerController : MonoBehaviour
             velocity.y = Mathf.Sqrt(jumpHeight * 2f * gravity);
         }
 
+        if (!isGrounded)
+        {
+            Animator.SetBool("isWalking", false);
+            Animator.SetBool("isRunning", false);
+            Animator.SetBool("isFlying", false);
+            Animator.SetBool("isHovering", true);
+        }
+        
         velocity.y -= gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
     }

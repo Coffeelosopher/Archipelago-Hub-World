@@ -1,5 +1,9 @@
 using UnityEngine;
 
+/// <summary>
+/// The RocketBoots class handles the movement and animation of the player character
+/// when using rocket boots, including normal and boost modes.
+/// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class RocketBoots : MonoBehaviour
 {
@@ -16,7 +20,6 @@ public class RocketBoots : MonoBehaviour
     public float rotationResetSpeed = 5f;
 
     public GameObject player;
-
     public GameObject robot;
     private Animator Animator;
 
@@ -50,7 +53,7 @@ public class RocketBoots : MonoBehaviour
 
         if (isBoosting)
         {
-            // *** BOOST MODE ***
+            // Switch to rocket camera when boosting.
             RocketCam.SetActive(true);
             CameraManager.SetActive(false);
 
@@ -61,6 +64,7 @@ public class RocketBoots : MonoBehaviour
         }
         else
         {
+            // Switch back to the last active camera when not boosting.
             RocketCam.SetActive(false);
             CameraManager.SetActive(true);
 
@@ -88,8 +92,6 @@ public class RocketBoots : MonoBehaviour
         }
         else
         {
-
-            // *** NORMAL MOVEMENT ***
             // WASD (plus vertical keys) control movement.
             Vector3 thrustDirection = Vector3.zero;
             
