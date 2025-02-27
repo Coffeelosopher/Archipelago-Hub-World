@@ -4,27 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="Fixed ProjectStartupHandler.cs">
+    <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets/Text/Text (TMP).prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets/Text/Text (TMP).prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scripts/FacePlayer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scripts/FacePlayer.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scripts/LoadMenuScene.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scripts/LoadMenuScene.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scripts/PlanetOrbit.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scripts/PlanetOrbit.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scripts/PortalController.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scripts/PortalController.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scripts/PortalManager.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scripts/PortalManager.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scripts/ShipController.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Hub/Scripts/ShipController.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/IslandManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/IslandManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlaneFollowCamera.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlaneFollowCamera.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/ProceduralWaterMesh.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/ProceduralWaterMesh.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/ProximityActivationManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/ProximityActivationManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/DefaultVolumeProfile.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/DefaultVolumeProfile.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Player/archipelago_robot.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Player/archipelago_robot.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scenes/MainHub.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scenes/MainHub.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketCamera.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketCamera.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Camera/CameraThirdPerson.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Camera/CameraThirdPerson.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,12 +22,34 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="HARD" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerController.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerController.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerController.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerController.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketCamera.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/e6aa588f9882420485fca490ded58a721dee00/d3/23dae3a3/Object.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/LoadMenuScene.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/e6aa588f9882420485fca490ded58a721dee00/d3/23dae3a3/Object.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/e6aa588f9882420485fca490ded58a721dee00/e3/1f458671/GameObject.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
@@ -53,7 +64,7 @@
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "documentFrederikCode",
+    "git-widget-placeholder": "97-cameraRework",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -133,7 +144,11 @@
       <workItem from="1739802396743" duration="550000" />
       <workItem from="1739803288864" duration="672000" />
       <workItem from="1740152924649" duration="633000" />
-      <workItem from="1740380983550" duration="400000" />
+      <workItem from="1740380983550" duration="3803000" />
+      <workItem from="1740467545168" duration="3323000" />
+      <workItem from="1740560609207" duration="127000" />
+      <workItem from="1740560770225" duration="6162000" />
+      <workItem from="1740641789331" duration="5805000" />
     </task>
     <task id="LOCAL-00001" summary="Fixed ProjectStartupHandler.cs">
       <option name="closed" value="true" />

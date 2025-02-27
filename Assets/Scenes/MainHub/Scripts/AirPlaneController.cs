@@ -5,7 +5,7 @@ using UnityEngine;
 /// Controls the behavior of a simple airplane, including thrust, pitch, roll, and yaw.
 /// </summary>
 [RequireComponent(typeof(Rigidbody))]
-public class SimplePlaneController : MonoBehaviour
+public class AirPlaneController : MonoBehaviour
 {
     private Rigidbody rb;
 

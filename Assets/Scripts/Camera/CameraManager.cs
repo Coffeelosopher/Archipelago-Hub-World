@@ -8,6 +8,7 @@ public class CameraManager : MonoBehaviour
     [Header("Camera Objects")]
     public GameObject mainCamera;
     public GameObject secondCamera;
+    public RocketCamera RocketCam;
 
     private void Start()
     {
@@ -37,10 +38,12 @@ public class CameraManager : MonoBehaviour
         if (mainCamera.activeSelf)
         {
             ShowSecondView();
+            RocketCam.FirstPerson = true;
         }
         else
         {
             ShowMainView();
+            RocketCam.FirstPerson = false;
         }
     }
     
