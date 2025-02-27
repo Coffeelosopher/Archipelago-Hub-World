@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="" />
+    <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -18,6 +21,7 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketCamera.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.render-pipelines.universal@15fef0f41df6/Runtime/RendererFeatures/ScreenSpaceAmbientOcclusion.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
@@ -115,6 +119,7 @@
       <workItem from="1740152924649" duration="633000" />
       <workItem from="1740380983550" duration="3803000" />
       <workItem from="1740467545168" duration="3323000" />
+      <workItem from="1740639825713" duration="29000" />
     </task>
     <task id="LOCAL-00001" summary="Fixed ProjectStartupHandler.cs">
       <option name="closed" value="true" />

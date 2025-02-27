@@ -5,6 +5,7 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Global;
 
 public class SceneLoaderWindow : EditorWindow
 {
@@ -110,7 +111,7 @@ public class SceneLoaderWindow : EditorWindow
         EditorSceneManager.SaveOpenScenes();
 
         // Load the SampleScene
-        EditorSceneManager.OpenScene("Assets/Scenes/Hub/Scenes/SampleScene.unity");
+        EditorSceneManager.OpenScene(Manager.mainHubPath, OpenSceneMode.Single);
         //EditorSceneManager.OpenScene("Assets/UI/Menu/Scenes/MenuScene", OpenSceneMode.Additive);
     }
 

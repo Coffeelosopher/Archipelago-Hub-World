@@ -41,6 +41,29 @@ public class FloatingIslandGen : MonoBehaviour
     // Cached reference to the island mesh.
     private Mesh islandMesh;
 
+    
+    private void OnValidate()
+    {
+        // Ensure the materials are assigned
+        if (grassMaterial == null)
+        {
+            grassMaterial = new Material(Shader.Find("Unlit/Color"));
+            grassMaterial.color = new Color(0.24f, 0.75f, 0.32f); // green
+        }
+
+        if (rockMaterial == null)
+        {
+            rockMaterial = new Material(Shader.Find("Unlit/Color"));
+            rockMaterial.color = new Color(0.5f, 0.5f, 0.5f); // gray
+        }
+
+        // Assign materials: submesh 0 = grass, submesh 1 = rock.
+        GetComponent<MeshRenderer>().materials = new Material[] { grassMaterial, rockMaterial };
+
+        // Regenerate the island mesh to apply changes
+        GenerateIsland();
+    }
+    
     void Start()
     {
         // Create default materials if none assigned using a shader that supports vertex colors.
