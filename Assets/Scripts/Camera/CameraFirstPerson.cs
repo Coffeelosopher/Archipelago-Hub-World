@@ -107,11 +107,16 @@ public class CameraFirstPerson : MonoBehaviour
                 translateChange *= totalAxes;
                 bobbingOffset = Vector3.up * translateChange;
             }
+            transform.position = player.position + (Vector3.up * cameraHeight) + bobbingOffset;
+        }
+        else
+        {
+            Vector3 firstPersonOffset = new Vector3(0, cameraHeight, 0);
+            transform.position = player.position + player.TransformVector(firstPersonOffset);
         }
 
         // Set the camera's world position based on the player's position,
         // adding a fixed height and the bobbing offset.
-        transform.position = player.position + (Vector3.up * cameraHeight) + bobbingOffset;
 
         // Rotate the player's body horizontally (so that mouse movement rotates the player)
         player.Rotate(Vector3.up * currentMouseX);
@@ -123,16 +128,22 @@ public class CameraFirstPerson : MonoBehaviour
         Camera.main.fieldOfView = fieldOfView;
     }
 
+    public void initializeRotation()
+    {
+        // Initialize camera rotation to match the player's
+        rotationX = player.eulerAngles.x;
+        rotationY = player.eulerAngles.y;
+        transform.rotation = Quaternion.Euler(rotationX, rotationY, 0f);
+        
+    }
+
     private void OnEnable()
     {
         // Lock and hide the cursor
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        // Initialize camera rotation to match the player's
-        rotationX = player.eulerAngles.x;
-        rotationY = player.eulerAngles.y;
-        transform.rotation = Quaternion.Euler(rotationX, rotationY, 0f);
+        initializeRotation();
 
         // Hide the player's mesh if needed
         ToggleMeshRenderer(false);

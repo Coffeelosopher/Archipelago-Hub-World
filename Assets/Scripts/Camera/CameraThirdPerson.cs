@@ -92,9 +92,9 @@ public class CameraThirdPerson : MonoBehaviour
         // Reset the camera's horizontal angle to match the player's current rotation.
         if (target != null)
         {
+            Debug.Log("test");
             currentAngleX = target.eulerAngles.y;
-            currentAngleY = target.eulerAngles.x;
-            UpdateCameraPosition();
+            target.rotation = Quaternion.Euler(0, currentAngleX, 0);
         }
         ToggleMeshRenderer(true);
     }

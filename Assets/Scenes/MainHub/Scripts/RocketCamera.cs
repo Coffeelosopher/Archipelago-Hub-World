@@ -25,37 +25,70 @@ public class RocketCamera : MonoBehaviour
     [Tooltip("Speed of the camera pitch rotation")]
     public float cameraPitchSpeed = 5f;
     
-    public bool FirstPerson { get; set; }
+    [Header("Camera Rotation Settings")]
+    public float mouseSensitivity = 5f;
+
+
+    private float cameraYaw = 0f;
     private float cameraPitch = 0f;
+    private Camera cam;
+    
+    public bool FirstPerson { get; set; }
+    private float rotationX = 0f; // Vertical rotation
+    private float rotationY = 0f; // Horizontal rotation
+
+    private void Awake()
+    {
+        cam = GetComponent<Camera>();
+    }
+
+    private void OnEnable()
+    {
+        // Initialize camera rotation to match player's rotation
+        cameraYaw = target.eulerAngles.y;
+        cameraPitch = target.eulerAngles.x;
+        transform.rotation = Quaternion.Euler(cameraPitch, cameraYaw, 0f);
+    }
 
     private void LateUpdate()
     {
-        // Check if the player is boosting (Shift held).
-        // bool boosting = Input.GetKey(KeyCode.LeftShift);
-        
-        // if (FirstPerson)
-        // {
-            // *** FIRST-PERSON MODE ***
-            // Lock camera to the player's first-person position and rotation.
-            transform.position = target.position + target.TransformVector(firstPersonOffset);
-            transform.rotation = target.rotation;
-        // }
-        // else
-        // { 
-            
-        //     // Capture vertical mouse input for the camera pitch
-        //     cameraPitch -= Input.GetAxis("Mouse Y") * cameraPitchSpeed;
-        //     cameraPitch = Mathf.Clamp(cameraPitch, minVerticalAngle, maxVerticalAngle);
-        //
-        //     // Apply the pitch rotation to the third-person offset
-        //     Quaternion pitchRotation = Quaternion.Euler(cameraPitch, 0, 0);
-        //     Vector3 adjustedOffset = pitchRotation * thirdPersonOffset;
-        //     Vector3 desiredPosition = target.position + target.TransformVector(adjustedOffset);
-        //     transform.position = Vector3.Lerp(transform.position, desiredPosition, 1.0f);
-        //
-        //     // Look at a point on the player (e.g., head height)
-        //     Vector3 lookAtPoint = target.position + Vector3.up * firstPersonOffset.y;
-        //     transform.LookAt(lookAtPoint);
-        // }
+        if (cam.enabled)
+        {
+            // Handle mouse input for camera rotation
+            float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
+            float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+
+            cameraYaw += mouseX;
+            cameraPitch -= mouseY;
+            cameraPitch = Mathf.Clamp(cameraPitch, minVerticalAngle, maxVerticalAngle);
+
+            transform.rotation = Quaternion.Euler(cameraPitch, cameraYaw, 0f);
+            target.rotation = transform.rotation;
+
+            // Update camera position based on mode
+            if (FirstPerson)
+            {
+                transform.position = target.position + target.TransformVector(firstPersonOffset);
+            }
+            else
+            {
+                // Third-person offset relative to camera's rotation
+                transform.position = target.position + transform.rotation * thirdPersonOffset;
+            }
+        }
+        else
+        {
+            // Existing follow behavior when camera is disabled
+            if (FirstPerson)
+            {
+                transform.position = target.position + target.TransformVector(firstPersonOffset);
+                transform.rotation = target.rotation;
+            }
+            else
+            { 
+                transform.position = target.position + target.TransformVector(thirdPersonOffset);
+                transform.rotation = target.rotation;
+            }
+        }
     }
 }

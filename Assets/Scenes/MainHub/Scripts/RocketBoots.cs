@@ -26,8 +26,9 @@ public class RocketBoots : MonoBehaviour
     
     [Header("Camera Reference")]
     [Tooltip("Assign the rocketCam.")]
-    public Camera RocketCam;
+    public GameObject RocketCam;
     public GameObject CameraManager;
+    public GameObject CameraFirstPerson;
 
     private Rigidbody rb;
     private bool isBoosting = false;
@@ -36,7 +37,7 @@ public class RocketBoots : MonoBehaviour
     private float pitch = 0f;
 
     public Vector3 firstPersonOffset = new Vector3(0, 1.5f, 0);
-    
+
     private void Start()
     {
         rb = player.GetComponent<Rigidbody>();
@@ -56,16 +57,9 @@ public class RocketBoots : MonoBehaviour
         if (isBoosting)
         {
             // *** BOOST MODE ***
-            RocketCam.enabled = true;
-            CameraManager.SetActive(false);
-            
-            yaw += Input.GetAxis("Mouse X") * mouseSensitivity;
-            pitch -= Input.GetAxis("Mouse Y") * mouseSensitivity;
-            pitch = Mathf.Clamp(pitch, -90f, 90f);
-            
-            Quaternion newRotation = Quaternion.Euler(pitch, yaw, 0);
-            transform.rotation = newRotation;
-            
+                RocketCam.SetActive(true);
+                CameraManager.SetActive(false);
+
             Animator.SetBool("isWalking", false);
             Animator.SetBool("isRunning", false);
             Animator.SetBool("isFlying", true);
@@ -73,8 +67,10 @@ public class RocketBoots : MonoBehaviour
         }
         else
         {
-            RocketCam.enabled = false;
-            CameraManager.SetActive(true);
+                RocketCam.SetActive(false);
+                CameraManager.SetActive(true);
+                
+            
             
             // Allow free mouse look using WASD movement.
             // float yaw = Input.GetAxis("Mouse X") * rotationSpeed;
@@ -97,7 +93,7 @@ public class RocketBoots : MonoBehaviour
         {
             // *** BOOST MODE MOVEMENT ***
             // Only add forward thrust (boost) when Shift is held.
-            rb.AddForce(transform.forward * boostThrustForce, ForceMode.Acceleration);
+            rb.AddForce(RocketCam.transform.forward * boostThrustForce, ForceMode.Acceleration);
         }
         else
         {
