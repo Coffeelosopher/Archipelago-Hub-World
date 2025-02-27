@@ -1,12 +1,16 @@
 using System;
 using UnityEngine;
 
+
+/// <summary>
+/// Manages the swapping between player flight modes and ground movement.
+/// </summary>
 public class PlayerFlightSwapper : MonoBehaviour
 {
     
-    private PlayerController PlayerController;
-    private RocketBoots RocketBootsBoost;
-    private CharacterController CharacterController;
+    public PlayerController PlayerController;
+    public RocketBoots RocketBootsBoost;
+    public CharacterController CharacterController;
     public Camera RocketCam;
     public Camera PlayerCamThird;
     public Camera PlayerCamFirst;
@@ -15,11 +19,20 @@ public class PlayerFlightSwapper : MonoBehaviour
     
     public GameObject fireAnimation;
     
+    public Transform groundCheck;
+    
     private Rigidbody rb;
+    private bool isGrounded;
+    
+    public LayerMask groundMask;
+    public float groundDistance = 0.4f;
     
     private float lastSpacePressTime = 0f;
     private float spacePressTimeThreshold = 0.2f;
 
+    /// <summary>
+    /// Initializes the component references.
+    /// </summary>
     private void Start()
     {
         PlayerController = transform.GetComponent<PlayerController>();
@@ -29,6 +42,9 @@ public class PlayerFlightSwapper : MonoBehaviour
         rb = transform.GetComponent<Rigidbody>();
     }
     
+    /// <summary>
+    /// Handles input and ground check each frame.
+    /// </summary>
     void Update()
     {
         // Change on double space bar
@@ -42,8 +58,28 @@ public class PlayerFlightSwapper : MonoBehaviour
             }
             lastSpacePressTime = Time.time;
         }
+        
+        HandleGroundCheck();
     }
 
+    /// <summary>
+    /// Checks if the player is grounded and swaps flight mode if necessary.
+    /// </summary>
+    void HandleGroundCheck()
+    {
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+
+
+        if (isGrounded && !PlayerController.enabled)
+        {
+            SwapFlightMode();
+        }
+
+    }
+    
+    /// <summary>
+    /// Swaps between flight mode and ground movement mode.
+    /// </summary>
     private void SwapFlightMode()
     {
         if (PlayerController.enabled)

@@ -23,7 +23,7 @@ public class RocketBoots : MonoBehaviour
 
     public GameObject robot;
     private Animator Animator;
-    
+
     [Header("Camera Reference")]
     [Tooltip("Assign the rocketCam.")]
     public GameObject RocketCam;
@@ -35,9 +35,9 @@ public class RocketBoots : MonoBehaviour
     private Quaternion targetRotation;
     private float yaw = 0f;
     private float pitch = 0f;
-
+    
     public Vector3 firstPersonOffset = new Vector3(0, 1.5f, 0);
-
+    
     private void Start()
     {
         rb = player.GetComponent<Rigidbody>();
@@ -49,6 +49,9 @@ public class RocketBoots : MonoBehaviour
         Animator = robot.GetComponent<Animator>();
     }
 
+    /// <summary>
+    /// Updates the RocketBoots component every frame.
+    /// </summary>
     private void Update()
     {
         // Determine boosting state (Shift held = boosting)
@@ -57,8 +60,8 @@ public class RocketBoots : MonoBehaviour
         if (isBoosting)
         {
             // *** BOOST MODE ***
-                RocketCam.SetActive(true);
-                CameraManager.SetActive(false);
+            RocketCam.SetActive(true);
+            CameraManager.SetActive(false);
 
             Animator.SetBool("isWalking", false);
             Animator.SetBool("isRunning", false);
@@ -67,8 +70,8 @@ public class RocketBoots : MonoBehaviour
         }
         else
         {
-                RocketCam.SetActive(false);
-                CameraManager.SetActive(true);
+            RocketCam.SetActive(false);
+            CameraManager.SetActive(true);
                 
             
             
@@ -87,6 +90,9 @@ public class RocketBoots : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Updates the RocketBoots component at a fixed time interval.
+    /// </summary>
     private void FixedUpdate()
     {
         if (isBoosting)
