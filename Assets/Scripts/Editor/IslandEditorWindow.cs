@@ -1,20 +1,14 @@
-using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.SceneTemplate;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-/// <summary>
-/// IslandPreviewWindow is an EditorWindow that provides a preview of an island.
-/// </summary>
 public class IslandPreviewWindow : EditorWindow
 {
     public static FloatingIslandGen currentIsland;
-    public GameObject islandPrefab;
-    private GameObject playerCharacterPrefab;
-
-    // Slider-controlled parameters with default values.
     private int grassSegments = 35;
     private float grassRadius = 55f;
     private float islandDepth = 60f;
@@ -22,14 +16,10 @@ public class IslandPreviewWindow : EditorWindow
     private float noiseFrequency = 26f;
     private float noiseAmplitude = 26f;
     private float verticalNoiseAmplitude = 5f;
-
-    [MenuItem("Tools/Island Preview")]
-    public static void ShowWindow()
-    {
-        var window = GetWindow<IslandPreviewWindow>("Island Preview");
-        window.minSize = new Vector2(300, 300);
-        window.Show();
-    }
+    
+    private const string baseSavePath = "Assets/IslandEditor/Islands";
+    private string TemplatePath = "Assets/IslandEditor/Template/CoreIslandEditorSceneTemplate.scenetemplate";
+    private static string projectName = string.Empty;
 
     [Header("Prop Settings")] [SerializeField]
     private string propsFolderPath = "Assets/IslandEditor/Props";
@@ -39,25 +29,164 @@ public class IslandPreviewWindow : EditorWindow
     private const int GRID_CELL_SIZE = 80;
 
 
-    private void OnEnable()
-    {
-        // Load the island prefab from the specified path.
-        islandPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/IslandEditor/MainPrefab/IslandPrefab.prefab");
-        if (islandPrefab != null)
-        {
-            Debug.Log("Island prefab loaded successfully!");
-        }
-        else
-        {
-            Debug.LogError("Island prefab not found at specified path!");
-        }
-        
-        playerCharacterPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Scenes/MainHub/Player/Player.prefab");
 
-        CreateLight();
-        LoadPropPrefabs();
+    [MenuItem("Tools/Island Preview")]
+    public static void ShowWindow()
+    {
+        var window = GetWindow<IslandPreviewWindow>("Island Preview");
+        window.minSize = new Vector2(300, 300);
+        window.Show();
     }
 
+    private void OnDisable()
+    {
+        currentIsland = null;
+    }
+
+    private void UpdateIslandParameters()
+    {
+        // Look for the island object by its tag in the loaded scene template
+        if (currentIsland == null)
+        {
+            GameObject islandGO = GameObject.FindGameObjectWithTag("Island");
+            if (islandGO != null)
+            {
+                currentIsland = islandGO.GetComponent<FloatingIslandGen>();
+            }
+        }
+
+        if (currentIsland == null)
+        {
+            Debug.LogError("No island found to update!");
+            return;
+        }
+
+        // Update island parameters
+        currentIsland.grassSegments = grassSegments;
+        currentIsland.grassRadius = grassRadius;
+        currentIsland.islandDepth = islandDepth;
+        currentIsland.numBottomRings = numBottomRings;
+        currentIsland.noiseFrequency = noiseFrequency;
+        currentIsland.noiseAmplitude = noiseAmplitude;
+        currentIsland.verticalNoiseAmplitude = verticalNoiseAmplitude;
+
+        currentIsland.GenerateIsland();
+
+        // Ensure only one island top exists by removing duplicates
+        Transform[] islandTops = currentIsland.GetComponentsInChildren<Transform>(true);
+        List<Transform> topList = new List<Transform>();
+
+        foreach (Transform t in islandTops)
+        {
+            if (t.name == "IslandTop")
+            {
+                topList.Add(t);
+            }
+        }
+        while (topList.Count > 1)
+        {
+            DestroyImmediate(topList[1].gameObject);
+            topList.RemoveAt(1);
+        }
+    }
+
+    private void OnGUI()
+    {
+        if (GUILayout.Button("Load Template Scene"))
+        {
+            // Load the template scene that already contains the island, player and light
+            SceneTemplateAsset template = AssetDatabase.LoadAssetAtPath<SceneTemplateAsset>(TemplatePath);
+           InstantiateSceneTemplate(template);
+        }
+
+        // Provide controls to adjust island parameters
+        EditorGUI.BeginChangeCheck();
+        grassSegments = EditorGUILayout.IntSlider("Grass Segments", grassSegments, 4, 30);
+        grassRadius = EditorGUILayout.Slider("Grass Radius", grassRadius, 50f, 60f);
+        islandDepth = EditorGUILayout.Slider("Island Depth", islandDepth, 40f, 150f);
+        numBottomRings = EditorGUILayout.IntSlider("Bottom Rings", numBottomRings, 3, 20);
+        noiseFrequency = EditorGUILayout.Slider("Noise Frequency", noiseFrequency, 2f, 100f);
+        noiseAmplitude = EditorGUILayout.Slider("Noise Amplitude", noiseAmplitude, 2f, 50f);
+        verticalNoiseAmplitude = EditorGUILayout.Slider("Vertical Noise Amp", verticalNoiseAmplitude, 1f, 10f);
+
+        if (EditorGUI.EndChangeCheck())
+        {
+            UpdateIslandParameters();
+        }
+        
+        DrawPropLibrary();
+    }
+    
+    private void InstantiateSceneTemplate(SceneTemplateAsset template)
+    {
+        if (template == null)
+        {
+            Debug.LogError("Scene template is null!");
+            return;
+        }
+        if (Application.isPlaying)
+        {
+            Debug.LogWarning("Cannot create a new scene while the game is running.");
+            return;
+        }
+
+        string sceneFolder = CreateUniqueSceneFolder(projectName);
+        string scenePath = Path.Combine(sceneFolder, $"{projectName}.unity");  // Use projectName as scene name
+
+        Debug.Log($"Instantiating scene template: {template.name}, Saving to: {scenePath}");
+
+        var instantiatedScene = SceneTemplateService.Instantiate(template, false, null).scene;
+
+        // Save the scene inside its dedicated folder
+        EditorSceneManager.SaveScene(instantiatedScene, scenePath);
+        AssetDatabase.Refresh();
+
+        // Add the scene to the build settings
+        AddSceneToBuildSettings(scenePath);
+    }
+    
+    private string CreateUniqueSceneFolder(string projectName)
+    {
+        EnsureBaseSavePathExists();
+
+        string folderPath = Path.Combine(baseSavePath, projectName);
+        int index = 1;
+        string uniqueFolder = folderPath;
+
+        // Ensure unique folder name
+        while (Directory.Exists(uniqueFolder))
+        {
+            uniqueFolder = $"{folderPath}_{index:D3}";
+            index++;
+        }
+
+        Directory.CreateDirectory(uniqueFolder);
+        AssetDatabase.Refresh();
+
+        return uniqueFolder;
+    }
+    
+    private void EnsureBaseSavePathExists()
+    {
+        if (!Directory.Exists(baseSavePath))
+        {
+            Directory.CreateDirectory(baseSavePath);
+            AssetDatabase.Refresh();
+        }
+    }
+    
+    private void AddSceneToBuildSettings(string scenePath)
+    {
+        var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+        if (!scenes.Exists(scene => scene.path == scenePath))
+        {
+            scenes.Add(new EditorBuildSettingsScene(scenePath, true));
+            EditorBuildSettings.scenes = scenes.ToArray();
+            Debug.Log($"Added {scenePath} to build settings.");
+        }
+    }
+    
+    
     private void LoadPropPrefabs()
     {
         propPrefabs.Clear();
@@ -75,124 +204,10 @@ public class IslandPreviewWindow : EditorWindow
             if (prefab != null) propPrefabs.Add(prefab);
         }
     }
+
+
     
-    private void OnDisable()
-    {
-        if (currentIsland != null)
-        {
-            DestroyImmediate(currentIsland.gameObject);
-        }
-    }
-
-    private GameObject lightGameObject;
-
-
-    public void CreateLight()
-    {
-        // Create a new GameObject for the light source.
-        GameObject lightGameObject = new GameObject("Scene Light");
-        Light lightComp = lightGameObject.AddComponent<Light>();
-        lightComp.type = LightType.Directional;
-        lightComp.intensity = 1f;
-        lightGameObject.transform.position = new Vector3(0, 50, 0);
-        lightGameObject.transform.rotation = Quaternion.Euler(50, -30, 0);
-    }
-
-    /// <summary>
-    /// Generates the island using the assigned prefab.
-    /// </summary>
-    private void GenerateIsland()
-    {
-        // If an island already exists, update its parameters.
-        if (currentIsland != null)
-        {
-            UpdateIslandParameters();
-            return;
-        }
-
-        if (islandPrefab == null)
-        {
-            Debug.LogError("No island prefab assigned!");
-            return;
-        }
-
-        // Instantiate the island prefab into the current (empty) scene.
-        GameObject islandInstance = (GameObject)PrefabUtility.InstantiatePrefab(islandPrefab);
-        PrefabUtility.UnpackPrefabInstance(islandInstance, PrefabUnpackMode.Completely, InteractionMode.UserAction);
-        currentIsland = islandInstance.GetComponent<FloatingIslandGen>();
-        currentIsland.tag = "Island";
-        currentIsland.gameObject.layer = LayerMask.NameToLayer("Island");
-        try
-        {
-
-            // Instantiate the player character prefab into the current (empty) scene.
-            GameObject playerInstance = (GameObject)PrefabUtility.InstantiatePrefab(playerCharacterPrefab);
-            PrefabUtility.UnpackPrefabInstance(playerInstance, PrefabUnpackMode.Completely, InteractionMode.UserAction);
-            playerInstance.transform.position = new Vector3(0, 20, 0);
-
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e);
-            throw;
-        }
-
-
-        if (currentIsland != null)
-        {
-            // Set the island parameters based on the slider values.
-            UpdateIslandParameters();
-            // Regenerate the island with the new parameters.
-            currentIsland.GenerateIsland();
-        }
-        else
-        {
-            Debug.LogError("FloatingIslandGen component not found on the instantiated prefab.");
-        }
-
-        
-        if(lightGameObject == null)
-        {
-            CreateLight();
-        }
- 
-    }
-
-    private void UpdateIslandParameters()
-    {
-        
-        if (currentIsland != null)
-        {
-            currentIsland.grassSegments = grassSegments;
-            currentIsland.grassRadius = grassRadius;
-            currentIsland.islandDepth = islandDepth;
-            currentIsland.numBottomRings = numBottomRings;
-            currentIsland.noiseFrequency = noiseFrequency;
-            currentIsland.noiseAmplitude = noiseAmplitude;
-            currentIsland.verticalNoiseAmplitude = verticalNoiseAmplitude;
-
-            // Regenerate the island with the new parameters.
-            currentIsland.GenerateIsland();
-            
-            Transform[] islandTops = currentIsland.GetComponentsInChildren<Transform>(true);
-            List<Transform> islandTopList = new List<Transform>();
-
-            foreach (Transform t in islandTops)
-            {
-                if (t.name == "IslandTop")
-                {
-                    islandTopList.Add(t);
-                }
-            }
-
-            if (islandTopList.Count > 1)
-            {
-                DestroyImmediate(islandTopList[1].gameObject);
-            }
-        }
-    }
-
-    private void DrawPropLibrary()
+      private void DrawPropLibrary()
     {
         GUILayout.Space(20);
         GUILayout.Label("Prop Library", EditorStyles.boldLabel);
@@ -271,32 +286,4 @@ public class IslandPreviewWindow : EditorWindow
     }
 
 
-    private void OnGUI()
-    {
-        // Button to clear the current scene and create a new island in an empty scene.
-        if (GUILayout.Button("New Empty Scene Island"))
-        {
-            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            GenerateIsland();
-        }
-
-        // Display sliders for each parameter.
-        EditorGUI.BeginChangeCheck();
-        grassSegments = EditorGUILayout.IntSlider("Grass Segments", grassSegments, 4, 30);
-        grassRadius = EditorGUILayout.Slider("Grass Radius", grassRadius, 50f, 60f);
-        islandDepth = EditorGUILayout.Slider("Island Depth", islandDepth, 40f, 150f);
-        numBottomRings = EditorGUILayout.IntSlider("Bottom Rings", numBottomRings, 3, 20);
-        noiseFrequency = EditorGUILayout.Slider("Noise Frequency", noiseFrequency, 2f, 100f);
-        noiseAmplitude = EditorGUILayout.Slider("Noise Amplitude", noiseAmplitude, 2f, 50f);
-        verticalNoiseAmplitude = EditorGUILayout.Slider("Vertical Noise Amp", verticalNoiseAmplitude, 1f, 10f);
-
-        // If any slider changes, update the island parameters.
-        if (EditorGUI.EndChangeCheck())
-        {
-            UpdateIslandParameters();
-        }
-
-        DrawPropLibrary();
-    }
 }
-

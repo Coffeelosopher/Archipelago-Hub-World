@@ -152,12 +152,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 7685334692600486237}
   playerMesh: {fileID: 5859610565777223818}
-  distance: 6
+  maxDistance: 6
+  minDistance: 2
   height: 5
   fieldOfView: 70
   rotationSpeed: 5
   minVerticalAngle: -70
   maxVerticalAngle: 70
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  collisionOffset: 0.3
 --- !u!1 &2458745560633688426
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,6 +211,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 61843545618197796}
   secondCamera: {fileID: 7233214958952091362}
+  RocketCam: {fileID: 0}
 --- !u!1 &6181885368616223852
 GameObject:
   m_ObjectHideFlags: 0
@@ -358,8 +364,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 7685334692600486237}
   thirdPersonOffset: {x: 0, y: 2, z: -5}
-  smoothSpeed: 5
   firstPersonOffset: {x: 0, y: 1.5, z: 0}
+  minVerticalAngle: -180
+  maxVerticalAngle: 180
+  mouseSensitivity: 5
 --- !u!1 &7054665377706589585
 GameObject:
   m_ObjectHideFlags: 0
@@ -514,7 +522,7 @@ MonoBehaviour:
   PlayerController: {fileID: 8388281338859719750}
   RocketBootsBoost: {fileID: 8104517284603667127}
   CharacterController: {fileID: 423352018538396333}
-  RocketCam: {fileID: 405408073384170946}
+  RocketCam: {fileID: 6181885368616223852}
   PlayerCamThird: {fileID: 4324877540542142364}
   PlayerCamFirst: {fileID: 7466738792256351185}
   CameraManager: {fileID: 2458745560633688426}
@@ -539,12 +547,11 @@ MonoBehaviour:
   thrustForce: 50
   boostThrustForce: 200
   maxSpeed: 100
-  rotationSpeed: 3
   rotationResetSpeed: 5
-  mouseSensitivity: 5
   player: {fileID: 7054665377706589585}
   robot: {fileID: 5859610565777223818}
-  firstPersonCamera: {fileID: 7382372880737351270}
+  RocketCam: {fileID: 6181885368616223852}
+  CameraManager: {fileID: 2458745560633688426}
 --- !u!1 &7233214958952091362
 GameObject:
   m_ObjectHideFlags: 0
@@ -704,6 +711,7 @@ MonoBehaviour:
   maxVerticalAngle: 90
   bobbingAmount: 0.35
   baseBobbingSpeed: 14
+  rotationResetSpeed: 5
 --- !u!1 &7318461422969644526
 GameObject:
   m_ObjectHideFlags: 0

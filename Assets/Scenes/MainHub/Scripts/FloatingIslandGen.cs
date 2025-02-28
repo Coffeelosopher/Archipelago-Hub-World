@@ -43,28 +43,7 @@ public class FloatingIslandGen : MonoBehaviour
     // Cached reference to the island mesh.
     private Mesh islandMesh;
 
-    
-    private void OnValidate()
-    {
-        // Ensure the materials are assigned
-        if (grassMaterial == null)
-        {
-            grassMaterial = new Material(Shader.Find("Unlit/Color"));
-            grassMaterial.color = new Color(0.24f, 0.75f, 0.32f); // green
-        }
-
-        if (rockMaterial == null)
-        {
-            rockMaterial = new Material(Shader.Find("Unlit/Color"));
-            rockMaterial.color = new Color(0.5f, 0.5f, 0.5f); // gray
-        }
-
-        // Assign materials: submesh 0 = grass, submesh 1 = rock.
-        GetComponent<MeshRenderer>().materials = new Material[] { grassMaterial, rockMaterial };
-
-        // Regenerate the island mesh to apply changes
-        GenerateIsland();
-    }
+  
     
     void Start()
     {
@@ -107,6 +86,7 @@ public class FloatingIslandGen : MonoBehaviour
 
         GetComponent<MeshFilter>().mesh = islandMesh;
         
+        /*
         Transform[] islandTops = transform.GetComponentsInChildren<Transform>(true);
         List<Transform> islandTopList = new List<Transform>();
 
@@ -124,6 +104,7 @@ public class FloatingIslandGen : MonoBehaviour
         {
             DestroyImmediate(islandTopList[1].gameObject);
         }
+        */
 
         // Update (or add) a MeshCollider.
         MeshCollider meshCollider = GetComponent<MeshCollider>();
