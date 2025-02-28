@@ -22,6 +22,7 @@ public class ArchiHelperMenu : EditorWindow
     [SerializeField]
     private VisualTreeAsset m_VisualTreeAsset;
     
+    
 
     [MenuItem("Tools/ArchiHelperMenu")]
     public void ShowArchiHelper()
@@ -36,6 +37,8 @@ public class ArchiHelperMenu : EditorWindow
     /// </summary>
     private List<SceneTemplateAsset> sceneTemplates = new List<SceneTemplateAsset>();
     
+    private VisualElement gRoot;
+    
 
     private string projectName = string.Empty;
 
@@ -48,6 +51,7 @@ public class ArchiHelperMenu : EditorWindow
     public void CreateGUI()
     {
         VisualElement root = rootVisualElement;
+        gRoot = root;
         m_VisualTreeAsset.CloneTree(root);
         var styleSheetPath = "Assets/Scripts/Editor/WorldManagement/ArchiHelper/ArchiHelperMenu.uss";
         var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>(styleSheetPath);
@@ -295,13 +299,19 @@ private void CreateMyWorldsPage(VisualElement page)
     var remoteLabel = new Label("Online Available:");
     remoteLabel.AddToClassList("onOffTypeLabel");
     page.Add(remoteLabel);
+    
+    var onlineWorldsList = new VisualElement();
+    onlineWorldsList.AddToClassList("worldList");
+    page.Add(onlineWorldsList);
+
+    fetchWorldsListOnline(onlineWorldsList);
 }
 private void fetchWorldsList(VisualElement list)
 {
-    string[] worldFolders = AssetDatabase.GetSubFolders($"Assets/UserContent/{AppDataManager.getUsername()}");
-    foreach (string folder in worldFolders)
+    var AppDataM = new AppDataManager();
+    string[] myWorlds = AppDataM.getMyLocalWorlds();
+    foreach (string worldName in myWorlds)
     {
-        string worldName = folder.Substring(folder.LastIndexOf('/') + 1);
         var worldentry = new VisualElement();
         var label = new Label(worldName);
         var uploadButton = new Button();
@@ -314,6 +324,36 @@ private void fetchWorldsList(VisualElement list)
         worldentry.Add(label);
         list.Add(worldentry);
     }
+}
+
+private void fetchWorldsListOnline(VisualElement list)
+{
+    var AppDataM = new AppDataManager();
+    string[] myWorlds = AppDataM.getMyOnlineWorlds();
+    foreach (string worldName in myWorlds)
+    {
+        var worldentry = new VisualElement();
+        var label = new Label(worldName);
+        var downloadButton = new Button();
+        
+        worldentry.AddToClassList("worldEntry");
+        downloadButton.AddToClassList("downloadButton");
+        
+        downloadButton.text = "\u2193";
+        label.text = worldName;
+        worldentry.Add(label);
+        worldentry.Add(downloadButton);
+        list.Add(worldentry);
+        
+        downloadButton.clicked += () => downloadWorld(worldName);
+        
+    }
+}
+private void downloadWorld(string worldName)
+{
+    var GitM = new GitManager();
+    GitM.DownloadWorld(worldName);
+    reloadArchiHelper(gRoot);
 }
 
 
@@ -393,6 +433,10 @@ private void CreateDownloadWorldsPage(VisualElement page)
     downloadWorldsList.Add(downloadWorldsListButton);
 }
 
+
+
+
+
 private void CreateSyncWorldsPage(VisualElement page)
 {
     var header = new VisualElement();
@@ -406,7 +450,8 @@ private void CreateSyncWorldsPage(VisualElement page)
     refreshButton.clicked += () => refreshButtonClicked(refreshButton);
     header.Add(refreshButton);
     
-    var localLabel = new Label("Not Uploaded yet:");
+    //var localLabel = new Label("Not Uploaded yet:");
+    var localLabel = new Label("Uplaod worlds:");
     localLabel.AddToClassList("onOffTypeLabel");
     page.Add(localLabel);
     
@@ -416,14 +461,14 @@ private void CreateSyncWorldsPage(VisualElement page)
     
     fetchWorldsListUpload(myWorldsList);
     
-    var remoteLabel = new Label("Online Worlds:");
-    remoteLabel.AddToClassList("onOffTypeLabel");
-    page.Add(remoteLabel);
+    //var remoteLabel = new Label("Online Worlds:");
+    //remoteLabel.AddToClassList("onOffTypeLabel");
+    //page.Add(remoteLabel);
 }
 
 private void fetchWorldsListUpload(VisualElement list)
 {
-    string[] worldFolders = AssetDatabase.GetSubFolders("Assets/UserContent/MyWorlds");
+    string[] worldFolders = AssetDatabase.GetSubFolders($"Assets/UserContent/{AppDataManager.getUsername()}");
     foreach (string folder in worldFolders)
     {
         string worldName = folder.Substring(folder.LastIndexOf('/') + 1);

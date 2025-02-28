@@ -77,11 +77,11 @@ public class GitManager : MonoBehaviour
     {
         //add entire world folder to sparse with subfolders and files
         //path: workingRepo/AppDataManager.GetUsername()/worldName/*
-        RunGitCommand(workingRepo, $"add {AppDataManager.getUsername()}/{worldName}", 
+        RunGitCommand(unityRepo, $"sparse-checkout add /Assets/UserContent/{AppDataManager.getUsername()}/{worldName}", 
             () => Debug.Log("Adding world to tracking"));
+        //add to tracking
         CheckoutReapplyCommand();
         CheckoutCommand();
-
     }
 
 
@@ -118,12 +118,28 @@ public class GitManager : MonoBehaviour
 
         var result = new
         {
-            Username = entry.Key,
-            Worlds = entry.Value
+            Users = userWorlds.Select(uw => new
+            {
+                Username = uw.Key,
+                Worlds = uw.Value.ToList()
+            }).ToList()
         };
 
         var json = JsonConvert.SerializeObject(result, Formatting.Indented);
         File.WriteAllText(jsonOutputPath, json);
+    }
+    
+    
+    public void DownloadWorld(string worldName)
+    {
+        //add world folder to sparse
+        addWorldToSparse(worldName);
+        //commit
+        CommitCommand();
+        //push
+        PushCommand();
+        
+        
     }
     
     
@@ -147,6 +163,7 @@ public class GitManager : MonoBehaviour
         process.StartInfo = startInfo;
         if (outputToFile)
         {
+            File.WriteAllText(txtOutputPath, string.Empty);
             process.OutputDataReceived += (s, e) => LogTreeOutput(e.Data);
         }
         else

@@ -2,6 +2,8 @@
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using System.Collections.Generic;
+using System.Linq;
 
 public class AppDataManager : MonoBehaviour
 {
@@ -102,6 +104,54 @@ public class AppDataManager : MonoBehaviour
     public void updateUsername()
     {
         
+    }
+
+    public string[] getMyLocalWorlds()
+    {
+        //from jsonOutputPath file read the json and return the worlds of the current user
+        string jsonContent = System.IO.File.ReadAllText(jsonOutputPath);
+        try
+        {
+            var json = JsonUtility.FromJson<UsersWrapper>(jsonContent);
+            foreach (UserData user in json.Users)
+            {
+                if (user.Username == getUsername())
+                {
+                    return user.Worlds;
+                }
+            }
+        }
+        catch
+        {
+            Debug.Log("Failed to parse localRepo.json.");
+        }
+
+        return null;
+    }
+    public string[] getMyOnlineWorlds()
+    {
+        string jsonContent = System.IO.File.ReadAllText(GitManager.jsonOutputPath);
+        string[] localWorlds = getMyLocalWorlds();
+        try
+        {
+            var json = JsonUtility.FromJson<UsersWrapper>(jsonContent);
+            foreach (UserData user in json.Users)
+            {
+                if (user.Username == getUsername())
+                {
+                    //check local worlds, only display which are online and not local
+                    return user.Worlds.Except(localWorlds).ToArray();
+                    
+                    
+                }
+            }
+        }
+        catch
+        {
+            Debug.Log("Failed to parse localRepo.json.");
+        }
+
+        return null;
     }
 
     

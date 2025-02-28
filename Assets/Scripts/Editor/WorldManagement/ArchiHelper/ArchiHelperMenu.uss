@@ -150,3 +150,10 @@
     font-size: 16px;
     -unity-font-style: bold;
 }
+
+.downloadButton {
+    background-color: rgb(0, 174, 148);
+    color: white;
+    font-size: 16px;
+    -unity-font-style: bold;
+}
