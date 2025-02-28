@@ -229,6 +229,7 @@ private void RefreshPage()
 {
     gPageContainer.Clear();
     GitManager.getOnlineWorlds();
+    AppDataManager.GetLocalWorlds();
     switch (gCurrentPageIndex)
     {
         case 1:

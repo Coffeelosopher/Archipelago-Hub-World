@@ -1,8 +1,12 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Unity.Plastic.Newtonsoft.Json;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
@@ -15,7 +19,8 @@ public class GitManager : MonoBehaviour
     private static string appDataPath = AppDataManager.appDataPath;
     public static string workingRepo = System.IO.Path.Combine(appDataPath, "gitmanager", "workingrepo");
     public static string unityRepo = "./";
-    public static string txtOutputPath = System.IO.Path.Combine(appDataPath, "gitmanager", "output.txt");
+    public static string txtOutputPath = System.IO.Path.Combine(appDataPath, "gitmanager", "onlineRepo.txt");
+    public static string jsonOutputPath = System.IO.Path.Combine(appDataPath, "gitmanager", "onlineRepoSorted.json");
 
     public static async Task SparseRefreshRepoAsync()
     {
@@ -80,10 +85,45 @@ public class GitManager : MonoBehaviour
     }
 
 
+
+    
+
+
+
     public static void getOnlineWorlds()
     {
         RunGitCommand(workingRepo, "ls-tree -r origin/dev-ArchiHelper --name-only Assets/UserContent/",
-            () => Debug.Log("Getting online worlds"),true);
+            () => Debug.Log("Getting online worlds"), true);
+
+        var lines = File.ReadAllLines(txtOutputPath);
+        var regex = new Regex(@"^Assets/UserContent/(?<username>[^/]+)/(?<world>[^/]+)/", RegexOptions.Compiled);
+        var userWorlds = new Dictionary<string, HashSet<string>>();
+
+        foreach (var line in lines)
+        {
+            var match = regex.Match(line);
+            if (match.Success)
+            {
+                string username = match.Groups["username"].Value;
+                string world = match.Groups["world"].Value;
+                if (!userWorlds.ContainsKey(username))
+                    userWorlds[username] = new HashSet<string>();
+                userWorlds[username].Add(world);
+            }
+        }
+
+        var entry = userWorlds.FirstOrDefault();
+        if (entry.Key == null)
+            return;
+
+        var result = new
+        {
+            Username = entry.Key,
+            Worlds = entry.Value
+        };
+
+        var json = JsonConvert.SerializeObject(result, Formatting.Indented);
+        File.WriteAllText(jsonOutputPath, json);
     }
     
     
@@ -212,4 +252,11 @@ public class GitManager : MonoBehaviour
         }
     }
     #endregion commands
+    
+    
+    public class WorldInfo
+    {
+        public string Username { get; set; }
+        public string WorldName { get; set; }
+    }
 }
