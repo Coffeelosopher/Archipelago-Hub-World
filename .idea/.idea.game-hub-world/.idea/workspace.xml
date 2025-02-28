@@ -57,7 +57,11 @@
 }</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Standalone Player" type="RunUnityExe" factoryName="Unity Executable">
+<<<<<<< Updated upstream
       <option name="EXE_PATH" value="$PROJECT_DIR$/../build\SpaceTest.exe" />
+=======
+      <option name="EXE_PATH" value="$USER_HOME$/Downloads/testEXE\SpaceTest.exe" />
+>>>>>>> Stashed changes
       <option name="PROGRAM_PARAMETERS" value="" />
       <option name="WORKING_DIRECTORY" value="C:\Dev\VStudio\TOP\build" />
       <option name="PASS_PARENT_ENVS" value="1" />
