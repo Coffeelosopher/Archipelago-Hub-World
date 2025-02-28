@@ -2,13 +2,23 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
+/// <summary>
+/// Controls the player's movement, jumping, and gravity handling.
+/// </summary>
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement Settings")]
+    [Tooltip("The normal movement speed of the player.")]
     public float speed = 8f;
+
+    [Tooltip("The sprinting speed of the player.")]
     public float sprintSpeed = 16f;
+
+    [Tooltip("The height the player can jump.")]
     public float jumpHeight = 2f;
     public float gravity = 9.81f;
+
+    [Tooltip("Indicates if the player is grounded.")]
     public bool isGrounded = true;
 
     [Header("Ground Check Settings")]
@@ -31,30 +41,35 @@ public class PlayerController : MonoBehaviour
     private RocketBoots RocketBootsBoost;
     private Rigidbody rb;
 
+
+    /// <summary>
+    /// Initializes the player controller.
+    /// </summary>
     void Start()
     {
         controller = GetComponent<CharacterController>();
         Cursor.lockState = CursorLockMode.Locked;
         groundMask = LayerMask.GetMask("Island");
         Animator = robot.GetComponent<Animator>();
-     
-        RocketBootsBoost = transform.GetComponent<RocketBoots>();
-        rb = transform.GetComponent<Rigidbody>();
-        rb.freezeRotation = true;
-        RocketBootsBoost.enabled = false;
     }
 
+    /// <summary>
+    /// Updates the player controller every frame.
+    /// </summary>
     void Update()
     {
         HandleMovement();
         HandleGravityAndJump();
     }
-    
+
+    /// <summary>
+    /// Handles the player's movement and updates the animator.
+    /// </summary>
     void HandleMovement()
     {
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
-        
+
         // Check if the Shift key is pressed for sprinting
         float currentSpeed = Input.GetKey(KeyCode.LeftShift) ? sprintSpeed : speed;
 
@@ -66,8 +81,13 @@ public class PlayerController : MonoBehaviour
         bool isSprinting = Input.GetKey(KeyCode.LeftShift);
         Animator.SetBool("isWalking", isMoving && !isSprinting);
         Animator.SetBool("isRunning", isMoving && isSprinting);
+        Animator.SetBool("isFlying", false);
+        Animator.SetBool("isHovering", false);
     }
 
+    /// <summary>
+    /// Handles the player's gravity and jumping mechanics.
+    /// </summary>
     void HandleGravityAndJump()
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
@@ -83,11 +103,22 @@ public class PlayerController : MonoBehaviour
             velocity.y = Mathf.Sqrt(jumpHeight * 2f * gravity);
         }
 
+        // play flying animation while jumping
+        if (!isGrounded)
+        {
+            Animator.SetBool("isWalking", false);
+            Animator.SetBool("isRunning", false);
+            Animator.SetBool("isFlying", false);
+            Animator.SetBool("isHovering", true);
+        }
+        
         velocity.y -= gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
     }
 
-    // For visualization in the editor.
+    /// <summary>
+    /// Draws gizmos in the editor for visualization.
+    /// </summary>
     void OnDrawGizmosSelected()
     {
         if (groundCheck != null)

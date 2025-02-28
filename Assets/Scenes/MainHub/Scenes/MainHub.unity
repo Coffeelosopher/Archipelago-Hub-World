@@ -278,6 +278,7 @@ MonoBehaviour:
   maxVerticalAngle: 90
   bobbingAmount: 0.35
   baseBobbingSpeed: 14
+  rotationResetSpeed: 5
 --- !u!1 &110823528
 GameObject:
   m_ObjectHideFlags: 0
@@ -375,7 +376,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects: [{targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 13743d9454ec38142be637ba3867a688, type: 3}, insertIndex: -1, addedObject: {fileID: 1506730588}}]
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 13743d9454ec38142be637ba3867a688, type: 3}
 --- !u!4 &157949671 stripped
@@ -477,6 +478,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 1973183547}
   secondCamera: {fileID: 78416944}
+  RocketCam: {fileID: 484670129}
 --- !u!1 &407478893 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0fe362a547ab18642934ae07124edc0d, type: 3}
@@ -584,7 +586,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5752552384232949282, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
       propertyPath: m_Constraints
-      value: 0
+      value: 112
       objectReference: {fileID: 0}
     - target: {fileID: 5752552384232949282, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
       propertyPath: m_ImplicitCom
@@ -636,22 +638,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3001434913184747792, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
   m_PrefabInstance: {fileID: 442776576}
   m_PrefabAsset: {fileID: 0}
---- !u!143 &442776578 stripped
-CharacterController:
-  m_CorrespondingSourceObject: {fileID: 6826638830276322107, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
-  m_PrefabInstance: {fileID: 442776576}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &442776579 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1048406549023780195, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
-  m_PrefabInstance: {fileID: 442776576}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 442776577}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0bb6c0e4d88604e40aa60b877c8f8557, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &442776582 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5549447123211313346, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
@@ -669,10 +655,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adb84faeb9759094e81cb0216e5cede1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PlayerController: {fileID: 442776579}
+  PlayerController: {fileID: 442776594}
   RocketBootsBoost: {fileID: 442776590}
-  CharacterController: {fileID: 442776578}
-  RocketCam: {fileID: 484670133}
+  CharacterController: {fileID: 442776591}
+  RocketCam: {fileID: 484670127}
   PlayerCamThird: {fileID: 1973183552}
   PlayerCamFirst: {fileID: 78416949}
   CameraManager: {fileID: 375385207}
@@ -689,7 +675,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 442776577}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 411fb0137d59e4e418e71eca223848c4, type: 3}
   m_Name: 
@@ -697,12 +683,27 @@ MonoBehaviour:
   thrustForce: 50
   boostThrustForce: 200
   maxSpeed: 100
-  rotationSpeed: 3
   rotationResetSpeed: 5
-  mouseSensitivity: 5
   player: {fileID: 442776577}
   robot: {fileID: 930810849}
-  firstPersonCamera: {fileID: 484670128}
+  RocketCam: {fileID: 484670127}
+  CameraManager: {fileID: 375385207}
+--- !u!143 &442776591 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 6826638830276322107, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
+  m_PrefabInstance: {fileID: 442776576}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &442776594 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1048406549023780195, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
+  m_PrefabInstance: {fileID: 442776576}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442776577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bb6c0e4d88604e40aa60b877c8f8557, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &484670127
 GameObject:
   m_ObjectHideFlags: 0
@@ -722,7 +723,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &484670128
 Transform:
   m_ObjectHideFlags: 0
@@ -752,8 +753,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 442776582}
   thirdPersonOffset: {x: 0, y: 2, z: -5}
-  smoothSpeed: 5
   firstPersonOffset: {x: 0, y: 1.5, z: 0}
+  minVerticalAngle: -90
+  maxVerticalAngle: 90
+  mouseSensitivity: 5
 --- !u!114 &484670131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1213,11 +1216,11 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 7682338098397548711, guid: e14c14c0f7e39c24eac7e85a0a50c738, type: 3}
     - target: {fileID: 4285128077695161519, guid: 879d0b543e7fe3342a3739d9c521fa8d, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 4d6a0e617a38755429bec757a891c074, type: 2}
     - target: {fileID: 4285128077695161519, guid: 879d0b543e7fe3342a3739d9c521fa8d, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 8dcd7acd2d77b80489b9ebed4b777e15, type: 2}
     - target: {fileID: 5866666021909216657, guid: 879d0b543e7fe3342a3739d9c521fa8d, type: 3}
@@ -1235,8 +1238,8 @@ PrefabInstance:
     - target: {fileID: 5866666021909216657, guid: 879d0b543e7fe3342a3739d9c521fa8d, type: 3}
       propertyPath: m_WarningMessage
       value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'Armature'\n\tTransform 'Bone.025.L'\n\tTransform
+        already bound by a Humanoid avatar. These transforms can only be changed by
+        Humanoid clips.\n\tTransform 'Armature'\n\tTransform 'Bone.025.L'\n\tTransform
         'Bone.035.L'\n\tTransform 'Bone.033.L'\n\tTransform 'Bone.025.R'\n\tTransform
         'Bone.012.R'\n\tTransform 'Bone.021.R'\n\tTransform 'Bone.029'\n\tTransform
         'Bone.032.R'\n\tTransform 'Bone.028'\n\tand more ...\n\tFrom animation clip
@@ -1557,19 +1560,19 @@ GameObject:
       addedObject: {fileID: 854623690}
   m_SourcePrefab: {fileID: 100100000, guid: 0fe362a547ab18642934ae07124edc0d, type: 3}
 --- !u!4 &854623688 stripped
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1031680689}
-  m_Layer: 0
-  m_Name: Test
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
+m_CorrespondingSourceObject: {fileID: 0}
+m_PrefabInstance: {fileID: 0}
+m_PrefabAsset: {fileID: 0}
+serializedVersion: 6
+m_Component:
+- component: {fileID: 1031680689}
+m_Layer: 0
+m_Name: Test
+m_TagString: Untagged
+m_Icon: {fileID: 0}
+m_NavMeshLayer: 0
+m_StaticEditorFlags: 0
+m_IsActive: 1
 --- !u!4 &1031680689
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0fe362a547ab18642934ae07124edc0d, type: 3}
@@ -1842,7 +1845,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 199001051460184180, guid: ef30331bc4c461842a1da74c1c8052ab, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 49ce1792a710a7c4ba022d5c6ce9a4e3, type: 2}
     - target: {fileID: 199616843188106880, guid: ef30331bc4c461842a1da74c1c8052ab, type: 3}
@@ -1903,7 +1906,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: e5d47ce4486a98d49aad6a5f2e619c42, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 627359b8fafbb9a4087a7dcf20c1ea0e, type: 2}
     - target: {fileID: 919132149155446097, guid: e5d47ce4486a98d49aad6a5f2e619c42, type: 3}
@@ -2074,7 +2077,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 2000
-  field of view: 70
+  field of view: 70.00001
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -2106,12 +2109,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 442776582}
   playerMesh: {fileID: 1317959738}
-  distance: 6
+  maxDistance: 6
+  minDistance: 0
   height: 5
   fieldOfView: 70
   rotationSpeed: 5
   minVerticalAngle: -70
   maxVerticalAngle: 70
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  collisionOffset: 0.3
 --- !u!1001 &1726148034739304479
 PrefabInstance:
   m_ObjectHideFlags: 0

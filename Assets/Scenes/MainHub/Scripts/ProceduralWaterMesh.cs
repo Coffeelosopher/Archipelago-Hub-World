@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Class responsible for generating and managing a procedural water mesh.
+/// </summary>
 [RequireComponent(typeof(MeshFilter))]
 public class ProceduralWaterMesh : MonoBehaviour
 {

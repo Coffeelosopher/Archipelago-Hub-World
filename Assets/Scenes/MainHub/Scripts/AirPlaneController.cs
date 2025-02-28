@@ -1,5 +1,9 @@
 using UnityEngine;
 
+
+/// <summary>
+/// Controls the behavior of a simple airplane, including thrust, pitch, roll, and yaw.
+/// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class AirPlaneController : MonoBehaviour
 {
@@ -32,6 +36,9 @@ public class AirPlaneController : MonoBehaviour
         ApplyMovement();
     }
 
+    /// <summary>
+    /// Handles the user input for controlling the airplane.
+    /// </summary>
     private void HandleInput()
     {
         // Adjust thrust with W and S keys
@@ -82,6 +89,9 @@ public class AirPlaneController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Applies the movement to the airplane based on the current thrust.
+    /// </summary>
     private void ApplyMovement()
     {
         // Apply forward thrust
