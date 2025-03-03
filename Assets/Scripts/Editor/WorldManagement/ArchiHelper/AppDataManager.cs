@@ -146,6 +146,12 @@ public class AppDataManager : MonoBehaviour
         string[] localWorlds = GetUserWorldsFromJson(jsonOutputPath);
         return onlineWorlds.Except(localWorlds).ToArray();
     }
+    
+    public string[] getALLMyOnlineWorlds()
+    {
+        string[] onlineWorlds = GetUserWorldsFromJson(GitManager.jsonOutputPath); //git json (online repo)
+        return onlineWorlds;
+    }
 
     
     

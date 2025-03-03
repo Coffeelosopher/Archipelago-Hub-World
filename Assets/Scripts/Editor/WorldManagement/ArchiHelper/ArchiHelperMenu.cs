@@ -352,7 +352,7 @@ private void fetchWorldsListOnline(VisualElement list)
 private void downloadWorld(string worldName)
 {
     var GitM = new GitManager();
-    GitM.DownloadWorld(worldName);
+    GitM.downloadWorld(AppDataManager.getUsername(), worldName);
     reloadArchiHelper(gRoot);
     
     AssetDatabase.Refresh();
@@ -453,7 +453,7 @@ private void CreateSyncWorldsPage(VisualElement page)
     header.Add(refreshButton);
     
     //var localLabel = new Label("Not Uploaded yet:");
-    var localLabel = new Label("Uplaod worlds:");
+    var localLabel = new Label("Upload worlds:");
     localLabel.AddToClassList("onOffTypeLabel");
     page.Add(localLabel);
     
@@ -463,9 +463,20 @@ private void CreateSyncWorldsPage(VisualElement page)
     
     fetchWorldsListUpload(myWorldsList);
     
-    //var remoteLabel = new Label("Online Worlds:");
-    //remoteLabel.AddToClassList("onOffTypeLabel");
-    //page.Add(remoteLabel);
+    var remoteLabel = new Label("Online Worlds:");
+    remoteLabel.AddToClassList("onOffTypeLabel");
+    page.Add(remoteLabel);
+    
+    var onlineWorldsList = new VisualElement();
+    onlineWorldsList.AddToClassList("worldList");
+    page.Add(onlineWorldsList);
+    
+    fetchWorldsListDeletion(onlineWorldsList);
+    
+    
+    
+    
+    
 }
 
 private void fetchWorldsListUpload(VisualElement list)
@@ -481,19 +492,53 @@ private void fetchWorldsListUpload(VisualElement list)
         worldentry.AddToClassList("worldEntry");
         uploadButton.AddToClassList("uploadButton");
         
-        uploadButton.clicked += () => publishNewWorld(folder, worldName);
+        uploadButton.clicked += () => publishNewWorld(worldName);
         
         uploadButton.text = "\u2191";
         label.text = worldName;
         worldentry.Add(label);
         worldentry.Add(uploadButton);
+        
         list.Add(worldentry);
     }
 }
 
-private void publishNewWorld(string folder, string worldname)
+private void fetchWorldsListDeletion(VisualElement list)
 {
-    UploadWorld.Publish(folder, worldname);
+    var AppDataM = new AppDataManager();
+    string[] myWorlds = AppDataM.getALLMyOnlineWorlds();
+    foreach (string worldName in myWorlds)
+    {
+        var worldentry = new VisualElement();
+        var label = new Label(worldName);
+        var deleteButton = new Button();
+        
+        worldentry.AddToClassList("worldEntry");
+        deleteButton.AddToClassList("deleteButton");
+        
+        deleteButton.text = "X";
+        label.text = worldName;
+        worldentry.Add(label);
+        worldentry.Add(deleteButton);
+        list.Add(worldentry);
+        
+        deleteButton.clicked += () => deleteWorld(worldName);
+        
+    }
+}
+
+private void publishNewWorld(string worldname)
+{
+    var GitM = new GitManager();
+    GitM.uploadupdateWorld(AppDataManager.getUsername(), worldname);
+    reloadArchiHelper(gRoot);
+}
+
+private void deleteWorld(string worldname)
+{
+    var GitM = new GitManager();
+    GitM.deleteWorld(AppDataManager.getUsername(), worldname);
+    reloadArchiHelper(gRoot);
 }
 
 

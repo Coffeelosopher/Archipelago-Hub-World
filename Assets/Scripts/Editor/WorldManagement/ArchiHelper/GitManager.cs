@@ -12,87 +12,20 @@ using Debug = UnityEngine.Debug;
 
 public class GitManager : MonoBehaviour
 {
-    private static string gitReadToken = "fAHsg_chDrvEa54mB7yX";
-    private static string baseURL = "gitlab.rlp.net/top/25s/hub-world/communitycontent.git";
-    private static string mainRepoURL = $"https://gitlab.rlp.net/top/25s/hub-world/game-hub-world.git";
-    private static string pullRepoURL = $"https://oauth2:{gitReadToken}@{baseURL}";
     private static string appDataPath = AppDataManager.appDataPath;
-    public static string workingRepo = System.IO.Path.Combine(appDataPath, "gitmanager", "workingrepo");
-    public static string unityRepo = "./";
     public static string txtOutputPath = System.IO.Path.Combine(appDataPath, "gitmanager", "onlineRepo.txt");
     public static string jsonOutputPath = System.IO.Path.Combine(appDataPath, "gitmanager", "onlineRepoSorted.json");
 
     public static async Task SparseRefreshRepoAsync()
     {
-        await Task.Run(() => RefreshRepo());
+        //await Task.Run(() => RefreshRepo());
+        //sleep 3s
+        await Task.Delay(3000);
     }
-
-
-    public static Task RefreshRepo()
-    {
-        if (CheckGitInitialized())
-        {
-            PullCommand();
-        }
-        else
-        {
-            CloneCommand();
-            SparseInitCommand();
-            SparseSetCommand();
-            CheckoutReapplyCommand();
-            CheckoutCommand();
-        }
-
-        return Task.CompletedTask;
-    }
-    
-    public static void AddBundleToSparse(string bundleName, string moveToPath)
-    {
-        string moveToPathRelative = Path.Combine(AppDataManager.getUsername(), bundleName, "game.bundle").Replace("\\", "/");
-        
-        Debug.LogWarning("HERE:"+moveToPathRelative+":HERE");
-        
-        RunGitCommand(workingRepo, $"add {moveToPathRelative}", 
-            () => Debug.Log("Adding bundle to tracking"));
-        //add path to sparse
-        RunGitCommand(workingRepo, $"sparse-checkout add /{moveToPathRelative}", 
-            () => Debug.Log("Adding bundle to sparse"));
-        
-        CommitCommand();
-        
-        CheckoutReapplyCommand();
-        CheckoutCommand();
-        
-        PushCommand();
-    }
-    public static void AddUnityPackageToSparse(string unityPackageName)
-    {
-        RunGitCommand(workingRepo, $"add {unityPackageName}.unitypackage", 
-            () => Debug.Log("Adding unitypackage to tracking"));
-        CheckoutReapplyCommand();
-        CheckoutCommand();
-
-    }
-    public static void addWorldToSparse(string worldName)
-    {
-        //add entire world folder to sparse with subfolders and files
-        //path: workingRepo/AppDataManager.GetUsername()/worldName/*
-        RunGitCommand(unityRepo, $"sparse-checkout add /Assets/UserContent/{AppDataManager.getUsername()}/{worldName}", 
-            () => Debug.Log("Adding world to tracking"));
-        //add to tracking
-        CheckoutReapplyCommand();
-        CheckoutCommand();
-    }
-
-
-
-    
-
-
 
     public static void getOnlineWorlds()
     {
-        RunGitCommand(workingRepo, "ls-tree -r origin/dev-ArchiHelper --name-only Assets/UserContent/",
+        RunGitCommand("ls-tree -r origin/dev-ArchiHelper --name-only Assets/UserContent/",
             () => Debug.Log("Getting online worlds"), true);
 
         var lines = File.ReadAllLines(txtOutputPath);
@@ -130,27 +63,61 @@ public class GitManager : MonoBehaviour
     }
     
     
-    public void DownloadWorld(string worldName)
+    //archihelper page functions
+    
+    public void downloadWorld(string username, string worldName)
     {
-        //add world folder to sparse
-        addWorldToSparse(worldName);
-        //commit
-        CommitCommand();
-        //push
-        PushCommand();
-        
-        
+        string path = $"Assets/UserContent/{username}/{worldName}";
+        RunGitCommand($"sparse-checkout add {path}",
+            () => Debug.Log("Adding world to Sparse"), false);
+        RunGitCommand($"sparse-checkout reapply",
+            () => Debug.Log("Reapplying Sparse"), false);
+        RunGitCommand($"checkout {path}",
+            () => Debug.Log("Checking out dev-ArchiHelper"), false);
     }
+    
+    public void uploadupdateWorld(string username, string worldName)
+    {
+        string path = $"Assets/UserContent/{username}/{worldName}";
+        RunGitCommand($"reset --mixed HEAD",
+            () => Debug.Log("resetting HEAD"), false);
+        RunGitCommand($"add {path}",
+            () => Debug.Log("Committing"), false);
+        RunGitCommand($"commit -m \"Update {worldName}\"",
+            () => Debug.Log("Committing"), false);
+        RunGitCommand($"push origin dev-ArchiHelper",
+            () => Debug.Log("Pushing"), false);
+    }
+    
+    public void deleteWorld(string username, string worldName)
+    {
+        string path = $"Assets/UserContent/{username}/{worldName}";
+        RunGitCommand($"reset --mixed HEAD",
+            () => Debug.Log("resetting HEAD"), false);
+        RunGitCommand($"rm -r {path}",
+            () => Debug.Log("Removing world"), false);
+        RunGitCommand($"commit -m \"Delete {worldName}\"",
+            () => Debug.Log("Committing"), false);
+        RunGitCommand($"push origin dev-ArchiHelper",
+            () => Debug.Log("Pushing"), false);
+        RunGitCommand($"sparse-checkout remove {path}",
+            () => Debug.Log("Removing world from Sparse"), false);
+        RunGitCommand($"sparse-checkout reapply",
+            () => Debug.Log("Reapplying Sparse"), false);
+        RunGitCommand("checkout -- .", 
+            () => Debug.Log("Checking out dev-ArchiHelper"), false);
+    }
+
     
     
     
     
     #region commands
-    private static void RunGitCommand(string workingDir, string arguments, Action onComplete = null, bool outputToFile = false)
+    private static void RunGitCommand(string arguments, Action onComplete = null, bool outputToFile = false)
     {
         var startInfo = new ProcessStartInfo
         {
-            WorkingDirectory = outputToFile ? "./" : workingDir,
+            WorkingDirectory = "./",
             FileName = "git",
             Arguments = arguments,
             RedirectStandardOutput = true,
@@ -184,66 +151,6 @@ public class GitManager : MonoBehaviour
         
     }
     
-    private static void CheckDirectory()
-    {
-        if (!System.IO.Directory.Exists(workingRepo))
-        {
-            System.IO.Directory.CreateDirectory(workingRepo);
-        }
-    }
-    private static bool CheckGitInitialized()
-    {
-        CheckDirectory();
-        Debug.Log("Checking git repo local");
-        return System.IO.Directory.Exists(System.IO.Path.Combine(workingRepo, ".git"));
-    }
-    
-    private static void PullCommand()
-    {
-        Debug.Log("starting pull");
-        RunGitCommand(workingRepo, "-c credential.helper= pull", 
-            () => Debug.Log("Pulling Repo"));
-    }
-    
-    private static void CloneCommand()
-    {
-        RunGitCommand(workingRepo, $"-c credential.helper= clone --filter=blob:none --no-checkout {pullRepoURL} .", 
-            () => Debug.Log("Cloning Repo"));
-    }
-
-    private static void SparseInitCommand()
-    {
-        RunGitCommand(workingRepo, "sparse-checkout init --no-cone", 
-            () => Debug.Log("Init Sparse"));
-    }
-
-    private static void SparseSetCommand()
-    {
-        RunGitCommand(workingRepo, "sparse-checkout set * !*.unitypackage !*.bundle", 
-            () => Debug.Log("Set Sparse"));
-    }
-
-    private static void CheckoutReapplyCommand()
-    {
-        RunGitCommand(workingRepo, "sparse-checkout reapply", 
-            () => Debug.Log("Sparse Reapply"));
-    }
-
-    private static void CheckoutCommand()
-    {
-        RunGitCommand(workingRepo, "checkout", 
-            () => Debug.Log("Checkout"));
-    }
-    private static void CommitCommand()
-    {
-        RunGitCommand(workingRepo, "commit -m \"Added world\"", 
-            () => Debug.Log("Commit"));
-    }
-    private static void PushCommand()
-    {
-        RunGitCommand(workingRepo, $"push https://{AppDataManager.getUsername()}@{baseURL} main", 
-            () => Debug.Log("Push"));
-    }
     private static void LogOutput(string data)
     {
         if (!string.IsNullOrEmpty(data))
