@@ -15,9 +15,9 @@ GameObject:
   - component: {fileID: 5449096843741313802}
   - component: {fileID: 286932452741886205}
   - component: {fileID: 2687264459999668494}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: IslandPrefab 1
-  m_TagString: Untagged
+  m_TagString: Island
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -30,7 +30,17 @@ public class IslandManager : MonoBehaviour
     /// <summary>
     /// List of positions where islands are placed.
     /// </summary>
-    private List<Vector3> islandPositions = new List<Vector3>();
+    public List<Vector3> islandPositions = new List<Vector3>();
+
+    /// <summary>
+    /// List of islands that have been generated.
+    /// </summary>
+    public List<GameObject> islands = new List<GameObject>();
+    
+    /// <summary>
+    /// Flag to check if the islands have been generated.
+    /// </summary>
+    public bool finishedGenerating = false;
 
     /// <summary>
     /// Initializes the island manager and generates islands in a circle.
@@ -107,6 +117,9 @@ public class IslandManager : MonoBehaviour
             // Instantiate the island
             GameObject island = Instantiate(islandPrefab, position, Quaternion.identity);
             
+            // Add island to island list
+            islands.Add(island);
+            
             // Instantiate the portal
             GameObject portal = Instantiate(portalPrefab, position + Vector3.up * 30, Quaternion.identity);
             
@@ -139,6 +152,8 @@ public class IslandManager : MonoBehaviour
                 generator.GenerateIsland();
             }
         }
+        Debug.Log("Set finishedGenerating to true");
+        finishedGenerating = true;
     }
     
     /// <summary>
