@@ -66,7 +66,6 @@ public class FloatingIslandGen : MonoBehaviour
         // (Optional) Set the GameObject’s layer.
         gameObject.layer = LayerMask.NameToLayer("Island");
 
-        GenerateIsland();
     }
 
     /// <summary>
@@ -129,7 +128,10 @@ public class FloatingIslandGen : MonoBehaviour
             GameObject islandTopInstance = Instantiate(islandTopPrefab, transform);
             islandTopInstance.name = "IslandTop";
             // Place it just above the grass top (at y = 0) to avoid z-fighting.
-            islandTopInstance.transform.localPosition = new Vector3(-2.5f, 5.0f, 0.0f);
+            Vector3 newPosition = islandTopInstance.transform.localPosition;
+            newPosition.x = -2.5f;
+            newPosition.z = 0;
+            islandTopInstance.transform.localPosition = newPosition;
       
             // Calculate the desired width (diameter) based on grassRadius.
             float desiredWidth = grassRadius * 2.1f;
