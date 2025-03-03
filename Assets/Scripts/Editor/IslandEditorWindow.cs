@@ -23,6 +23,10 @@ public class IslandPreviewWindow : EditorWindow
 
     [Header("Prop Settings")] [SerializeField]
     private string propsFolderPath = "Assets/IslandEditor/Props";
+    
+    [Header("Color Settings")]
+    [SerializeField]
+    private Color islandTopColor = Color.white;
 
     private List<GameObject> propPrefabs = new List<GameObject>();
     private Vector2 propsScrollPos;
@@ -88,6 +92,20 @@ public class IslandPreviewWindow : EditorWindow
             DestroyImmediate(topList[1].gameObject);
             topList.RemoveAt(1);
         }
+        
+        // Update island top color
+        Transform islandTop = currentIsland.transform.Find("IslandTop");
+        if (islandTop != null)
+        {
+            Renderer renderer = islandTop.GetChild(0).GetComponent<Renderer>();
+            if (renderer != null)
+            {
+                // Create a new material instance to preserve original material
+                Material mat = new Material(renderer.sharedMaterial);
+                mat.color = islandTopColor;
+                renderer.sharedMaterial = mat;
+            }
+        }
     }
 
     private void OnGUI()
@@ -97,6 +115,7 @@ public class IslandPreviewWindow : EditorWindow
             // Load the template scene that already contains the island, player and light
             SceneTemplateAsset template = AssetDatabase.LoadAssetAtPath<SceneTemplateAsset>(TemplatePath);
            InstantiateSceneTemplate(template);
+           UpdateIslandParameters();
         }
 
         // Provide controls to adjust island parameters
@@ -108,6 +127,8 @@ public class IslandPreviewWindow : EditorWindow
         noiseFrequency = EditorGUILayout.Slider("Noise Frequency", noiseFrequency, 2f, 100f);
         noiseAmplitude = EditorGUILayout.Slider("Noise Amplitude", noiseAmplitude, 2f, 50f);
         verticalNoiseAmplitude = EditorGUILayout.Slider("Vertical Noise Amp", verticalNoiseAmplitude, 1f, 10f);
+        
+        islandTopColor = EditorGUILayout.ColorField("Island Top Color", islandTopColor);
 
         if (EditorGUI.EndChangeCheck())
         {
