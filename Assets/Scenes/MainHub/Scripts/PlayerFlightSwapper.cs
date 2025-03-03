@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 
 /// <summary>
@@ -8,7 +9,7 @@ using UnityEngine;
 public class PlayerFlightSwapper : MonoBehaviour
 {
     public PlayerController PlayerController;
-    public RocketBoots RocketBootsBoost;
+    public RocketBoots RocketBoots;
     public CharacterController CharacterController;
     public GameObject RocketCam;
     public Camera PlayerCamThird;
@@ -18,6 +19,9 @@ public class PlayerFlightSwapper : MonoBehaviour
     public GameObject fireAnimation;
     
     public Transform groundCheck;
+    public GameObject robot;
+    public Transform player;
+    private Animator Animator;
     
     private Rigidbody rb;
     private bool isGrounded;
@@ -34,10 +38,11 @@ public class PlayerFlightSwapper : MonoBehaviour
     private void Start()
     {
         PlayerController = transform.GetComponent<PlayerController>();
-        RocketBootsBoost = transform.GetComponent<RocketBoots>();
+        RocketBoots = transform.GetComponent<RocketBoots>();
         CharacterController = transform.GetComponent<CharacterController>();
      
         rb = transform.GetComponent<Rigidbody>();
+        Animator = robot.GetComponent<Animator>();
     }
     
     /// <summary>
@@ -46,6 +51,15 @@ public class PlayerFlightSwapper : MonoBehaviour
     void Update()
     {
         // Change on double space bar
+        Animator.SetBool("isFalling", !isGrounded && !(Animator.GetBool("isHovering") || Animator.GetBool("isFlying")));
+        // if (Animator.GetBool("isFalling"))
+        // {
+        //     player.rotation = Quaternion.Euler(90, player.eulerAngles.y, 0);
+        // }
+        // else
+        // {
+        //     player.rotation = Quaternion.Euler(0, player.eulerAngles.y, 0);
+        // }
         
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -71,6 +85,7 @@ public class PlayerFlightSwapper : MonoBehaviour
             SwapFlightMode();
             RocketCam.SetActive(false);
             CameraManager.SetActive(true);
+            
         }
     }
     
@@ -82,7 +97,7 @@ public class PlayerFlightSwapper : MonoBehaviour
         if (PlayerController.enabled)
         {
             PlayerController.enabled = false;
-            RocketBootsBoost.enabled = true;
+            RocketBoots.enabled = true;
             CharacterController.enabled = false;
             rb.freezeRotation = false;
             fireAnimation.SetActive(true);
@@ -90,7 +105,7 @@ public class PlayerFlightSwapper : MonoBehaviour
         else
         {
             PlayerController.enabled = true;
-            RocketBootsBoost.enabled = false;
+            RocketBoots.enabled = false;
             CharacterController.enabled = true;
             PlayerCamFirst.enabled = true;
             PlayerCamThird.enabled = true;

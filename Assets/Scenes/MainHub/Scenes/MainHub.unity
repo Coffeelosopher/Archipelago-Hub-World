@@ -513,7 +513,7 @@ PrefabInstance:
       objectReference: {fileID: 930810849}
     - target: {fileID: 1048406549023780195, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
       propertyPath: gravity
-      value: 9.81
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 1048406549023780195, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
       propertyPath: m_Enabled
@@ -642,10 +642,10 @@ PrefabInstance:
       addedObject: {fileID: 607877431}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3001434913184747792, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
-      insertIndex: -1
+      insertIndex: 2
       addedObject: {fileID: 442776588}
     - targetCorrespondingSourceObject: {fileID: 3001434913184747792, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
-      insertIndex: -1
+      insertIndex: 3
       addedObject: {fileID: 442776590}
   m_SourcePrefab: {fileID: 100100000, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
 --- !u!1 &442776577 stripped
@@ -671,7 +671,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerController: {fileID: 442776594}
-  RocketBootsBoost: {fileID: 442776590}
+  RocketBoots: {fileID: 0}
   CharacterController: {fileID: 442776591}
   RocketCam: {fileID: 484670127}
   PlayerCamThird: {fileID: 1973183552}
@@ -679,6 +679,8 @@ MonoBehaviour:
   CameraManager: {fileID: 375385207}
   fireAnimation: {fileID: 1031680688}
   groundCheck: {fileID: 110823529}
+  robot: {fileID: 930810849}
+  player: {fileID: 607877431}
   groundMask:
     serializedVersion: 2
     m_Bits: 8
@@ -2063,7 +2065,7 @@ MonoBehaviour:
   playerMesh: {fileID: 0}
   maxDistance: 6
   minDistance: 0
-  height: 5
+  height: 2
   fieldOfView: 70
   rotationSpeed: 5
   minVerticalAngle: -70

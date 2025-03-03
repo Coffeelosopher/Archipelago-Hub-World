@@ -40,7 +40,9 @@ public class PlayerController : MonoBehaviour
     
     private RocketBoots RocketBootsBoost;
     private Rigidbody rb;
-
+    private bool isMoving;
+    private bool isSprinting;
+    private bool isJumping;
 
     /// <summary>
     /// Initializes the player controller.
@@ -77,12 +79,13 @@ public class PlayerController : MonoBehaviour
         controller.Move(move * currentSpeed * Time.deltaTime);
         
         // Set animator bools
-        bool isMoving = x != 0 || z != 0;
-        bool isSprinting = Input.GetKey(KeyCode.LeftShift);
+        isMoving = x != 0 || z != 0;
+        isSprinting = Input.GetKey(KeyCode.LeftShift);
         Animator.SetBool("isWalking", isMoving && !isSprinting);
         Animator.SetBool("isRunning", isMoving && isSprinting);
         Animator.SetBool("isFlying", false);
         Animator.SetBool("isHovering", false);
+        Animator.SetBool("isWalkJumping", false);
     }
 
     /// <summary>
@@ -91,7 +94,8 @@ public class PlayerController : MonoBehaviour
     void HandleGravityAndJump()
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
-
+        // isJumping = !isGrounded;
+        
         if (isGrounded && velocity.y < 0)
         {
             // Ensure a slight downward velocity so that the character remains grounded.
@@ -101,16 +105,15 @@ public class PlayerController : MonoBehaviour
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * 2f * gravity);
+            // isJumping = true;
         }
 
         // play flying animation while jumping
-        if (!isGrounded)
-        {
-            Animator.SetBool("isWalking", false);
-            Animator.SetBool("isRunning", false);
-            Animator.SetBool("isFlying", false);
-            Animator.SetBool("isHovering", true);
-        }
+        Animator.SetBool("isWalking", isMoving);
+        Animator.SetBool("isRunning", false);
+        Animator.SetBool("isFlying", false);
+        Animator.SetBool("isHovering", false);
+        Animator.SetBool("isWalkJumping", isMoving && !isGrounded);
         
         velocity.y -= gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
