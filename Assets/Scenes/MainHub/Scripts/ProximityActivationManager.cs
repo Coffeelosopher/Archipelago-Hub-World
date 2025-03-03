@@ -46,7 +46,7 @@ public class ProximityActivationManager : MonoBehaviour
     /// <param name="obj">The ProximityRegistration object to add.</param>
     internal void Add(ProximityRegistration obj)
     {
-        obj.Disable();
+        //obj.Disable();
         m_FrequentlyManagedObjects.Add(obj);
     }
 
