@@ -354,6 +354,8 @@ private void downloadWorld(string worldName)
     var GitM = new GitManager();
     GitM.DownloadWorld(worldName);
     reloadArchiHelper(gRoot);
+    
+    AssetDatabase.Refresh();
 }
 
 

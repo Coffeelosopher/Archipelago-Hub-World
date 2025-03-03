@@ -106,52 +106,45 @@ public class AppDataManager : MonoBehaviour
         
     }
 
+    private string[] GetUserWorldsFromJson(string jsonPath)
+    {
+        if (!System.IO.File.Exists(jsonPath))
+        {
+            Debug.Log($"File not found: {jsonPath}");
+            return new string[0];
+        }
+
+        string jsonContent = System.IO.File.ReadAllText(jsonPath);
+        try
+        {
+            var json = JsonUtility.FromJson<UsersWrapper>(jsonContent);
+            foreach (UserData user in json.Users)
+            {
+                if (user.Username == getUsername())
+                {
+                    return user.Worlds ?? new string[0];
+                }
+            }
+            return new string[0]; // User not found
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"Failed to parse {jsonPath}: {e.Message}");
+            return new string[0];
+        }
+    }
+
     public string[] getMyLocalWorlds()
     {
-        //from jsonOutputPath file read the json and return the worlds of the current user
-        string jsonContent = System.IO.File.ReadAllText(jsonOutputPath);
-        try
-        {
-            var json = JsonUtility.FromJson<UsersWrapper>(jsonContent);
-            foreach (UserData user in json.Users)
-            {
-                if (user.Username == getUsername())
-                {
-                    return user.Worlds;
-                }
-            }
-        }
-        catch
-        {
-            Debug.Log("Failed to parse localRepo.json.");
-        }
-
-        return null;
+        string[] localWorlds = GetUserWorldsFromJson(jsonOutputPath);//offline folders
+        return localWorlds;
     }
+
     public string[] getMyOnlineWorlds()
     {
-        string jsonContent = System.IO.File.ReadAllText(GitManager.jsonOutputPath);
-        string[] localWorlds = getMyLocalWorlds();
-        try
-        {
-            var json = JsonUtility.FromJson<UsersWrapper>(jsonContent);
-            foreach (UserData user in json.Users)
-            {
-                if (user.Username == getUsername())
-                {
-                    //check local worlds, only display which are online and not local
-                    return user.Worlds.Except(localWorlds).ToArray();
-                    
-                    
-                }
-            }
-        }
-        catch
-        {
-            Debug.Log("Failed to parse localRepo.json.");
-        }
-
-        return null;
+        string[] onlineWorlds = GetUserWorldsFromJson(GitManager.jsonOutputPath); //git json (online repo)
+        string[] localWorlds = GetUserWorldsFromJson(jsonOutputPath);
+        return onlineWorlds.Except(localWorlds).ToArray();
     }
 
     
