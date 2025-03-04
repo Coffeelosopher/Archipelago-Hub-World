@@ -62,6 +62,8 @@ public class PlayerController : MonoBehaviour
     {
         HandleMovement();
         HandleGravityAndJump();
+        Animator.SetBool("isWalking", isMoving && !isSprinting);
+        Animator.SetBool("isRunning", isMoving && isSprinting);
     }
 
     /// <summary>
@@ -77,15 +79,15 @@ public class PlayerController : MonoBehaviour
 
         Vector3 move = transform.right * x + transform.forward * z;
         controller.Move(move * currentSpeed * Time.deltaTime);
-        
+        // Debug.Log("isrunning: " + (isMoving && isSprinting));
+
         // Set animator bools
         isMoving = x != 0 || z != 0;
         isSprinting = Input.GetKey(KeyCode.LeftShift);
-        Animator.SetBool("isWalking", isMoving && !isSprinting);
-        Animator.SetBool("isRunning", isMoving && isSprinting);
         Animator.SetBool("isFlying", false);
         Animator.SetBool("isHovering", false);
         Animator.SetBool("isWalkJumping", false);
+        Animator.SetBool("isStandJumping", false);
     }
 
     /// <summary>
@@ -107,13 +109,11 @@ public class PlayerController : MonoBehaviour
             velocity.y = Mathf.Sqrt(jumpHeight * 2f * gravity);
             // isJumping = true;
         }
-
-        // play flying animation while jumping
-        Animator.SetBool("isWalking", isMoving);
-        Animator.SetBool("isRunning", false);
+        
         Animator.SetBool("isFlying", false);
         Animator.SetBool("isHovering", false);
         Animator.SetBool("isWalkJumping", isMoving && !isGrounded);
+        Animator.SetBool("isStandJumping", !isMoving && !isGrounded);
         
         velocity.y -= gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
