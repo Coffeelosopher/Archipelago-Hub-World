@@ -5,21 +5,26 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/MainPrefab/IslandPrefab.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/MainPrefab/IslandPrefab.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Template/CoreIslandEditorScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/IslandEditor/Template/CoreIslandEditorScene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Template/CoreIslandEditorSceneTemplate.scenetemplate" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/IslandEditor/Template/CoreIslandEditorSceneTemplate.scenetemplate" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scenes/MainHub.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scenes/MainHub.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/FloatingIslandGen.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/FloatingIslandGen.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/StarterIsland 1/starter_island_V2.mtl" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/StarterIsland 1/starter_island_V2.mtl.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/StarterIsland 1/starter_island_V2.obj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/StarterIsland 1/starter_island_V2.obj.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/StarterIsland 1/starter_island_V2.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/StarterIsland 1/starter_island_V2.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_009.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_010.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_011.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_012.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_013.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_014.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_015.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_016.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_017.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_018.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_019.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_020.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_021.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Islands_022.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Props/Prefabs/autumn_tree1.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/IslandEditor/Props/Prefabs/autumn_tree1.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Props/Prefabs/autumn_tree2.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/IslandEditor/Props/Prefabs/autumn_tree2.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/IslandEditor/Props/Prefabs/autumn_tree3.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/IslandEditor/Props/Prefabs/autumn_tree3.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Editor/IslandEditorWindow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Editor/IslandEditorWindow.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UniversalRenderPipelineGlobalSettings.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,6 +40,11 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/e6aa588f9882420485fca490ded58a721dee00/d3/23dae3a3/Object.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Freddy/archipelago/game-hub-world/Assets/IslandEditor/MainPrefab/IslandPrefab.prefab" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Freddy/archipelago/game-hub-world/Assets/IslandEditor/MainPrefab/IslandPrefab.prefab.meta" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Freddy/archipelago/game-hub-world/Assets/IslandEditor/Template/CoreIslandEditorScene.unity" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Freddy/archipelago/game-hub-world/Assets/Scenes/MainHub/Scenes/MainHub.unity" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Freddy/archipelago/game-hub-world/Assets/Scenes/MainHub/Scripts/FloatingIslandGen.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/LoadMenuScene.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="FORCE_HIGHLIGHTING" />
@@ -42,6 +52,8 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketCamera.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.render-pipelines.universal@15fef0f41df6/Runtime/RendererFeatures/ScreenSpaceAmbientOcclusion.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.render-pipelines.universal@15fef0f41df6/Runtime/UniversalRenderPipeline.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.render-pipelines.universal@15fef0f41df6/Shaders/Lit.shader" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Freddy/archipelago/game-hub-world/ProjectSettings/EditorBuildSettings.asset" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="KubernetesApiPersistence">{}</component>
   <component name="KubernetesApiProvider">{
@@ -147,6 +159,7 @@
       <workItem from="1740560770225" duration="6162000" />
       <workItem from="1740641789331" duration="5805000" />
       <workItem from="1740727197772" duration="14944000" />
+      <workItem from="1740985727399" duration="20717000" />
     </task>
     <task id="LOCAL-00001" summary="Fixed ProjectStartupHandler.cs">
       <option name="closed" value="true" />

@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - Island
+  - Tree
+  - House
+  - Portal
   layers:
   - Default
   - TransparentFX
