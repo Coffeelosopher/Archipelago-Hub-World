@@ -68,7 +68,7 @@ public class GitManager : MonoBehaviour
     public void downloadWorld(string username, string worldName)
     {
         string path = $"Assets/UserContent/{username}/{worldName}";
-        RunGitCommand($"sparse-checkout add {path}",
+        RunGitCommand($"sparse-checkout add \"{path}\"",
             () => Debug.Log("Adding world to Sparse"), false);
         RunGitCommand($"sparse-checkout reapply",
             () => Debug.Log("Reapplying Sparse"), false);

@@ -471,7 +471,7 @@ private void CreateSyncWorldsPage(VisualElement page)
     onlineWorldsList.AddToClassList("worldList");
     page.Add(onlineWorldsList);
     
-    fetchWorldsListDeletion(onlineWorldsList);
+    FetchWorldsListUpdatable(onlineWorldsList);
     
     
     
@@ -503,7 +503,7 @@ private void fetchWorldsListUpload(VisualElement list)
     }
 }
 
-private void fetchWorldsListDeletion(VisualElement list)
+private void FetchWorldsListUpdatable(VisualElement list)
 {
     var appDataM = new AppDataManager();
     List<string>  myWorlds = appDataM.GetALLMyOnlineWorlds();
@@ -533,9 +533,9 @@ private void fetchWorldsListDeletion(VisualElement list)
         if (myWorldsLocal.Contains(worldName))
         {
             worldentry.Add(updateButton);
+            worldentry.Add(deleteButton);
         }
 
-        worldentry.Add(deleteButton);
         
         list.Add(worldentry);
         
@@ -565,6 +565,7 @@ private void deleteWorld(string worldname)
     GitM.deleteWorld(AppDataManager.GetUsername(), worldname);
     string path = $"Assets/UserContent/{AppDataManager.GetUsername()}/{worldname}";
     AssetDatabase.DeleteAsset(path);
+    AssetDatabase.Refresh();
     
     
     reloadArchiHelper(gRoot);
