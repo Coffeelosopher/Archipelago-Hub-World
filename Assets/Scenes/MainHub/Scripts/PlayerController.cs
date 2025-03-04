@@ -98,7 +98,6 @@ public class PlayerController : MonoBehaviour
     void HandleGravityAndJump()
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
-        // isJumping = !isGrounded;
         
         if (isGrounded && velocity.y < 0)
         {
