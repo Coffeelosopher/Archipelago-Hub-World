@@ -77,7 +77,7 @@ public class IslandManager : MonoBehaviour
             {
                 // Random angle and distance for each island
                 float angle = Random.Range(0f, Mathf.PI * 2);
-                float distance = Random.Range(0f, currentRadius);
+                float distance = Random.Range(250f, currentRadius);
                 float xPos = Mathf.Cos(angle) * distance;
                 float zPos = Mathf.Sin(angle) * distance;
                 float yPos = Random.Range(minHeight, maxHeight);
