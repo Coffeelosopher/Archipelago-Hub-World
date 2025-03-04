@@ -8,6 +8,12 @@ TagManager:
   - Tree
   - House
   - Portal
+  - Bridge
+  - SnowTree
+  - AutumnTree
+  - PineTree
+  - Rock
+  - Mountain
   layers:
   - Default
   - TransparentFX

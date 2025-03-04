@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: yellow_rock
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5c5b5981578e40d4c808deb521bc984d, type: 3}
+      propertyPath: m_TagString
+      value: Rock
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

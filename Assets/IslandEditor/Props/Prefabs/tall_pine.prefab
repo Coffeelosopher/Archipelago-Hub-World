@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: tall_pine
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6c070c2fb0dd1414c96cec42e5752703, type: 3}
+      propertyPath: m_TagString
+      value: PineTree
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
