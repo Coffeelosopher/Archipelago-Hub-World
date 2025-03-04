@@ -1,5 +1,4 @@
 using System.Collections;
-using UnityEditor.VersionControl;
 using UnityEngine;
 
 public class MapGenIslandNodes : MonoBehaviour
@@ -33,22 +32,29 @@ public class MapGenIslandNodes : MonoBehaviour
     {
         GameObject gameManager = GameObject.Find("GameManager");
         IslandManager islandManager = gameManager.GetComponent<IslandManager>();
-        float maxIslandDistance = 0;
+        
+        float maxIslandDistance = 0; // Maximum distance of an island from the center
         
         // Find the maximum distance of an island from the center
         foreach (Vector3 position in islandManager.islandPositions)
         {
             if (position.magnitude > maxIslandDistance)
                 maxIslandDistance = position.magnitude;
-            Debug.Log("Vector length: " + position.magnitude);
+            Debug.Log("Vector length: " + position.magnitude + "Position: " + position);
         }
 
         Debug.Log("Max island distance: " + maxIslandDistance);
         
+        // Get the map height limit
+        
+        
+        // Scaling factor to keep island nodes within the map
+        //float scalingFactor = GetScalingFactor(maxIslandDistance, mapHeightLimit);
+        
         // Create a button for each island
         foreach (GameObject island in islandManager.islands)
         {
-            Vector2 mapPosition = new Vector2(island.transform.position.x, island.transform.position.y);
+            Vector2 mapPosition = new Vector2(island.transform.position.x, island.transform.position.z);
             CreateIslandNode(mapPosition);
             islandCount++;
         }
@@ -67,17 +73,25 @@ public class MapGenIslandNodes : MonoBehaviour
         rectTransform.anchoredPosition = position;
     }
     
+    private float GetScalingFactor(float currentValue, float maxLimit)
+    {
+        // If the current value is greater than the max limit, calculate the scaling factor
+        if (currentValue > maxLimit)
+        {
+            return maxLimit / currentValue;
+        }
+        // Otherwise, return 1 (no scaling needed)
+        return 1f;
+    }
+    
     // Coroutine that waits until the boolean is true
     private IEnumerator WaitForIslandGeneration()
     {
-        Debug.Log("Waiting for the boolean to change to true...");
-
+        // Get the IslandManager
         IslandManager islandManager = GameObject.Find("GameManager").GetComponent<IslandManager>();
 
-        // Wait until 'finishedGenerating' is true
+        // Wait until 'finishedGenerating' of the IslandManager is true
         yield return new WaitUntil(() => islandManager.finishedGenerating);
-
-        Debug.Log("The boolean is now true!");
 
         // After finishedGenerating is true, initialize the island nodes
         InitIslandNodes();
