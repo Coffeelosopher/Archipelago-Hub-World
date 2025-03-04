@@ -96,7 +96,19 @@ public class MagnifyingGlass : MonoBehaviour
          //prefabBrowserPathText.text = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(target);
          prefabBrowserPathText.text = AssetDatabase.GetAssetPath(target.GetInstanceID());
          
-        
+         // Get the prefab asset associated with the target object
+         GameObject prefabAsset = UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(target);
+
+         if (prefabAsset != null)
+         {
+             // Ping the prefab asset in the Project window
+             EditorGUIUtility.PingObject(prefabAsset);
+         }
+         else
+         {
+             Debug.Log("shits fucked");
+         }
+         
         StringBuilder sb = new StringBuilder();
         foreach (Component component in target.GetComponents<Component>())
         {
@@ -140,7 +152,7 @@ public class MagnifyingGlass : MonoBehaviour
     {
         objectNameText.text = "No Object Detected";
         componentDataText.text = "";
-        prefabBrowserPathText.text = "Browser PLACEHOLDER";
-        prefabHierarchyPathText.text = "Hierachy PLACEHOLDER";
+        prefabBrowserPathText.text = "";
+        prefabHierarchyPathText.text = "";
     }
 }
