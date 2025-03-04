@@ -53,8 +53,16 @@ PrefabInstance:
       value: small_bridge
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0151c62676db8dd4a96c44bb49064f18, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0151c62676db8dd4a96c44bb49064f18, type: 3}
       propertyPath: m_TagString
       value: Bridge
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 0151c62676db8dd4a96c44bb49064f18, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

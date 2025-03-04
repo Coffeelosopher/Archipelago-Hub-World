@@ -501,7 +501,9 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 65702495048144492, guid: c76060144b829324a88dc012102fcdd8, type: 3}
+    - {fileID: -8700617353114198275, guid: c76060144b829324a88dc012102fcdd8, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7742780737561719692, guid: c76060144b829324a88dc012102fcdd8, type: 3}
@@ -714,9 +716,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -7304197792365917345, guid: c76060144b829324a88dc012102fcdd8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5650224928106868053}
-    - targetCorrespondingSourceObject: {fileID: -516098083770646512, guid: c76060144b829324a88dc012102fcdd8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1296913016843601670}
     - targetCorrespondingSourceObject: {fileID: 8416272007918961125, guid: c76060144b829324a88dc012102fcdd8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8821668920457441401}
@@ -3346,33 +3345,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 8724769177422655632, guid: c76060144b829324a88dc012102fcdd8, type: 3}
---- !u!1 &7841304677003132455 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -516098083770646512, guid: c76060144b829324a88dc012102fcdd8, type: 3}
-  m_PrefabInstance: {fileID: 1443292123091058231}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &1296913016843601670
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7841304677003132455}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4493585093827132993, guid: c76060144b829324a88dc012102fcdd8, type: 3}
 --- !u!1 &8090498404422832173 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1999418021943513574, guid: c76060144b829324a88dc012102fcdd8, type: 3}

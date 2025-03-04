@@ -3,6 +3,9 @@ using UnityEngine;
 using System.Collections.Generic;
 using Random = UnityEngine.Random;
 
+#pragma warning disable 
+
+
 /// <summary>
 /// Generates a floating island mesh with a grass top and rocky bottom.
 /// </summary>
@@ -75,7 +78,14 @@ public class FloatingIslandGen : MonoBehaviour
     {
         if (islandMesh != null)
         {
-            Destroy(islandMesh);
+            if (Application.isPlaying)
+            {
+                Destroy(islandMesh);
+            }
+            else
+            {
+                DestroyImmediate(islandMesh);
+            }
         }
 
         // Generate the island mesh with shared vertices.

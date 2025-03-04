@@ -104,13 +104,20 @@ public class IslandPreviewWindow : EditorWindow
         window.minSize = new Vector2(300, 300);
         window.Show();
     }
+    private void OnEnable()
+    {
+        LoadIslandTopPrefabs();
+        LoadPropPrefabs();
+        RefreshCustomTags();
+        selectedIslandTopIndex = EditorPrefs.GetInt("SelectedIslandTopIndex", 0);
+        Debug.Log("OnEnable: Loaded selectedIslandTopIndex = " + selectedIslandTopIndex);
+    }
 
-    /// <summary>
-    /// Called when the window is disabled. Resets the current island reference.
-    /// </summary>
     private void OnDisable()
     {
         currentIsland = null;
+        EditorPrefs.SetInt("SelectedIslandTopIndex", selectedIslandTopIndex);
+        Debug.Log("OnDisable: Saved selectedIslandTopIndex = " + selectedIslandTopIndex);
     }
 
     /// <summary>
@@ -119,12 +126,16 @@ public class IslandPreviewWindow : EditorWindow
     /// <param name="state">The new play mode state.</param>
     private static void OnPlayModeStateChanged(PlayModeStateChange state)
     {
-        if (state == PlayModeStateChange.EnteredEditMode)
+        var window = GetWindow<IslandPreviewWindow>();
+        if (window != null)
         {
-            var window = GetWindow<IslandPreviewWindow>();
-            if (window != null)
+            if (state == PlayModeStateChange.EnteredEditMode)
             {
                 window.ResetIslandReference();
+            }
+            else if (state == PlayModeStateChange.ExitingPlayMode)
+            {
+                EditorPrefs.SetInt("SelectedIslandTopIndex", window.selectedIslandTopIndex);
             }
         }
     }
@@ -247,14 +258,6 @@ private void RefreshCustomTags()
 
 
 
-// Add this initialization method
-    private void OnEnable()
-    {
-        LoadIslandTopPrefabs();
-        LoadPropPrefabs();
-        RefreshCustomTags();
-    }
-
     /// <summary>
     /// Resets the current island reference and attempts to find the island in the scene.
     /// </summary>
@@ -300,7 +303,6 @@ private void RefreshCustomTags()
             FindIslandInScene();
             if (currentIsland == null)
             {
-                Debug.LogError("No island found to update!");
                 return;
             }
 
@@ -313,7 +315,6 @@ private void RefreshCustomTags()
 
         if (currentIsland == null)
         {
-            Debug.LogError("No island found to update!");
             return;
         }
 
@@ -357,16 +358,16 @@ private void RefreshCustomTags()
             switch (selectedIslandTopIndex)
             {
                 case 0:
-                    Debug.Log("Selected index 0");
+                    //Debug.Log("Selected index 0");
                     break;
                 case 1:
-                    Debug.Log("Selected index 1");
+                    //Debug.Log("Selected index 1");
                     renderer = islandTop.gameObject.transform.Find("Plane").GetComponent<Renderer>();
-                    Debug.Log("Selected index 2");
+                    //Debug.Log("Selected index 2");
                     break;
                 case 2:
                     renderer = islandTop.gameObject.transform.Find("Plane").GetComponent<Renderer>();
-                    Debug.Log("Selected index 2");
+                    //Debug.Log("Selected index 2");
                     break;
                 case 3:
                     break;
@@ -395,25 +396,34 @@ private void RefreshCustomTags()
     {
         // Begin horizontal group for the island name textbox and create button
         EditorGUILayout.BeginHorizontal();
-    
+
         // Island Name textbox (left)
         islandName = EditorGUILayout.TextField("Island Name", islandName, GUILayout.Width(250));
-    
+
         // Disable the button if no island name is provided
         GUI.enabled = !string.IsNullOrEmpty(islandName);
-    
+
         // Create new island button (right)
         if (GUILayout.Button("Create new island", GUILayout.Width(150)))
         {
             // Set the projectName (used for folder and scene naming) to the islandName entered
             projectName = islandName;
-        
-            // Load the template asset and instantiate the scene using the island name
-            SceneTemplateAsset template = AssetDatabase.LoadAssetAtPath<SceneTemplateAsset>(TemplatePath);
-            InstantiateSceneTemplate(template);
-            UpdateIslandParameters();
+
+            // Check for duplicate scene names in the parent folder
+            if (SceneExistsInFolder(baseSavePath, projectName))
+            {
+                // Display an error dialog if a scene with the same name already exists
+                EditorUtility.DisplayDialog("Error", "A scene with the same name already exists.", "OK");
+            }
+            else
+            {
+                // Load the template asset and instantiate the scene using the island name
+                SceneTemplateAsset template = AssetDatabase.LoadAssetAtPath<SceneTemplateAsset>(TemplatePath);
+                InstantiateSceneTemplate(template);
+                UpdateIslandParameters();
+            }
         }
-    
+
         // Restore GUI enabled state
         GUI.enabled = true;
         EditorGUILayout.EndHorizontal();
@@ -441,14 +451,23 @@ private void RefreshCustomTags()
                 selectedIslandTopIndex = currentIndex != -1 ? currentIndex : 0;
             }
 
+            // Inside the OnGUI method where the dropdown is handled
             EditorGUI.BeginChangeCheck();
             selectedIslandTopIndex = EditorGUILayout.Popup("Select Prefab", selectedIslandTopIndex, options);
-            if (EditorGUI.EndChangeCheck() && currentIsland != null)
+            if (EditorGUI.EndChangeCheck())
             {
-                currentIsland.islandTopPrefab = islandTopPrefabs[selectedIslandTopIndex];
-                UpdateIslandParameters();
+                if (currentIsland != null)
+                {
+                    currentIsland.islandTopPrefab = islandTopPrefabs[selectedIslandTopIndex];
+                    UpdateIslandParameters();
+                    EditorUtility.SetDirty(currentIsland);
+                    EditorSceneManager.MarkSceneDirty(currentIsland.gameObject.scene);
+                }
+                // Immediately save the selected index to EditorPrefs
+                EditorPrefs.SetInt("SelectedIslandTopIndex", selectedIslandTopIndex);
+                Debug.Log("Saved selectedIslandTopIndex: " + selectedIslandTopIndex);
             }
-            
+
             // Add color picker for the selected island top prefab
             islandTopColor = EditorGUILayout.ColorField("Island Top Color", islandTopColor);
             if (EditorGUI.EndChangeCheck())
@@ -495,6 +514,7 @@ private void RefreshCustomTags()
                         SceneView.RepaintAll();
                     }
                 }
+
                 EditorGUILayout.EndVertical();
             }
         }
@@ -517,6 +537,21 @@ private void RefreshCustomTags()
     {
         yield return new WaitForSeconds(0.1f);
         UpdateIslandParameters();
+    }
+    
+    private bool SceneExistsInFolder(string folderPath, string sceneName)
+    {
+        string[] guids = AssetDatabase.FindAssets("t:Scene", new[] { folderPath });
+        foreach (string guid in guids)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            string existingSceneName = Path.GetFileNameWithoutExtension(path);
+            if (existingSceneName.Equals(sceneName, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     /// <summary>

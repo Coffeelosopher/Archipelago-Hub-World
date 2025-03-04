@@ -53,8 +53,16 @@ PrefabInstance:
       value: thick_pine
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c30178310388346408b04216e977df2d, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c30178310388346408b04216e977df2d, type: 3}
       propertyPath: m_TagString
       value: PineTree
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: c30178310388346408b04216e977df2d, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

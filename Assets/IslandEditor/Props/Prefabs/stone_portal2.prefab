@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8486472012080069858}
   - component: {fileID: 3535386800501608848}
   - component: {fileID: 5322709126737037962}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PortalController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48,11 +48,11 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.91, y: 11.81, z: 12.7}
+  m_Size: {x: 1.1, y: 9.92, z: 9.55}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &5322709126737037962
 MonoBehaviour:
@@ -66,7 +66,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a08578236b400e4d8fd54fc915bb279, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SceneToLoad: Assets/Scenes/float/float.unity
+  SceneToLoad: 
 --- !u!1001 &8813668936522196516
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -132,8 +132,16 @@ PrefabInstance:
       value: stone_portal2
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2e5176afbc5eaaf47ab94445b427a216, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e5176afbc5eaaf47ab94445b427a216, type: 3}
       propertyPath: m_TagString
       value: Portal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 2e5176afbc5eaaf47ab94445b427a216, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

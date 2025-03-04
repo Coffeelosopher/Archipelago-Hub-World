@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: -8733428243418615925, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_LocalPosition.x
       value: 15.062393
@@ -56,6 +60,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: -8391222552659086748, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
+      propertyPath: m_TagString
+      value: Rock
+      objectReference: {fileID: 0}
     - target: {fileID: -7029948723529949830, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -64,21 +72,41 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: -6059676396732410854, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
+      propertyPath: m_TagString
+      value: House
+      objectReference: {fileID: 0}
     - target: {fileID: -4742350900817319924, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_Layer
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4742350900817319924, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
+      propertyPath: m_TagString
+      value: AutumnTree
       objectReference: {fileID: 0}
     - target: {fileID: -3996637630323901779, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: -3996637630323901779, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
+      propertyPath: m_TagString
+      value: AutumnTree
+      objectReference: {fileID: 0}
     - target: {fileID: -2303693361446301684, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: -2303693361446301684, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
+      propertyPath: m_TagString
+      value: AutumnTree
+      objectReference: {fileID: 0}
     - target: {fileID: -516098083770646512, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_Layer
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -516098083770646512, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
+      propertyPath: m_TagString
+      value: Rock
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_Name
@@ -96,13 +124,25 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 4566623737243865858, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
+      propertyPath: m_TagString
+      value: AutumnTree
+      objectReference: {fileID: 0}
     - target: {fileID: 5428483556725633049, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5428483556725633049, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
+      propertyPath: m_TagString
+      value: AutumnTree
+      objectReference: {fileID: 0}
     - target: {fileID: 5677863119680421844, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_Layer
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5677863119680421844, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
+      propertyPath: m_TagString
+      value: AutumnTree
       objectReference: {fileID: 0}
     - target: {fileID: 5736621694962131307, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_Layer
@@ -111,6 +151,10 @@ PrefabInstance:
     - target: {fileID: 5891784947994954698, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_Layer
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5891784947994954698, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
+      propertyPath: m_TagString
+      value: AutumnTree
       objectReference: {fileID: 0}
     - target: {fileID: 6137431683621702776, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_Layer
@@ -123,6 +167,10 @@ PrefabInstance:
     - target: {fileID: 8416272007918961125, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
       propertyPath: m_Layer
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8416272007918961125, guid: 4d0d72d096ebbbc40843c8d378605f09, type: 3}
+      propertyPath: m_TagString
+      value: Rock
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2147532671143545274}
   - component: {fileID: 3306252568936433608}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ColliderBranch (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65,7 +65,7 @@ GameObject:
   m_Component:
   - component: {fileID: 983066923359675302}
   - component: {fileID: 5570740066049860632}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ColliderBranch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120,7 +120,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3735946003409574827}
   - component: {fileID: 7895086620376240419}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ColliderBranch (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -175,7 +175,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8754298022119621588}
   - component: {fileID: 8482392578644089742}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ColliderBranch (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -230,7 +230,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7984376712736765503}
   - component: {fileID: 3836752203318863540}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ColliderBranch (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -328,8 +328,16 @@ PrefabInstance:
       value: autumn_tree1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2e4004cfb7f4f734b9c247ecbc8fdd48, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2e4004cfb7f4f734b9c247ecbc8fdd48, type: 3}
       propertyPath: m_TagString
       value: AutumnTree
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 2e4004cfb7f4f734b9c247ecbc8fdd48, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

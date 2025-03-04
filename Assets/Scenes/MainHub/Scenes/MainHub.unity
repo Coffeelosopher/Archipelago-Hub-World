@@ -235,13 +235,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05595a824a7f69f479166e623a0f8bd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  islandPrefab: {fileID: 7135430086373341786, guid: 7543a9a67f815fa4f859f441666ae588, type: 3}
   radius: 500
   minHeight: 80
   maxHeight: 400
   minDistanceBetweenIslands: 200
   portalPrefab: {fileID: 5212287679650241267, guid: 7d979a4bb30c8054bb8b6974c9230cb3, type: 3}
   textPrefab: {fileID: 5013085511156293903, guid: ac82b27983414054ba0d6aebfc072e88, type: 3}
+  islandsFolderPath: Assets/IslandEditor/Islands
 --- !u!1001 &829637866
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -483,6 +483,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 423352018538396333, guid: 9fa357405326bce4697e562e7095f5ff, type: 3}
+      propertyPath: m_StepOffset
+      value: 0.6
+      objectReference: {fileID: 0}
     - target: {fileID: 3933269382327567355, guid: 9fa357405326bce4697e562e7095f5ff, type: 3}
       propertyPath: height
       value: 2

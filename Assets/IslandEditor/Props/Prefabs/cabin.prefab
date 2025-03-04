@@ -9,6 +9,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 47f12a87df281dc4ba3e8c786985585e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 47f12a87df281dc4ba3e8c786985585e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 47f12a87df281dc4ba3e8c786985585e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 47f12a87df281dc4ba3e8c786985585e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 19.59296
       objectReference: {fileID: 0}
@@ -53,8 +65,16 @@ PrefabInstance:
       value: cabin
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 47f12a87df281dc4ba3e8c786985585e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 47f12a87df281dc4ba3e8c786985585e, type: 3}
       propertyPath: m_TagString
       value: House
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 47f12a87df281dc4ba3e8c786985585e, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
