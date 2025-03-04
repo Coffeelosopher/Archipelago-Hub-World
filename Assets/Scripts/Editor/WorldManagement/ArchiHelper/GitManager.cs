@@ -112,8 +112,6 @@ public class GitManager : MonoBehaviour
             () => Debug.Log("Removing world from Sparse"), false);
         RunGitCommand($"sparse-checkout reapply",
             () => Debug.Log("Reapplying Sparse"), false);
-        RunGitCommand("checkout -- .", 
-            () => Debug.Log("Checking out dev-ArchiHelper"), false);
     }
 
     

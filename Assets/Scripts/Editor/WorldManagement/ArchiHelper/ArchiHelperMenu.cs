@@ -563,6 +563,10 @@ private void deleteWorld(string worldname)
 {
     var GitM = new GitManager();
     GitM.deleteWorld(AppDataManager.GetUsername(), worldname);
+    string path = $"Assets/UserContent/{AppDataManager.GetUsername()}/{worldname}";
+    AssetDatabase.DeleteAsset(path);
+    
+    
     reloadArchiHelper(gRoot);
 }
 
