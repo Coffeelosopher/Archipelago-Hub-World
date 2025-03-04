@@ -50,18 +50,10 @@ public class PlayerFlightSwapper : MonoBehaviour
     /// </summary>
     void Update()
     {
+        Animator.SetBool("isFalling", !isGrounded && !Animator.GetBool("isHovering"));
+
         // Change on double space bar
-        Animator.SetBool("isFalling", !isGrounded && !(Animator.GetBool("isHovering") || Animator.GetBool("isFlying")));
-        // if (Animator.GetBool("isFalling"))
-        // {
-        //     player.rotation = Quaternion.Euler(90, player.eulerAngles.y, 0);
-        // }
-        // else
-        // {
-        //     player.rotation = Quaternion.Euler(0, player.eulerAngles.y, 0);
-        // }
-        
-        if (Input.GetKeyDown(KeyCode.Space))
+       if (Input.GetKeyDown(KeyCode.Space))
         {
             float timeSinceLastPress = Time.time - lastSpacePressTime;
             if (timeSinceLastPress <= spacePressTimeThreshold)
@@ -85,7 +77,7 @@ public class PlayerFlightSwapper : MonoBehaviour
             SwapFlightMode();
             RocketCam.SetActive(false);
             CameraManager.SetActive(true);
-            
+            Animator.SetTrigger("isGrounding");
         }
     }
     

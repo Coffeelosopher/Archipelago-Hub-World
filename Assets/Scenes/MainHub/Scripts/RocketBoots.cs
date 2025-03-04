@@ -61,6 +61,7 @@ public class RocketBoots : MonoBehaviour
             Animator.SetBool("isRunning", false);
             Animator.SetBool("isFlying", true);
             Animator.SetBool("isHovering", false);
+            Animator.SetBool("isFalling", false);
         }
         else
         {
@@ -76,6 +77,7 @@ public class RocketBoots : MonoBehaviour
             Animator.SetBool("isRunning", false);
             Animator.SetBool("isFlying", false);
             Animator.SetBool("isHovering", true);
+            Animator.SetBool("isFalling", false);
         }
     }
 

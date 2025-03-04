@@ -1,6 +1,9 @@
+using System;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// Controls the player's movement, jumping, and gravity handling.
@@ -43,6 +46,7 @@ public class PlayerController : MonoBehaviour
     private bool isMoving;
     private bool isSprinting;
     private bool isJumping;
+    private Vector3 lastMovement;
 
     /// <summary>
     /// Initializes the player controller.
@@ -79,15 +83,13 @@ public class PlayerController : MonoBehaviour
 
         Vector3 move = transform.right * x + transform.forward * z;
         controller.Move(move * currentSpeed * Time.deltaTime);
-        // Debug.Log("isrunning: " + (isMoving && isSprinting));
+        
 
         // Set animator bools
         isMoving = x != 0 || z != 0;
         isSprinting = Input.GetKey(KeyCode.LeftShift);
         Animator.SetBool("isFlying", false);
         Animator.SetBool("isHovering", false);
-        Animator.SetBool("isWalkJumping", false);
-        Animator.SetBool("isStandJumping", false);
     }
 
     /// <summary>
@@ -103,17 +105,15 @@ public class PlayerController : MonoBehaviour
             // Ensure a slight downward velocity so that the character remains grounded.
             velocity.y = -2f;
         }
-
+        
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * 2f * gravity);
-            // isJumping = true;
+            Animator.SetTrigger(isMoving ? "isWalkJumping" : "isStandJumping");
         }
         
         Animator.SetBool("isFlying", false);
         Animator.SetBool("isHovering", false);
-        Animator.SetBool("isWalkJumping", isMoving && !isGrounded);
-        Animator.SetBool("isStandJumping", !isMoving && !isGrounded);
         
         velocity.y -= gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
