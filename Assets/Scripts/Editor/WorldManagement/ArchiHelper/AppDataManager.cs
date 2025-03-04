@@ -8,16 +8,16 @@ using System.Linq;
 public class AppDataManager : MonoBehaviour
 {
     public static string appDataPath = System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "Archipelago");
-    private static string configPath = System.IO.Path.Combine(appDataPath, "settings", "login.json");
+    private static string _configPath = System.IO.Path.Combine(appDataPath, "settings", "login.json");
     public static string jsonOutputPath = System.IO.Path.Combine(appDataPath, "gitmanager", "localRepo.json");
 
     
-    public static string getUsername()
+    public static string GetUsername()
     {
-        checkLoginFile();
+        CheckLoginFile();
         
         // Read and parse the JSON file for the username
-        string jsonContent = System.IO.File.ReadAllText(configPath);
+        string jsonContent = System.IO.File.ReadAllText(_configPath);
         string username = "";
         try
         {
@@ -32,11 +32,11 @@ public class AppDataManager : MonoBehaviour
     }
 
     //for simpler code usage
-    public static void login(string username) { loginLogoutHandler(username, true); }
+    public static void Login(string username) { LoginLogoutHandler(username, true); }
 
-    public static void logout() { loginLogoutHandler("", false); }
+    public static void Logout() { LoginLogoutHandler("", false); }
     
-    private static void loginLogoutHandler(string username, bool login)
+    private static void LoginLogoutHandler(string username, bool login)
     {
         
         if (login && (username == "inf####" || string.IsNullOrEmpty(username) || username.Length > 40))
@@ -46,13 +46,13 @@ public class AppDataManager : MonoBehaviour
         }
         
         
-        string jsonContent = System.IO.File.ReadAllText(configPath);
+        string jsonContent = System.IO.File.ReadAllText(_configPath);
         try
         {
             var json = JsonUtility.FromJson<LoginData>(jsonContent);
             json.username = login ? username : "";
             jsonContent = JsonUtility.ToJson(json);
-            System.IO.File.WriteAllText(configPath, jsonContent);
+            System.IO.File.WriteAllText(_configPath, jsonContent);
         }
         catch
         {
@@ -60,13 +60,13 @@ public class AppDataManager : MonoBehaviour
         }
     }
     
-    private static void checkLoginFile()
+    private static void CheckLoginFile()
     {
-        if (!System.IO.File.Exists(configPath))
+        if (!System.IO.File.Exists(_configPath))
         {
-            Debug.Log("Login settings not found at: " + configPath);
-            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(configPath));
-            System.IO.File.WriteAllText(configPath, "{\"username\":\"\"}");
+            Debug.Log("Login settings not found at: " + _configPath);
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(_configPath));
+            System.IO.File.WriteAllText(_configPath, "{\"username\":\"\"}");
         }
     }
     
@@ -101,17 +101,12 @@ public class AppDataManager : MonoBehaviour
         Debug.Log("JSON geschrieben nach: " + jsonOutputPath);
     }
 
-    public void updateUsername()
-    {
-        
-    }
-
-    private string[] GetUserWorldsFromJson(string jsonPath)
+    private List<string> GetUserWorldsFromJson(string jsonPath)
     {
         if (!System.IO.File.Exists(jsonPath))
         {
             Debug.Log($"File not found: {jsonPath}");
-            return new string[0];
+            return new List<string>();
         }
 
         string jsonContent = System.IO.File.ReadAllText(jsonPath);
@@ -120,36 +115,36 @@ public class AppDataManager : MonoBehaviour
             var json = JsonUtility.FromJson<UsersWrapper>(jsonContent);
             foreach (UserData user in json.Users)
             {
-                if (user.Username == getUsername())
+                if (user.Username == GetUsername())
                 {
-                    return user.Worlds ?? new string[0];
+                    return user.Worlds.ToList() ?? new List<string>();
                 }
             }
-            return new string[0]; // User not found
+            return new List<string>(); // User not found
         }
         catch (System.Exception e)
         {
             Debug.LogError($"Failed to parse {jsonPath}: {e.Message}");
-            return new string[0];
+            return new List<string>();
         }
     }
 
-    public string[] getMyLocalWorlds()
+    public List<string> GetMyLocalWorlds()
     {
-        string[] localWorlds = GetUserWorldsFromJson(jsonOutputPath);//offline folders
+        List<string> localWorlds = GetUserWorldsFromJson(jsonOutputPath);//offline folders
         return localWorlds;
     }
 
-    public string[] getMyOnlineWorlds()
+    public List<string>  GetMyOnlineWorlds()
     {
-        string[] onlineWorlds = GetUserWorldsFromJson(GitManager.jsonOutputPath); //git json (online repo)
-        string[] localWorlds = GetUserWorldsFromJson(jsonOutputPath);
-        return onlineWorlds.Except(localWorlds).ToArray();
+        List<string>  onlineWorlds = GetUserWorldsFromJson(GitManager.jsonOutputPath); //git json (online repo)
+        List<string>  localWorlds = GetUserWorldsFromJson(jsonOutputPath);
+        return onlineWorlds.Except(localWorlds).ToList();
     }
     
-    public string[] getALLMyOnlineWorlds()
+    public List<string>  GetALLMyOnlineWorlds()
     {
-        string[] onlineWorlds = GetUserWorldsFromJson(GitManager.jsonOutputPath); //git json (online repo)
+        List<string> onlineWorlds = GetUserWorldsFromJson(GitManager.jsonOutputPath); //git json (online repo)
         return onlineWorlds;
     }
 

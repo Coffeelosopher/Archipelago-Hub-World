@@ -25,7 +25,7 @@ public class ArchiHelperMenu : EditorWindow
     
 
     [MenuItem("Tools/ArchiHelperMenu")]
-    public void ShowArchiHelper()
+    public static void ShowArchiHelper()
     {
         ArchiHelperMenu wnd = GetWindow<ArchiHelperMenu>();
         wnd.titleContent = new GUIContent("ArchiHelper");
@@ -84,7 +84,7 @@ private void CreateUserBanner(VisualElement root)
     var loginButton = new Button();
     var userInfoBox = root.Q<VisualElement>(name: "userInfoBox");
     
-    if (string.IsNullOrEmpty(AppDataManager.getUsername()))
+    if (string.IsNullOrEmpty(AppDataManager.GetUsername()))
     {
         Debug.Log("No username found in login.json.");
         userLabel = new Label("Hello");
@@ -97,7 +97,7 @@ private void CreateUserBanner(VisualElement root)
         loginButton.text = "Login";
         loginButton.clicked += () =>
         {
-            AppDataManager.login(usernameInput.text);
+            AppDataManager.Login(usernameInput.text);
             reloadArchiHelper(root);
 
         };
@@ -112,11 +112,11 @@ private void CreateUserBanner(VisualElement root)
     }
     else
     {
-        userLabel = new Label("Hello " + AppDataManager.getUsername() + "!");
+        userLabel = new Label("Hello " + AppDataManager.GetUsername() + "!");
         loginButton.text = "Logout";
         loginButton.clicked += () =>
         {
-            AppDataManager.logout();
+            AppDataManager.Logout();
             reloadArchiHelper(root);
         };
         userLabel.AddToClassList("hellouserlabel");
@@ -309,7 +309,7 @@ private void CreateMyWorldsPage(VisualElement page)
 private void fetchWorldsList(VisualElement list)
 {
     var AppDataM = new AppDataManager();
-    string[] myWorlds = AppDataM.getMyLocalWorlds();
+    List<string>  myWorlds = AppDataM.GetMyLocalWorlds();
     foreach (string worldName in myWorlds)
     {
         var worldentry = new VisualElement();
@@ -329,7 +329,7 @@ private void fetchWorldsList(VisualElement list)
 private void fetchWorldsListOnline(VisualElement list)
 {
     var AppDataM = new AppDataManager();
-    string[] myWorlds = AppDataM.getMyOnlineWorlds();
+    List<string>  myWorlds = AppDataM.GetMyOnlineWorlds();
     foreach (string worldName in myWorlds)
     {
         var worldentry = new VisualElement();
@@ -352,7 +352,7 @@ private void fetchWorldsListOnline(VisualElement list)
 private void downloadWorld(string worldName)
 {
     var GitM = new GitManager();
-    GitM.downloadWorld(AppDataManager.getUsername(), worldName);
+    GitM.downloadWorld(AppDataManager.GetUsername(), worldName);
     reloadArchiHelper(gRoot);
     
     AssetDatabase.Refresh();
@@ -481,7 +481,7 @@ private void CreateSyncWorldsPage(VisualElement page)
 
 private void fetchWorldsListUpload(VisualElement list)
 {
-    string[] worldFolders = AssetDatabase.GetSubFolders($"Assets/UserContent/{AppDataManager.getUsername()}");
+    string[] worldFolders = AssetDatabase.GetSubFolders($"Assets/UserContent/{AppDataManager.GetUsername()}");
     foreach (string folder in worldFolders)
     {
         string worldName = folder.Substring(folder.LastIndexOf('/') + 1);
@@ -505,39 +505,64 @@ private void fetchWorldsListUpload(VisualElement list)
 
 private void fetchWorldsListDeletion(VisualElement list)
 {
-    var AppDataM = new AppDataManager();
-    string[] myWorlds = AppDataM.getALLMyOnlineWorlds();
+    var appDataM = new AppDataManager();
+    List<string>  myWorlds = appDataM.GetALLMyOnlineWorlds();
+    List<string>  myWorldsLocal = appDataM.GetMyLocalWorlds();
+    
+    //debug myWorldsLocal contains
+    foreach (var myWorld in myWorldsLocal)
+    {
+        Debug.LogError("MyWorldLocal: " + myWorld);
+    }
+    
     foreach (string worldName in myWorlds)
     {
         var worldentry = new VisualElement();
         var label = new Label(worldName);
+        var updateButton = new Button();
         var deleteButton = new Button();
         
         worldentry.AddToClassList("worldEntry");
         deleteButton.AddToClassList("deleteButton");
+        updateButton.AddToClassList("uploadButton");
         
+        updateButton.text = "\u21BB";
         deleteButton.text = "X";
         label.text = worldName;
         worldentry.Add(label);
+        if (myWorldsLocal.Contains(worldName))
+        {
+            worldentry.Add(updateButton);
+        }
+
         worldentry.Add(deleteButton);
+        
         list.Add(worldentry);
         
         deleteButton.clicked += () => deleteWorld(worldName);
+        updateButton.clicked += () => updateWorld(worldName);
         
     }
+}
+
+private void updateWorld(string worldname)
+{
+    var GitM = new GitManager();
+    GitM.uploadupdateWorld(AppDataManager.GetUsername(), worldname);
+    reloadArchiHelper(gRoot);
 }
 
 private void publishNewWorld(string worldname)
 {
     var GitM = new GitManager();
-    GitM.uploadupdateWorld(AppDataManager.getUsername(), worldname);
+    GitM.uploadupdateWorld(AppDataManager.GetUsername(), worldname);
     reloadArchiHelper(gRoot);
 }
 
 private void deleteWorld(string worldname)
 {
     var GitM = new GitManager();
-    GitM.deleteWorld(AppDataManager.getUsername(), worldname);
+    GitM.deleteWorld(AppDataManager.GetUsername(), worldname);
     reloadArchiHelper(gRoot);
 }
 

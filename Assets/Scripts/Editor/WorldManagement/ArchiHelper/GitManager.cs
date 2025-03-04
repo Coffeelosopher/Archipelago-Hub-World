@@ -79,10 +79,18 @@ public class GitManager : MonoBehaviour
     public void uploadupdateWorld(string username, string worldName)
     {
         string path = $"Assets/UserContent/{username}/{worldName}";
+        string metaPath = $"Assets/UserContent/{username}/{worldName}.meta";
         RunGitCommand($"reset --mixed HEAD",
             () => Debug.Log("resetting HEAD"), false);
-        RunGitCommand($"add {path}",
-            () => Debug.Log("Committing"), false);
+        var files = Directory.GetFiles(path, "*", SearchOption.AllDirectories);
+        //add meta file to files
+        files = files.Append(metaPath).ToArray();
+        Debug.LogError("Files: " + files.Length);
+        foreach (var file in files)
+        {
+            RunGitCommand($"add {file} --sparse",
+                () => Debug.Log($"Adding {file}"), false);
+        }
         RunGitCommand($"commit -m \"Update {worldName}\"",
             () => Debug.Log("Committing"), false);
         RunGitCommand($"push origin dev-ArchiHelper",

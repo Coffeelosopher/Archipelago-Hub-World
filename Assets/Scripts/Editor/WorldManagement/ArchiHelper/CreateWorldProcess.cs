@@ -12,7 +12,7 @@
 
     public class CreateWorldProcess : MonoBehaviour
     {
-        private string baseSavePath = $"Assets/UserContent/{AppDataManager.getUsername()}";
+        private string baseSavePath = $"Assets/UserContent/{AppDataManager.GetUsername()}";
         
         
         /// <summary>
