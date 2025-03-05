@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Text;
 using System.Reflection;
+using UnityEditor;
+using UnityEditor.Search;
 
 public class MagnifyingGlass : MonoBehaviour
 {
@@ -32,6 +34,8 @@ public class MagnifyingGlass : MonoBehaviour
     public GameObject inspectionPanel;
     public Text objectNameText;
     public Text componentDataText;
+    public Text prefabHierarchyPathText;
+    public Text prefabBrowserPathText;
 
     private Camera playerCamera;
     private bool isInspecting;
@@ -45,6 +49,11 @@ public class MagnifyingGlass : MonoBehaviour
     void Update()
     {
         HandleInspectionInput();
+       // check if user wants to copy path to clipboard 
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            CopyToClipboard(prefabHierarchyPathText.text);
+        } 
     }
 
     private void HandleInspectionInput()
@@ -95,12 +104,20 @@ public class MagnifyingGlass : MonoBehaviour
     {
         objectNameText.text = target.name;
         
-        Debug.Log("BananaTest: " + target.name);
-        
+        // get Hierarchy path via calling unity api with raycast hit gameobject
+         prefabHierarchyPathText.text = SearchUtils.GetObjectPath(target);
+         
+         // get Browser path via calling unity api with raycast hit gameobject 
+         //prefabBrowserPathText.text = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(target);
+         prefabBrowserPathText.text = AssetDatabase.GetAssetPath(target.GetInstanceID());
+         
+         // Get the prefab asset associated with the target object
+         GameObject prefabAsset = UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(target);
+
+         
         StringBuilder sb = new StringBuilder();
         foreach (Component component in target.GetComponents<Component>())
         {
-            
             if (excludedComponents.Contains(component.GetType().Name)) continue;
             
             if (component is MonoBehaviour scriptInstance)
@@ -157,7 +174,6 @@ public class MagnifyingGlass : MonoBehaviour
             sb.AppendLine();
         }
         componentDataText.text = sb.ToString();
-        Debug.Log("Banana Result: " + componentDataText.text);
     }
 
     private bool IsFieldSerialized(FieldInfo field)
@@ -170,5 +186,15 @@ public class MagnifyingGlass : MonoBehaviour
     {
         objectNameText.text = "No Object Detected";
         componentDataText.text = "";
+        prefabBrowserPathText.text = "";
+        prefabHierarchyPathText.text = "";
+    }
+    private void CopyToClipboard(string text)
+    {
+        if (text != "" )
+        {
+            GUIUtility.systemCopyBuffer = text;
+            Debug.Log($"Copied to clipboard: {text}");
+        }
     }
 }

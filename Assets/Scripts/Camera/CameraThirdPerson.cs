@@ -52,7 +52,7 @@ public class CameraThirdPerson : MonoBehaviour
         Cursor.visible = false;
         
         // Show the player's body mesh
-        ToggleMeshRenderer(true);
+        // ToggleMeshRenderer(true);
 
         // Set the field of view of the camera
         Camera.main.fieldOfView = fieldOfView;

@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/test/test.unity
     guid: 4bdf61a867084954e95e597c5e38bc0a
   - enabled: 1
+    path: Assets/Scenes/TimTest/TimTest.unity
+    guid: 338c3d9b3b00b2b469b74365ad6c0c37
+  - enabled: 1
     path: Assets/CoreLevels/FloatingIsland/Scenes/FloatingIsland.unity
     guid: 504ba9832b277a54fb249dc4b4801040
   - enabled: 1
@@ -27,5 +30,6 @@ EditorBuildSettings:
     path: Assets/UI/Menu/Scenes/Menu.unity
     guid: d8a8a3a90d0928740b495bf0cc04ce14
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 851d40ae688b6b24bad92badcacc0e64, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
