@@ -42,16 +42,8 @@ public class Menu : MonoBehaviour
     public void onResumeButton()
     {
         menuCanvas.SetActive(false);
-        if (!SceneManager.GetSceneByName(Global.Manager.mainHubName).isLoaded)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-        }
-        else
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
+        Cursor.lockState = CursorLockMode.None; 
+        Cursor.visible = false;
         Time.timeScale = 1;
     }
 }
