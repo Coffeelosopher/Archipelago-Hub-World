@@ -3,6 +3,9 @@ using UnityEngine;
 using System.Collections.Generic;
 using Random = UnityEngine.Random;
 
+#pragma warning disable 
+
+
 /// <summary>
 /// Generates a floating island mesh with a grass top and rocky bottom.
 /// </summary>
@@ -43,9 +46,8 @@ public class FloatingIslandGen : MonoBehaviour
     // Cached reference to the island mesh.
     private Mesh islandMesh;
 
-    /// <summary>
-    /// Initializes the floating island generator by setting up materials and generating the island.
-    /// </summary>
+  
+    
     void Start()
     {
         // Create default materials if none assigned using a shader that supports vertex colors.
@@ -67,7 +69,6 @@ public class FloatingIslandGen : MonoBehaviour
         // (Optional) Set the GameObject’s layer.
         gameObject.layer = LayerMask.NameToLayer("Island");
 
-        GenerateIsland();
     }
 
     /// <summary>
@@ -77,7 +78,14 @@ public class FloatingIslandGen : MonoBehaviour
     {
         if (islandMesh != null)
         {
-            Destroy(islandMesh);
+            if (Application.isPlaying)
+            {
+                Destroy(islandMesh);
+            }
+            else
+            {
+                DestroyImmediate(islandMesh);
+            }
         }
 
         // Generate the island mesh with shared vertices.
@@ -86,6 +94,26 @@ public class FloatingIslandGen : MonoBehaviour
         islandMesh = ConvertToFlatShadedMesh(islandMesh);
 
         GetComponent<MeshFilter>().mesh = islandMesh;
+        
+        /*
+        Transform[] islandTops = transform.GetComponentsInChildren<Transform>(true);
+        List<Transform> islandTopList = new List<Transform>();
+
+        foreach (Transform t in islandTops)
+        {
+            if (t.name == "IslandTop")
+            {
+                islandTopList.Add(t);
+                t.tag = "Island";
+                t.gameObject.layer = LayerMask.NameToLayer("Island");
+            }
+        }
+
+        if (islandTopList.Count > 1)
+        {
+            DestroyImmediate(islandTopList[1].gameObject);
+        }
+        */
 
         // Update (or add) a MeshCollider.
         MeshCollider meshCollider = GetComponent<MeshCollider>();
@@ -104,13 +132,16 @@ public class FloatingIslandGen : MonoBehaviour
             Transform existingTop = transform.Find("IslandTop");
             if (existingTop != null)
             {
-                Destroy(existingTop.gameObject);
+                DestroyImmediate(existingTop.gameObject);
             }
             // Instantiate the island top prefab as a child.
             GameObject islandTopInstance = Instantiate(islandTopPrefab, transform);
             islandTopInstance.name = "IslandTop";
             // Place it just above the grass top (at y = 0) to avoid z-fighting.
-            islandTopInstance.transform.localPosition = new Vector3(-2.5f, 5.0f, 0.0f);
+            Vector3 newPosition = islandTopInstance.transform.localPosition;
+            newPosition.x = -2.5f;
+            newPosition.z = 0;
+            islandTopInstance.transform.localPosition = newPosition;
       
             // Calculate the desired width (diameter) based on grassRadius.
             float desiredWidth = grassRadius * 2.1f;

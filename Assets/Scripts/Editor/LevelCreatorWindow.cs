@@ -5,7 +5,7 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using PlasticGui;
+using Global;
 
 /// <summary>
 /// LevelCreatorWindow is an EditorWindow that allows users to create new game levels
@@ -137,7 +137,8 @@ public class LevelCreatorWindow : EditorWindow
         EditorSceneManager.SaveOpenScenes();
 
         // Load the SampleScene
-        EditorSceneManager.OpenScene(Global.Manager.mainHubPath);
+        EditorSceneManager.OpenScene(Manager.mainHubPath, OpenSceneMode.Single);
+        //EditorSceneManager.OpenScene("Assets/UI/Menu/Scenes/MenuScene", OpenSceneMode.Additive);
     }
 
     /// <summary>

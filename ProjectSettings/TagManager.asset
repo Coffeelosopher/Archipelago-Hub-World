@@ -5,6 +5,15 @@ TagManager:
   serializedVersion: 3
   tags:
   - Island
+  - Tree
+  - House
+  - Portal
+  - Bridge
+  - SnowTree
+  - AutumnTree
+  - PineTree
+  - Rock
+  - Mountain
   layers:
   - Default
   - TransparentFX
