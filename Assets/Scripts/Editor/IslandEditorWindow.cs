@@ -498,18 +498,14 @@ public class IslandPreviewWindow : EditorWindow
         // Begin a horizontal group for the island name input and create button.
         EditorGUILayout.BeginHorizontal();
 
-        // Island Name textbox.
-        islandName = EditorGUILayout.TextField("Island Name", islandName, GUILayout.Width(250));
-
-        // Only enable the create button if an island name is provided.
-        GUI.enabled = !string.IsNullOrEmpty(islandName);
-
+     
         // Button to create a new island scene.
         if (GUILayout.Button("Create new island", GUILayout.Width(150)))
         {
-            // Set the projectName based on the islandName.
-            projectName = islandName;
-
+            GameSceneSelector.OnSceneSelected = OnSceneSelectedCallback;
+            GameSceneSelector.ShowWindow();
+            
+            /*
             // Check if a scene with the same name already exists.
             if (SceneExistsInFolder(baseSavePath, projectName))
             {
@@ -522,6 +518,7 @@ public class IslandPreviewWindow : EditorWindow
                 InstantiateSceneTemplate(template);
                 UpdateIslandParameters();
             }
+            */
         }
 
         // Reset GUI.enabled.
@@ -628,6 +625,82 @@ public class IslandPreviewWindow : EditorWindow
 
         // Draw the prop library section.
         DrawPropLibrary();
+    }
+    
+    
+    
+      /// <summary>
+    /// Callback invoked by the scene selector window when a scene is selected.
+    /// </summary>
+    /// <param name="selectedScenePath">The path of the scene that was clicked.</param>
+    private void OnSceneSelectedCallback(string selectedScenePath)
+    {
+        // Get the folder where the selected scene resides.
+        string sceneDirectory = Path.GetDirectoryName(selectedScenePath);
+        // Define the target Island folder (a subfolder named "Island" inside that directory).
+        string islandFolder = Path.Combine(sceneDirectory, "Island");
+
+        // If the Island folder exists, try to find an island scene inside it.
+        if (Directory.Exists(islandFolder))
+        {
+            string[] unityFiles = Directory.GetFiles(islandFolder, "*.unity", SearchOption.TopDirectoryOnly);
+            if (unityFiles.Length > 0)
+            {
+                // Open the first found island scene.
+                EditorSceneManager.OpenScene(unityFiles[0]);
+                return;
+            }
+        }
+        else
+        {
+            // Create the Island folder if it doesn't exist.
+            Directory.CreateDirectory(islandFolder);
+            AssetDatabase.Refresh();
+        }
+
+        // Derive the new island name from the selected level scene.
+        string levelSceneName = Path.GetFileNameWithoutExtension(selectedScenePath);
+        string baseName = levelSceneName + "_Island";
+        string uniqueIslandName = GenerateUniqueIslandName(islandFolder, baseName);
+        string newScenePath = Path.Combine(islandFolder, uniqueIslandName + ".unity");
+
+        // Load the scene template asset.
+        SceneTemplateAsset template = AssetDatabase.LoadAssetAtPath<SceneTemplateAsset>(TemplatePath);
+        if (template == null)
+        {
+            Debug.LogError("Scene template is null!");
+            return;
+        }
+
+        Debug.Log($"Instantiating scene template: {template.name}, Saving to: {newScenePath}");
+
+        // Instantiate the scene template.
+        var instantiatedScene = SceneTemplateService.Instantiate(template, false, null).scene;
+        EditorSceneManager.SaveScene(instantiatedScene, newScenePath);
+        AssetDatabase.Refresh();
+        AddSceneToBuildSettings(newScenePath);
+
+        // Update island parameters as needed.
+        UpdateIslandParameters();
+    }
+
+    /// <summary>
+    /// Generates a unique island name within the specified folder.
+    /// </summary>
+    /// <param name="islandFolder">The folder in which the island scene will be saved.</param>
+    /// <returns>A unique island name.</returns>
+    private string GenerateUniqueIslandName(string islandFolder, string baseName)
+    {
+        string uniqueName = baseName;
+        int counter = 1;
+        string potentialPath = Path.Combine(islandFolder, uniqueName + ".unity");
+        while (File.Exists(potentialPath))
+        {
+            uniqueName = baseName + "_" + counter.ToString("D3");
+            potentialPath = Path.Combine(islandFolder, uniqueName + ".unity");
+            counter++;
+        }
+        return uniqueName;
     }
 
     /// <summary>
