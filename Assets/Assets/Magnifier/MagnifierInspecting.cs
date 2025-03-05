@@ -104,15 +104,6 @@ public class MagnifyingGlass : MonoBehaviour
          // Get the prefab asset associated with the target object
          GameObject prefabAsset = UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(target);
 
-         if (prefabAsset != null)
-         {
-             // Ping the prefab asset in the Project window
-             EditorGUIUtility.PingObject(prefabAsset);
-         }
-         else
-         {
-             Debug.Log("shits fucked");
-         }
          
         StringBuilder sb = new StringBuilder();
         foreach (Component component in target.GetComponents<Component>())
