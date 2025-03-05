@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -64,7 +65,11 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     void Update()
     {
-        HandleMovement();
+        AnimatorStateInfo currentState = Animator.GetCurrentAnimatorStateInfo(0);
+        if (!currentState.IsName("crashing"))
+        {
+            HandleMovement();
+        };
         HandleGravityAndJump();
         Animator.SetBool("isWalking", isMoving && !isSprinting);
         Animator.SetBool("isRunning", isMoving && isSprinting);

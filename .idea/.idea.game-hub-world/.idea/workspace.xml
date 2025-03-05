@@ -6,7 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="7605410e-8782-40b1-9317-277a43d235f1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.game-hub-world/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Player/archipelago_robot.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Player/archipelago_robot.controller" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerController.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -19,24 +18,19 @@
     <option name="RESET_MODE" value="HARD" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerController.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerController.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerController.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerController.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerController.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketCamera.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/e6aa588f9882420485fca490ded58a721dee00/d3/23dae3a3/Object.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Player/archipelago_robot.controller" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Player/archipelago_robot.controller" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Player/archipelago_robot.controller" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Player/archipelago_robot.controller" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Player/archipelago_robot.controller" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Player/archipelago_robot.controller" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Player/archipelago_robot.controller" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Dev/VStudio/TOP/game-hub-world/Assets/Scenes/MainHub/Player/archipelago_robot.controller" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/LoadMenuScene.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/PlayerFlightSwapper.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketBoots.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scenes/MainHub/Scripts/RocketCamera.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/e6aa588f9882420485fca490ded58a721dee00/d3/23dae3a3/Object.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/e6aa588f9882420485fca490ded58a721dee00/e3/1f458671/GameObject.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
@@ -146,6 +140,7 @@
       <workItem from="1740754461298" duration="308000" />
       <workItem from="1740997082821" duration="15896000" />
       <workItem from="1741075130756" duration="996000" />
+      <workItem from="1741160375066" duration="1369000" />
     </task>
     <task id="LOCAL-00001" summary="Fixed ProjectStartupHandler.cs">
       <option name="closed" value="true" />
@@ -183,7 +178,7 @@
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Fixed ProjectStartupHandler.cs" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixed ProjectStartupHandler.cs" />
+    <option name="LAST_COMMIT_MESSAGE" value="" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
