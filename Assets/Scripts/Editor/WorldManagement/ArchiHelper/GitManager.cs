@@ -10,7 +10,7 @@ using Unity.Plastic.Newtonsoft.Json;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
-    public class GitManager : MonoBehaviour
+    public class GitManager
     {
         private static string _appDataPath = AppDataManager.AppDataPath;
         public static string txtOutputPath = Path.Combine(_appDataPath, "gitmanager", "onlineRepo.txt");
@@ -37,7 +37,7 @@ using Debug = UnityEngine.Debug;
         public static void getOnlineWorlds()
         {
             RunGitCommand("ls-tree -r origin/dev-ArchiHelper --name-only Assets/UserContent/",
-                () => Debug.Log("Getting online worlds"), true);
+                null, true);
 
             var lines = File.ReadAllLines(txtOutputPath);
             var regex = new Regex(@"^Assets/UserContent/(?<username>[^/]+)/(?<world>[^/]+)/", RegexOptions.Compiled);

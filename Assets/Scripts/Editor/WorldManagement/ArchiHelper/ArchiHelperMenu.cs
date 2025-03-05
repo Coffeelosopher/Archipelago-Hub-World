@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Unity.VisualScripting;
 
 public class ArchiHelperMenu : EditorWindow
     {
@@ -42,7 +41,7 @@ public class ArchiHelperMenu : EditorWindow
         private bool usingSparse = false;
 
         //0 = empty, 1 = My Worlds, 2 = Create World, 3 = Download Worlds, 4 = Sync/Publish Worlds
-        private int gCurrentPageIndex = int.Parse(AppDataManager.ConfigReader("selectedPage") == "" ? "0" : AppDataManager.ConfigReader("selectedPage") ?? "1");
+        private int gCurrentPageIndex;
         private VisualElement gPageContainer;
 
         public void CreateGUI()
@@ -60,6 +59,9 @@ public class ArchiHelperMenu : EditorWindow
             GitManager.InitAppdata();
 
             CheckSparse();
+            
+            gCurrentPageIndex = int.Parse(AppDataManager.ConfigReader("selectedPage"));
+
 
             CreateUserBanner(root);
 
@@ -252,7 +254,7 @@ public class ArchiHelperMenu : EditorWindow
             GitManager.getOnlineWorlds();
             AppDataManager.WriteLocalWorldsToJson();
 
-            if (!usingSparse && gCurrentPageIndex >= 2)
+            if (!usingSparse && gCurrentPageIndex >= 3)
             {
                 gCurrentPageIndex = 1;
             }
