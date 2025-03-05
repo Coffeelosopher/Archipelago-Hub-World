@@ -9,7 +9,7 @@
  
         public class CreateWorldProcess : MonoBehaviour
         {
-            private readonly string baseSavePath = $"Assets/UserContent/{AppDataManager.GetUsername()}";
+            private readonly string baseSavePath = $"Assets/UserContent/{AppDataManager.ConfigReader("username")}";
 
 
             /// <summary>

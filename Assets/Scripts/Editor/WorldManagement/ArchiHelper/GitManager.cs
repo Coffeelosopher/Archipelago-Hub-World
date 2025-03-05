@@ -12,7 +12,7 @@ using Debug = UnityEngine.Debug;
 
     public class GitManager : MonoBehaviour
     {
-        private static string _appDataPath = AppDataManager.appDataPath;
+        private static string _appDataPath = AppDataManager.AppDataPath;
         public static string txtOutputPath = Path.Combine(_appDataPath, "gitmanager", "onlineRepo.txt");
 
         public static string jsonOnlineRepoPath = Path.Combine(_appDataPath, "gitmanager", "onlineRepoSorted.json");
@@ -23,6 +23,7 @@ using Debug = UnityEngine.Debug;
             //sleep 3s
             await Task.Delay(3000);
         }
+        
 
         public static void getOnlineWorlds()
         {
@@ -62,6 +63,8 @@ using Debug = UnityEngine.Debug;
             var json = JsonConvert.SerializeObject(result, Formatting.Indented);
             File.WriteAllText(jsonOnlineRepoPath, json);
         }
+        
+        
 
         private static string DecodeGitOctalEscapes(string input)
         {

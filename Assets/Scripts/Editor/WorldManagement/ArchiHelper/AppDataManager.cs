@@ -2,53 +2,32 @@
 using System.IO;
 using UnityEditor;
 using UnityEngine;
-using System.Collections.Generic;
 using System.Linq;
-
-
-    
+using Unity.Plastic.Newtonsoft.Json;
 
 public class AppDataManager : MonoBehaviour
 {
-    public static string appDataPath = System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "Archipelago");
-    private static string _configPath = System.IO.Path.Combine(appDataPath, "settings", "config.json");
-    public static string jsonAssetDatabasePath = System.IO.Path.Combine(appDataPath, "gitmanager", "localRepo.json");
-
+    public  static readonly string AppDataPath = System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "Archipelago");
+    private static string _configPath = System.IO.Path.Combine(AppDataPath, "settings", "config.json");
+    private static readonly string _jsonAssetDatabasePath = System.IO.Path.Combine(AppDataPath, "gitmanager", "localRepo.json");
     
-    public static string GetUsername()
+    public static string ConfigReader(string option)
     {
-        CheckLoginFile();
-        
-        // Read and parse the JSON file for the username
-        string jsonContent = System.IO.File.ReadAllText(_configPath);
-        string username = "";
+        CheckConfigFile();
+        string jsonContent = File.ReadAllText(_configPath);
         try
         {
-            var json = JsonUtility.FromJson<ConfigData>(jsonContent);
-            return json.username;
-        }
-        catch
-        {
-            Debug.Log("Failed to parse login.json.");
+            var json = JsonConvert.DeserializeObject<Dictionary<string, string>>(jsonContent);
+            if (json != null && json.TryGetValue(option, out string value))
+                return value;
+
+            Debug.LogWarning($"Unsupported configuration option: {option}");
             return "";
         }
-    }
-    
-    public static int GetCurrentPage()
-    {
-        CheckLoginFile();
-        
-        // Read and parse the JSON file for the username
-        string jsonContent = System.IO.File.ReadAllText(_configPath);
-        try
+        catch (System.Exception ex)
         {
-            var json = JsonUtility.FromJson<ConfigData>(jsonContent);
-            return int.Parse(json.selectedPage);
-        }
-        catch
-        {
-            Debug.Log("Failed to parse login.json.");
-            return 0;
+            Debug.Log("Failed to parse login.json: " + ex.Message);
+            return "";
         }
     }
 
@@ -102,7 +81,7 @@ public class AppDataManager : MonoBehaviour
             Debug.Log("Failed to process configuration file.");
         }
     }    
-    private static void CheckLoginFile()
+    private static void CheckConfigFile()
     {
         if (!System.IO.File.Exists(_configPath))
         {
@@ -113,7 +92,7 @@ public class AppDataManager : MonoBehaviour
     }
     
     
-    public static void WriteLocalWorldstoJSON()
+    public static void WriteLocalWorldsToJson()
     {
         string[] userFolders = AssetDatabase.GetSubFolders("Assets/UserContent");
         List<UserData> usersList = new List<UserData>();
@@ -138,7 +117,7 @@ public class AppDataManager : MonoBehaviour
         // In den Wrapper packen, um JsonUtility zu nutzen
         UsersWrapper wrapper = new UsersWrapper { Users = usersList.ToArray() };
         string json = JsonUtility.ToJson(wrapper, true);
-        File.WriteAllText(jsonAssetDatabasePath, json);
+        File.WriteAllText(_jsonAssetDatabasePath, json);
     }
 
     private List<string> GetUserWorldsFromJson(string jsonPath, string username)
@@ -171,20 +150,20 @@ public class AppDataManager : MonoBehaviour
 
     public List<string> GetMyLocalWorlds()
     {
-        List<string> localWorlds = GetUserWorldsFromJson(jsonAssetDatabasePath, GetUsername());//offline folders
+        List<string> localWorlds = GetUserWorldsFromJson(_jsonAssetDatabasePath, ConfigReader("username"));//offline folders
         return localWorlds;
     }
 
     public List<string>  GetMyOnlineWorlds()
     {
-        List<string>  onlineWorlds = GetUserWorldsFromJson(GitManager.jsonOnlineRepoPath, GetUsername()); //git json (online repo)
-        List<string>  localWorlds = GetUserWorldsFromJson(jsonAssetDatabasePath, GetUsername());
+        List<string>  onlineWorlds = GetUserWorldsFromJson(GitManager.jsonOnlineRepoPath, ConfigReader("username")); //git json (online repo)
+        List<string>  localWorlds = GetUserWorldsFromJson(_jsonAssetDatabasePath, ConfigReader("username"));
         return onlineWorlds.Except(localWorlds).ToList();
     }
     
     public List<string>  GetALLMyOnlineWorlds()
     {
-        List<string> onlineWorlds = GetUserWorldsFromJson(GitManager.jsonOnlineRepoPath, GetUsername()); //git json (online repo)
+        List<string> onlineWorlds = GetUserWorldsFromJson(GitManager.jsonOnlineRepoPath, ConfigReader("username")); //git json (online repo)
         return onlineWorlds;
     }
     

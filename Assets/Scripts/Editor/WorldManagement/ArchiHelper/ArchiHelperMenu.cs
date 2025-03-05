@@ -3,10 +3,12 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor.SceneTemplate;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Unity.VisualScripting;
 
-    public class ArchiHelperMenu : EditorWindow
+public class ArchiHelperMenu : EditorWindow
     {
         /// <summary>
         /// Menu has multiple Pages:
@@ -37,9 +39,10 @@ using System.Threading.Tasks;
         internal List<SceneTemplateAsset> sceneTemplates;
         private VisualElement gRoot;
         private string projectName = string.Empty;
+        private bool usingSparse = false;
 
         //0 = empty, 1 = My Worlds, 2 = Create World, 3 = Download Worlds, 4 = Sync/Publish Worlds
-        private int gCurrentPageIndex = AppDataManager.GetCurrentPage();
+        private int gCurrentPageIndex = int.Parse(AppDataManager.ConfigReader("selectedPage"));
         private VisualElement gPageContainer;
 
         public void CreateGUI()
@@ -54,6 +57,8 @@ using System.Threading.Tasks;
                 root.styleSheets.Add(styleSheet);
             }
 
+            CheckSparse();
+
             CreateUserBanner(root);
 
             gPageContainer = new VisualElement();
@@ -66,6 +71,11 @@ using System.Threading.Tasks;
             RefreshPage();
 
 
+        }
+        
+        private void CheckSparse()
+        {
+            usingSparse = File.Exists(".git/info/sparse-checkout");
         }
 
 
@@ -80,7 +90,7 @@ using System.Threading.Tasks;
             var loginButton = new Button();
             var userInfoBox = root.Q<VisualElement>(name: "userInfoBox");
 
-            if (string.IsNullOrEmpty(AppDataManager.GetUsername()))
+            if (string.IsNullOrEmpty(AppDataManager.ConfigReader("username")))
             {
                 userLabel = new Label("Hello");
 
@@ -107,7 +117,7 @@ using System.Threading.Tasks;
             }
             else
             {
-                userLabel = new Label("Hello " + AppDataManager.GetUsername() + "!");
+                userLabel = new Label("Hello " + AppDataManager.ConfigReader("username") + "!");
                 loginButton.text = "Logout";
                 loginButton.clicked += () =>
                 {
@@ -173,6 +183,11 @@ using System.Threading.Tasks;
 
             menubar1.AddToClassList("submenu");
             menubar2.AddToClassList("submenu");
+            if (!usingSparse)
+            {
+                menubar2.style.display = DisplayStyle.None;
+            }
+            
 
             menu.Add(menubar1);
             menu.Add(menubar2);
@@ -233,7 +248,13 @@ using System.Threading.Tasks;
         {
             gPageContainer.Clear();
             GitManager.getOnlineWorlds();
-            AppDataManager.WriteLocalWorldstoJSON();
+            AppDataManager.WriteLocalWorldsToJson();
+
+            if (!usingSparse && gCurrentPageIndex >= 2)
+            {
+                gCurrentPageIndex = 1;
+            }
+            
             switch (gCurrentPageIndex)
             {
                 case 1:
@@ -350,7 +371,7 @@ using System.Threading.Tasks;
         private void DownloadMyWorld(string worldName)
         {
             var gitM = new GitManager();
-            gitM.DownloadWorld(AppDataManager.GetUsername(), worldName);
+            gitM.DownloadWorld(AppDataManager.ConfigReader("username"), worldName);
             ReloadArchiHelper(gRoot);
 
             AssetDatabase.Refresh();
@@ -444,7 +465,7 @@ using System.Threading.Tasks;
             var appDataM = new AppDataManager();
             List<string> usernames = appDataM.GetAllUsernames();
 
-            foreach (string username in usernames.Except(new List<string> { AppDataManager.GetUsername() }))            {
+            foreach (string username in usernames.Except(new List<string> { AppDataManager.ConfigReader("username") }))            {
                 var userEntryContainer = new VisualElement();
                 userEntryContainer.AddToClassList("userEntryContainer");
 
@@ -637,22 +658,22 @@ using System.Threading.Tasks;
         private void updateWorld(string worldname)
         {
             var GitM = new GitManager();
-            GitM.UploadUpdateWorld(AppDataManager.GetUsername(), worldname);
+            GitM.UploadUpdateWorld(AppDataManager.ConfigReader("username"), worldname);
             ReloadArchiHelper(gRoot);
         }
 
         private void publishNewWorld(string worldname)
         {
             var GitM = new GitManager();
-            GitM.UploadUpdateWorld(AppDataManager.GetUsername(), worldname);
+            GitM.UploadUpdateWorld(AppDataManager.ConfigReader("username"), worldname);
             ReloadArchiHelper(gRoot);
         }
 
         private void DeleteWorld(string worldname)
         {
             var gitM = new GitManager();
-            gitM.DeleteWorld(AppDataManager.GetUsername(), worldname);
-            string path = $"Assets/UserContent/{AppDataManager.GetUsername()}/{worldname}";
+            gitM.DeleteWorld(AppDataManager.ConfigReader("username"), worldname);
+            string path = $"Assets/UserContent/{AppDataManager.ConfigReader("username")}/{worldname}";
             AssetDatabase.DeleteAsset(path);
             AssetDatabase.Refresh();
 
