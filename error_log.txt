@@ -1,0 +1,117 @@
+[ERROR] The following paths and/or pathspecs matched paths that exist
+[ERROR] outside of your sparse-checkout definition, so will not be
+[ERROR] updated in the index:
+[ERROR] tim/TimTest/game.bundle
+[ERROR] hint: If you intend to update such entries, try one of the following:
+[ERROR] hint: * Use the --sparse option.
+[ERROR] hint: * Disable or modify the sparsity rules.
+[ERROR] hint: Disable this message with "git config advice.updateSparsePath false"
+[ERROR] remote: You are not allowed to upload code.
+[ERROR] fatal: unable to access 'https://gitlab.rlp.net/top/25s/hub-world/communitycontent.git/': The requested URL returned error: 403
+[ERROR] The following paths and/or pathspecs matched paths that exist
+[ERROR] outside of your sparse-checkout definition, so will not be
+[ERROR] updated in the index:
+[ERROR] tim/Test22/game.bundle
+[ERROR] hint: If you intend to update such entries, try one of the following:
+[ERROR] hint: * Use the --sparse option.
+[ERROR] hint: * Disable or modify the sparsity rules.
+[ERROR] hint: Disable this message with "git config advice.updateSparsePath false"
+[ERROR] warning: missing OAuth configuration for gitlab.rlp.net - see https://aka.ms/gcm/gitlab for more information
+[ERROR] fatal: User cancelled dialog.
+[ERROR] warning: missing OAuth configuration for gitlab.rlp.net - see https://aka.ms/gcm/gitlab for more information
+[ERROR] fatal: User cancelled dialog.
+[ERROR] bash: line 1: /dev/tty: No such device or address
+[ERROR] error: failed to execute prompt script (exit code 1)
+[ERROR] fatal: could not read Password for 'https://tim@gitlab.rlp.net': No such file or directory
+[ERROR] The following paths and/or pathspecs matched paths that exist
+[ERROR] outside of your sparse-checkout definition, so will not be
+[ERROR] updated in the index:
+[ERROR] inf4102/Test22/game.bundle
+[ERROR] hint: If you intend to update such entries, try one of the following:
+[ERROR] hint: * Use the --sparse option.
+[ERROR] hint: * Disable or modify the sparsity rules.
+[ERROR] hint: Disable this message with "git config advice.updateSparsePath false"
+[ERROR] warning: missing OAuth configuration for gitlab.rlp.net - see https://aka.ms/gcm/gitlab for more information
+[ERROR] fatal: User cancelled dialog.
+[ERROR] warning: missing OAuth configuration for gitlab.rlp.net - see https://aka.ms/gcm/gitlab for more information
+[ERROR] fatal: User cancelled dialog.
+[ERROR] bash: line 1: /dev/tty: No such device or address
+[ERROR] error: failed to execute prompt script (exit code 1)
+[ERROR] fatal: could not read Password for 'https://tim@gitlab.rlp.net': No such file or directory
+[ERROR] The following paths and/or pathspecs matched paths that exist
+[ERROR] outside of your sparse-checkout definition, so will not be
+[ERROR] updated in the index:
+[ERROR] inf4102/TimTest/game.bundle
+[ERROR] hint: If you intend to update such entries, try one of the following:
+[ERROR] hint: * Use the --sparse option.
+[ERROR] hint: * Disable or modify the sparsity rules.
+[ERROR] hint: Disable this message with "git config advice.updateSparsePath false"
+[ERROR] fatal: unable to access 'https://inf4102gitlab.rlp.net/top/25s/hub-world/communitycontent.git/': Could not resolve host: inf4102gitlab.rlp.net
+[ERROR] The following paths and/or pathspecs matched paths that exist
+[ERROR] outside of your sparse-checkout definition, so will not be
+[ERROR] updated in the index:
+[ERROR] inf4102/Heute/game.bundle
+[ERROR] hint: If you intend to update such entries, try one of the following:
+[ERROR] hint: * Use the --sparse option.
+[ERROR] hint: * Disable or modify the sparsity rules.
+[ERROR] hint: Disable this message with "git config advice.updateSparsePath false"
+[ERROR] fatal: unable to access 'https://inf4102gitlab.rlp.net/top/25s/hub-world/communitycontent.git/': Could not resolve host: inf4102gitlab.rlp.net
+[ERROR] The following paths and/or pathspecs matched paths that exist
+[ERROR] outside of your sparse-checkout definition, so will not be
+[ERROR] updated in the index:
+[ERROR] inf4102/TimTest/game.bundle
+[ERROR] hint: If you intend to update such entries, try one of the following:
+[ERROR] hint: * Use the --sparse option.
+[ERROR] hint: * Disable or modify the sparsity rules.
+[ERROR] hint: Disable this message with "git config advice.updateSparsePath false"
+[ERROR] Everything up-to-date
+[ERROR] The following paths and/or pathspecs matched paths that exist
+[ERROR] outside of your sparse-checkout definition, so will not be
+[ERROR] updated in the index:
+[ERROR] inf4102/Heute/game.bundle
+[ERROR] hint: If you intend to update such entries, try one of the following:
+[ERROR] hint: * Use the --sparse option.
+[ERROR] hint: * Disable or modify the sparsity rules.
+[ERROR] hint: Disable this message with "git config advice.updateSparsePath false"
+[ERROR] Everything up-to-date
+[ERROR] The following paths and/or pathspecs matched paths that exist
+[ERROR] outside of your sparse-checkout definition, so will not be
+[ERROR] updated in the index:
+[ERROR] inf4102/TimTest/game.bundle
+[ERROR] hint: If you intend to update such entries, try one of the following:
+[ERROR] hint: * Use the --sparse option.
+[ERROR] hint: * Disable or modify the sparsity rules.
+[ERROR] hint: Disable this message with "git config advice.updateSparsePath false"
+[ERROR] Everything up-to-date
+[ERROR] The following paths and/or pathspecs matched paths that exist
+[ERROR] outside of your sparse-checkout definition, so will not be
+[ERROR] updated in the index:
+[ERROR] inf4102/TimTest/game.bundle
+[ERROR] hint: If you intend to update such entries, try one of the following:
+[ERROR] hint: * Use the --sparse option.
+[ERROR] hint: * Disable or modify the sparsity rules.
+[ERROR] hint: Disable this message with "git config advice.updateSparsePath false"
+[ERROR] Everything up-to-date
+[ERROR] The following paths and/or pathspecs matched paths that exist
+[ERROR] outside of your sparse-checkout definition, so will not be
+[ERROR] updated in the index:
+[ERROR] inf4102/Test22/game.bundle
+[ERROR] hint: If you intend to update such entries, try one of the following:
+[ERROR] hint: * Use the --sparse option.
+[ERROR] hint: * Disable or modify the sparsity rules.
+[ERROR] hint: Disable this message with "git config advice.updateSparsePath false"
+[ERROR] Everything up-to-date
+[ERROR] The following paths and/or pathspecs matched paths that exist
+[ERROR] outside of your sparse-checkout definition, so will not be
+[ERROR] updated in the index:
+[ERROR] inf4102/Heute/game.bundle
+[ERROR] hint: If you intend to update such entries, try one of the following:
+[ERROR] hint: * Use the --sparse option.
+[ERROR] hint: * Disable or modify the sparsity rules.
+[ERROR] hint: Disable this message with "git config advice.updateSparsePath false"
+[ERROR] To https://gitlab.rlp.net/top/25s/hub-world/communitycontent.git
+[ERROR]    651cbe6..ec07e9c  main -> main
+[ERROR] To https://gitlab.rlp.net/top/25s/hub-world/communitycontent.git
+[ERROR]    ec07e9c..2d6d650  main -> main
+[ERROR] To https://gitlab.rlp.net/top/25s/hub-world/communitycontent.git
+[ERROR]    2d6d650..b1c7346  main -> main
