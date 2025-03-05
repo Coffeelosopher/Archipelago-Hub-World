@@ -42,7 +42,7 @@ public class ArchiHelperMenu : EditorWindow
         private bool usingSparse = false;
 
         //0 = empty, 1 = My Worlds, 2 = Create World, 3 = Download Worlds, 4 = Sync/Publish Worlds
-        private int gCurrentPageIndex = int.Parse(AppDataManager.ConfigReader("selectedPage"));
+        private int gCurrentPageIndex = int.Parse(AppDataManager.ConfigReader("selectedPage") == "" ? "0" : AppDataManager.ConfigReader("selectedPage") ?? "1");
         private VisualElement gPageContainer;
 
         public void CreateGUI()
@@ -56,6 +56,8 @@ public class ArchiHelperMenu : EditorWindow
             {
                 root.styleSheets.Add(styleSheet);
             }
+
+            GitManager.InitAppdata();
 
             CheckSparse();
 

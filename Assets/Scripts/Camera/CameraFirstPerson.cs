@@ -56,7 +56,7 @@ public class CameraFirstPerson : MonoBehaviour
         Camera.main.fieldOfView = fieldOfView;
         
         // Hide the player's body mesh if not needed in first-person view
-        ToggleMeshRenderer(false);
+        // ToggleMeshRenderer(false);
         
         // Get the player controller component
         playerController = player.GetComponent<PlayerController>();
@@ -154,7 +154,7 @@ public class CameraFirstPerson : MonoBehaviour
         initializeRotation();
 
         // Hide the player's mesh if needed
-        ToggleMeshRenderer(false);
+        // ToggleMeshRenderer(false);
     }
 
     /// <summary>
