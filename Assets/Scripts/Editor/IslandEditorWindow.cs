@@ -8,18 +8,42 @@ using UnityEditor.SceneTemplate;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
+/// <summary>
+/// A simple grouping of a material's name and its assigned color.
+/// </summary>
 [System.Serializable]
 public class MaterialColorGroup
 {
+    /// <summary>
+    /// The name of the material.
+    /// </summary>
     public string materialName;
+    
+    /// <summary>
+    /// The color associated with the material.
+    /// </summary>
     public Color color;
 }
 
+/// <summary>
+/// Holds a tag and a list of materials (with colors) associated with that tag.
+/// </summary>
 [System.Serializable]
 public class TaggedMaterialData
 {
+    /// <summary>
+    /// The tag associated with the materials.
+    /// </summary>
     public string tag;
+    
+    /// <summary>
+    /// List of materials and their colors for this tag.
+    /// </summary>
     public List<MaterialColorGroup> materials = new List<MaterialColorGroup>();
+    
+    /// <summary>
+    /// Determines if the materials for this tag should be shown in the GUI.
+    /// </summary>
     public bool showMaterials = true;
 }
 
@@ -28,7 +52,12 @@ public class TaggedMaterialData
 /// </summary>
 public class IslandPreviewWindow : EditorWindow
 {
+    /// <summary>
+    /// Reference to the current floating island generator instance.
+    /// </summary>
     public FloatingIslandGen currentIsland;
+
+    // Island generation parameters.
     private int grassSegments = 35;
     private float grassRadius = 55f;
     private float islandDepth = 60f;
@@ -37,18 +66,38 @@ public class IslandPreviewWindow : EditorWindow
     private float noiseAmplitude = 26f;
     private float verticalNoiseAmplitude = 5f;
     
-    // Store custom colors: tag -> (materialName -> color)
+    /// <summary>
+    /// Custom material colors per tag. Each tag maps to a dictionary mapping material names to colors.
+    /// </summary>
     private Dictionary<string, Dictionary<string, Color>> customMaterialColors =
         new Dictionary<string, Dictionary<string, Color>>(StringComparer.OrdinalIgnoreCase);
 
-    
-    // Add a field at the class level to store foldout states (keys are stored in lower-case)
+    /// <summary>
+    /// Persistent foldout state for each tag in lower-case.
+    /// </summary>
     private Dictionary<string, bool> foldoutStates = new Dictionary<string, bool>();
+
+    /// <summary>
+    /// Name of the island (used for scene naming and folder creation).
+    /// </summary>
     private string islandName = "";
 
+    /// <summary>
+    /// Base path where new island scenes are saved.
+    /// </summary>
     private const string baseSavePath = "Assets/IslandEditor/Islands";
+
+    /// <summary>
+    /// Path to the scene template asset.
+    /// </summary>
     private string TemplatePath = "Assets/IslandEditor/Template/CoreIslandEditorSceneTemplate.scenetemplate";
+
+    /// <summary>
+    /// Cached project name used for scene naming.
+    /// </summary>
     private static string projectName = string.Empty;
+
+    #region Island Top Settings
 
     [Header("Island Top Settings")]
     [SerializeField]
@@ -56,34 +105,55 @@ public class IslandPreviewWindow : EditorWindow
     private List<GameObject> islandTopPrefabs = new List<GameObject>();
     private int selectedIslandTopIndex = 0;
 
+    #endregion
+
+    #region Prop Settings
+
     [Header("Prop Settings")]
     [SerializeField]
     private string propsFolderPath = "Assets/IslandEditor/Props";
+    private List<GameObject> propPrefabs = new List<GameObject>();
+    private Vector2 propsScrollPos;
+    private const int GRID_CELL_SIZE = 80;
+
+    #endregion
+
+    #region Tag Color Settings
 
     [Header("Tag Color Settings")]
     [SerializeField]
     private Dictionary<string, Color> tagColors = new Dictionary<string, Color>();
     private Vector2 tagColorsScrollPos;
     private List<string> customTags = new List<string>();
+
+    /// <summary>
+    /// A list of default Unity tags to ignore when collecting custom tags.
+    /// </summary>
     private List<string> defaultUnityTags = new List<string> 
     { 
         "Untagged", "Respawn", "Finish", "EditorOnly", "MainCamera",
         "Player", "GameController", "Water", "UI", "PostProcessing",
         "Island"
     };
-    
+
+    #endregion
+
+    #region Material Colors
+
     [Header("Material Colors")]
     [SerializeField]
     private List<TaggedMaterialData> taggedMaterials = new List<TaggedMaterialData>();
     private Vector2 materialScrollPos;
     
+    /// <summary>
+    /// The color applied to the island top. Default is white.
+    /// </summary>
     [SerializeField]
-    private Color islandTopColor = Color.white; // Default color
+    private Color islandTopColor = Color.white; 
 
+    #endregion
 
-    private List<GameObject> propPrefabs = new List<GameObject>();
-    private Vector2 propsScrollPos;
-    private const int GRID_CELL_SIZE = 80;
+    #region Initialization
 
     /// <summary>
     /// Initializes the IslandPreviewWindow by subscribing to the play mode state change event.
@@ -95,7 +165,7 @@ public class IslandPreviewWindow : EditorWindow
     }
 
     /// <summary>
-    /// Shows the Island Preview window in the Unity Editor.
+    /// Opens the Island Preview window from the Tools menu.
     /// </summary>
     [MenuItem("Tools/Island Preview")]
     public static void ShowWindow()
@@ -104,6 +174,10 @@ public class IslandPreviewWindow : EditorWindow
         window.minSize = new Vector2(300, 300);
         window.Show();
     }
+
+    /// <summary>
+    /// Called when the window is enabled. Loads prefabs and restores settings.
+    /// </summary>
     private void OnEnable()
     {
         LoadIslandTopPrefabs();
@@ -113,6 +187,9 @@ public class IslandPreviewWindow : EditorWindow
         Debug.Log("OnEnable: Loaded selectedIslandTopIndex = " + selectedIslandTopIndex);
     }
 
+    /// <summary>
+    /// Called when the window is disabled. Saves settings and clears the island reference.
+    /// </summary>
     private void OnDisable()
     {
         currentIsland = null;
@@ -121,7 +198,7 @@ public class IslandPreviewWindow : EditorWindow
     }
 
     /// <summary>
-    /// Handles play mode state changes to reset the island reference when returning to edit mode.
+    /// Handles play mode state changes to reset or save settings when entering or exiting play mode.
     /// </summary>
     /// <param name="state">The new play mode state.</param>
     private static void OnPlayModeStateChanged(PlayModeStateChange state)
@@ -140,79 +217,91 @@ public class IslandPreviewWindow : EditorWindow
         }
     }
 
+    #endregion
+
+    #region Tag and Material Management
+
     /// <summary>
-    /// 
+    /// Refreshes the list of custom tags and associated material data found in the active scene.
     /// </summary>
-private void RefreshCustomTags()
-{
-    taggedMaterials.Clear();
-    List<GameObject> allGameObjects = new List<GameObject>();
-    foreach (GameObject root in UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().GetRootGameObjects())
+    private void RefreshCustomTags()
     {
-        GetChildrenRecursive(root, allGameObjects);
-    }
+        taggedMaterials.Clear();
+        List<GameObject> allGameObjects = new List<GameObject>();
 
-    // Collect tags (excluding default ones)
-    HashSet<string> sceneTags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-    foreach (GameObject go in allGameObjects)
-    {
-        if (go == null || !go.scene.IsValid() || !go.scene.isLoaded)
-            continue;
-        if (defaultUnityTags.Exists(d => d.Equals(go.tag, StringComparison.OrdinalIgnoreCase)))
-            continue;
-        sceneTags.Add(go.tag);
-    }
-
-    // Build tagged material data for each tag found
-    foreach (var tag in sceneTags)
-    {
-        var objectsWithTag = allGameObjects.FindAll(go =>
-            go != null && go.scene.IsValid() && go.scene.isLoaded &&
-            string.Equals(go.tag, tag, StringComparison.OrdinalIgnoreCase)
-        );
-
-        if (objectsWithTag.Count == 0)
-            continue;
-
-        var materialData = new TaggedMaterialData { tag = tag };
-        materialData.showMaterials = foldoutStates.TryGetValue(tag.ToLower(), out bool state) ? state : true;
-
-        var uniqueMaterials = new Dictionary<string, MaterialColorGroup>(StringComparer.OrdinalIgnoreCase);
-        foreach (var obj in objectsWithTag)
+        // Get all root objects from the active scene.
+        foreach (GameObject root in UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().GetRootGameObjects())
         {
-            var renderers = obj.GetComponentsInChildren<Renderer>(true);
-            foreach (var renderer in renderers)
+            GetChildrenRecursive(root, allGameObjects);
+        }
+
+        // Collect custom tags, excluding default Unity tags.
+        HashSet<string> sceneTags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (GameObject go in allGameObjects)
+        {
+            if (go == null || !go.scene.IsValid() || !go.scene.isLoaded)
+                continue;
+            if (defaultUnityTags.Exists(d => d.Equals(go.tag, StringComparison.OrdinalIgnoreCase)))
+                continue;
+            sceneTags.Add(go.tag);
+        }
+
+        // For each found tag, collect material data.
+        foreach (var tag in sceneTags)
+        {
+            var objectsWithTag = allGameObjects.FindAll(go =>
+                go != null && go.scene.IsValid() && go.scene.isLoaded &&
+                string.Equals(go.tag, tag, StringComparison.OrdinalIgnoreCase)
+            );
+
+            if (objectsWithTag.Count == 0)
+                continue;
+
+            var materialData = new TaggedMaterialData { tag = tag };
+            // Retrieve saved foldout state if available.
+            materialData.showMaterials = foldoutStates.TryGetValue(tag.ToLower(), out bool state) ? state : true;
+
+            var uniqueMaterials = new Dictionary<string, MaterialColorGroup>(StringComparer.OrdinalIgnoreCase);
+            foreach (var obj in objectsWithTag)
             {
-                foreach (var mat in renderer.sharedMaterials)
+                var renderers = obj.GetComponentsInChildren<Renderer>(true);
+                foreach (var renderer in renderers)
                 {
-                    if (mat == null)
-                        continue;
-                    string matName = mat.name.Replace(" (Instance)", "");
-                    // Check if a custom color was already set
-                    Color color = mat.color;
-                    if (customMaterialColors.ContainsKey(tag) && customMaterialColors[tag].ContainsKey(matName))
+                    foreach (var mat in renderer.sharedMaterials)
                     {
-                        color = customMaterialColors[tag][matName];
-                    }
-                    if (!uniqueMaterials.ContainsKey(matName))
-                    {
-                        uniqueMaterials[matName] = new MaterialColorGroup
+                        if (mat == null)
+                            continue;
+                        string matName = mat.name.Replace(" (Instance)", "");
+                        // Retrieve any custom color if it was already set.
+                        Color color = mat.color;
+                        if (customMaterialColors.ContainsKey(tag) && customMaterialColors[tag].ContainsKey(matName))
                         {
-                            materialName = matName,
-                            color = color
-                        };
+                            color = customMaterialColors[tag][matName];
+                        }
+                        if (!uniqueMaterials.ContainsKey(matName))
+                        {
+                            uniqueMaterials[matName] = new MaterialColorGroup
+                            {
+                                materialName = matName,
+                                color = color
+                            };
+                        }
                     }
                 }
             }
-        }
-        if (uniqueMaterials.Count > 0)
-        {
-            materialData.materials.AddRange(uniqueMaterials.Values);
-            taggedMaterials.Add(materialData);
+            if (uniqueMaterials.Count > 0)
+            {
+                materialData.materials.AddRange(uniqueMaterials.Values);
+                taggedMaterials.Add(materialData);
+            }
         }
     }
-}
 
+    /// <summary>
+    /// Recursively collects all children of a GameObject.
+    /// </summary>
+    /// <param name="obj">The GameObject to traverse.</param>
+    /// <param name="list">The list to add child objects to.</param>
     private void GetChildrenRecursive(GameObject obj, List<GameObject> list)
     {
         list.Add(obj);
@@ -222,7 +311,9 @@ private void RefreshCustomTags()
         }
     }
 
-// Add this method to apply material colors
+    /// <summary>
+    /// Applies the custom material colors to all objects in the scene based on their tags.
+    /// </summary>
     private void ApplyMaterialColors()
     {
         foreach (var tagData in taggedMaterials)
@@ -240,9 +331,9 @@ private void RefreshCustomTags()
                             continue;
 
                         string cleanName = mats[i].name.Replace(" (Instance)", "");
-                        // Look up the desired color from our taggedMaterials (or fallback to the material's color)
+                        // Look up the desired color; fallback to the material's own color if not found.
                         Color desiredColor = tagData.materials.Find(m => m.materialName == cleanName)?.color ?? mats[i].color;
-                        // Only update if the colors differ
+                        // Only update if the color is different.
                         if (mats[i].color != desiredColor)
                         {
                             Material newMat = new Material(mats[i]);
@@ -256,10 +347,12 @@ private void RefreshCustomTags()
         }
     }
 
+    #endregion
 
+    #region Island Management
 
     /// <summary>
-    /// Resets the current island reference and attempts to find the island in the scene.
+    /// Resets the current island reference and attempts to locate the island in the scene.
     /// </summary>
     private void ResetIslandReference()
     {
@@ -273,7 +366,7 @@ private void RefreshCustomTags()
     }
 
     /// <summary>
-    /// Finds the island object in the current scene.
+    /// Searches for a FloatingIslandGen instance in the scene.
     /// </summary>
     private void FindIslandInScene()
     {
@@ -294,10 +387,11 @@ private void RefreshCustomTags()
     }
 
     /// <summary>
-    /// Updates the parameters of the current island.
+    /// Updates island parameters and regenerates the island. Also updates island top prefab and applies colors.
     /// </summary>
     private void UpdateIslandParameters()
     {
+        // If the island reference is missing or destroyed, attempt to find it again.
         if (currentIsland == null || currentIsland.Equals(null))
         {
             FindIslandInScene();
@@ -318,6 +412,7 @@ private void RefreshCustomTags()
             return;
         }
 
+        // Update island generation parameters.
         currentIsland.grassSegments = grassSegments;
         currentIsland.grassRadius = grassRadius;
         currentIsland.islandDepth = islandDepth;
@@ -326,8 +421,10 @@ private void RefreshCustomTags()
         currentIsland.noiseAmplitude = noiseAmplitude;
         currentIsland.verticalNoiseAmplitude = verticalNoiseAmplitude;
 
+        // Generate the island.
         currentIsland.GenerateIsland();
 
+        // Find and manage island top objects.
         Transform[] islandTops = currentIsland.GetComponentsInChildren<Transform>(true);
         List<Transform> topList = new List<Transform>();
 
@@ -339,6 +436,7 @@ private void RefreshCustomTags()
             }
         }
 
+        // Remove duplicate island top objects.
         while (topList.Count > 1)
         {
             DestroyImmediate(topList[1].gameObject);
@@ -354,20 +452,18 @@ private void RefreshCustomTags()
 
         if (islandTop != null)
         {
+            // Determine the renderer to update based on the selected island top prefab.
             Renderer renderer = islandTop.GetChild(0).GetComponent<Renderer>();
             switch (selectedIslandTopIndex)
             {
                 case 0:
-                    //Debug.Log("Selected index 0");
+                    // Use default renderer.
                     break;
                 case 1:
-                    //Debug.Log("Selected index 1");
                     renderer = islandTop.gameObject.transform.Find("Plane").GetComponent<Renderer>();
-                    //Debug.Log("Selected index 2");
                     break;
                 case 2:
                     renderer = islandTop.gameObject.transform.Find("Plane").GetComponent<Renderer>();
-                    //Debug.Log("Selected index 2");
                     break;
                 case 3:
                     break;
@@ -376,6 +472,7 @@ private void RefreshCustomTags()
                     break;
             }
 
+            // Update the material color for the island top.
             if (renderer != null)
             {
                 Material mat = new Material(renderer.sharedMaterial);
@@ -383,52 +480,57 @@ private void RefreshCustomTags()
                 renderer.sharedMaterial = mat;
             }
 
+            // Refresh materials and apply any custom colors.
             RefreshCustomTags();
             ApplyMaterialColors();
-
         }
     }
 
+    #endregion
+
+    #region GUI and Scene Template Management
+
     /// <summary>
-    /// Draws the GUI for the Island Preview window.
+    /// Renders the GUI for the Island Preview window.
     /// </summary>
     private void OnGUI()
     {
-        // Begin horizontal group for the island name textbox and create button
+        // Begin a horizontal group for the island name input and create button.
         EditorGUILayout.BeginHorizontal();
 
-        // Island Name textbox (left)
+        // Island Name textbox.
         islandName = EditorGUILayout.TextField("Island Name", islandName, GUILayout.Width(250));
 
-        // Disable the button if no island name is provided
+        // Only enable the create button if an island name is provided.
         GUI.enabled = !string.IsNullOrEmpty(islandName);
 
-        // Create new island button (right)
+        // Button to create a new island scene.
         if (GUILayout.Button("Create new island", GUILayout.Width(150)))
         {
-            // Set the projectName (used for folder and scene naming) to the islandName entered
+            // Set the projectName based on the islandName.
             projectName = islandName;
 
-            // Check for duplicate scene names in the parent folder
+            // Check if a scene with the same name already exists.
             if (SceneExistsInFolder(baseSavePath, projectName))
             {
-                // Display an error dialog if a scene with the same name already exists
                 EditorUtility.DisplayDialog("Error", "A scene with the same name already exists.", "OK");
             }
             else
             {
-                // Load the template asset and instantiate the scene using the island name
+                // Load and instantiate the scene template.
                 SceneTemplateAsset template = AssetDatabase.LoadAssetAtPath<SceneTemplateAsset>(TemplatePath);
                 InstantiateSceneTemplate(template);
                 UpdateIslandParameters();
             }
         }
 
-        // Restore GUI enabled state
+        // Reset GUI.enabled.
         GUI.enabled = true;
         EditorGUILayout.EndHorizontal();
 
         EditorGUI.BeginChangeCheck();
+
+        // Display sliders for island generation parameters.
         grassSegments = EditorGUILayout.IntSlider("Grass Segments", grassSegments, 4, 30);
         grassRadius = EditorGUILayout.Slider("Grass Radius", grassRadius, 50f, 60f);
         islandDepth = EditorGUILayout.Slider("Island Depth", islandDepth, 40f, 150f);
@@ -439,8 +541,9 @@ private void RefreshCustomTags()
 
         GUILayout.Space(10);
         EditorGUILayout.LabelField("Island Top Prefab", EditorStyles.boldLabel);
-
         GUILayout.Space(10);
+
+        // Handle island top prefab selection.
         if (islandTopPrefabs.Count > 0)
         {
             string[] options = islandTopPrefabs.ConvertAll(p => p.name).ToArray();
@@ -451,7 +554,6 @@ private void RefreshCustomTags()
                 selectedIslandTopIndex = currentIndex != -1 ? currentIndex : 0;
             }
 
-            // Inside the OnGUI method where the dropdown is handled
             EditorGUI.BeginChangeCheck();
             selectedIslandTopIndex = EditorGUILayout.Popup("Select Prefab", selectedIslandTopIndex, options);
             if (EditorGUI.EndChangeCheck())
@@ -463,12 +565,12 @@ private void RefreshCustomTags()
                     EditorUtility.SetDirty(currentIsland);
                     EditorSceneManager.MarkSceneDirty(currentIsland.gameObject.scene);
                 }
-                // Immediately save the selected index to EditorPrefs
+                // Save the selected index.
                 EditorPrefs.SetInt("SelectedIslandTopIndex", selectedIslandTopIndex);
                 Debug.Log("Saved selectedIslandTopIndex: " + selectedIslandTopIndex);
             }
 
-            // Add color picker for the selected island top prefab
+            // Island top color picker.
             islandTopColor = EditorGUILayout.ColorField("Island Top Color", islandTopColor);
             if (EditorGUI.EndChangeCheck())
             {
@@ -483,18 +585,18 @@ private void RefreshCustomTags()
         GUILayout.Space(20);
         EditorGUILayout.LabelField("Material Colors", EditorStyles.boldLabel);
 
+        // Button to refresh the materials list.
         if (GUILayout.Button("Refresh Materials"))
         {
             RefreshCustomTags();
         }
 
+        // Scroll view for material colors.
         materialScrollPos = EditorGUILayout.BeginScrollView(materialScrollPos);
-
         foreach (var tagData in taggedMaterials)
         {
-            // Draw a foldout header with a box style to visually group the color pickers.
+            // Draw foldout for each tag.
             tagData.showMaterials = EditorGUILayout.Foldout(tagData.showMaterials, tagData.tag, true);
-            // Store the state persistently using lower-case key.
             foldoutStates[tagData.tag.ToLower()] = tagData.showMaterials;
 
             if (tagData.showMaterials)
@@ -514,11 +616,9 @@ private void RefreshCustomTags()
                         SceneView.RepaintAll();
                     }
                 }
-
                 EditorGUILayout.EndVertical();
             }
         }
-
         EditorGUILayout.EndScrollView();
 
         if (EditorGUI.EndChangeCheck())
@@ -526,19 +626,26 @@ private void RefreshCustomTags()
             UpdateIslandParameters();
         }
 
+        // Draw the prop library section.
         DrawPropLibrary();
     }
 
     /// <summary>
     /// Delays the update of island parameters.
     /// </summary>
-    /// <returns>An IEnumerator for the coroutine.</returns>
+    /// <returns>An IEnumerator for use in a coroutine.</returns>
     private System.Collections.IEnumerator DelayedIslandUpdate()
     {
         yield return new WaitForSeconds(0.1f);
         UpdateIslandParameters();
     }
     
+    /// <summary>
+    /// Checks if a scene with a given name exists in a specified folder.
+    /// </summary>
+    /// <param name="folderPath">The folder path to search.</param>
+    /// <param name="sceneName">The name of the scene to check for.</param>
+    /// <returns>True if the scene exists; otherwise, false.</returns>
     private bool SceneExistsInFolder(string folderPath, string sceneName)
     {
         string[] guids = AssetDatabase.FindAssets("t:Scene", new[] { folderPath });
@@ -555,9 +662,9 @@ private void RefreshCustomTags()
     }
 
     /// <summary>
-    /// Instantiates a scene template and saves it to a unique folder.
+    /// Instantiates a scene from a template and saves it to a uniquely named folder.
     /// </summary>
-    /// <param name="template">The scene template to instantiate.</param>
+    /// <param name="template">The scene template asset.</param>
     private void InstantiateSceneTemplate(SceneTemplateAsset template)
     {
         if (template == null)
@@ -577,7 +684,6 @@ private void RefreshCustomTags()
         Debug.Log($"Instantiating scene template: {template.name}, Saving to: {scenePath}");
 
         var instantiatedScene = SceneTemplateService.Instantiate(template, false, null).scene;
-
         EditorSceneManager.SaveScene(instantiatedScene, scenePath);
         AssetDatabase.Refresh();
 
@@ -585,10 +691,10 @@ private void RefreshCustomTags()
     }
 
     /// <summary>
-    /// Creates a unique folder for the scene based on the project name.
+    /// Creates a unique folder for a new scene based on the project name.
     /// </summary>
-    /// <param name="projectName">The project name to base the folder name on.</param>
-    /// <returns>The path to the unique folder.</returns>
+    /// <param name="projectName">The base project name.</param>
+    /// <returns>The path of the newly created unique folder.</returns>
     private string CreateUniqueSceneFolder(string projectName)
     {
         EnsureBaseSavePathExists();
@@ -610,7 +716,7 @@ private void RefreshCustomTags()
     }
 
     /// <summary>
-    /// Ensures that the base save path exists.
+    /// Ensures that the base folder for saving scenes exists.
     /// </summary>
     private void EnsureBaseSavePathExists()
     {
@@ -622,9 +728,9 @@ private void RefreshCustomTags()
     }
 
     /// <summary>
-    /// Adds a scene to the build settings.
+    /// Adds a newly created scene to the project's build settings.
     /// </summary>
-    /// <param name="scenePath">The path to the scene to add.</param>
+    /// <param name="scenePath">The file path of the scene.</param>
     private void AddSceneToBuildSettings(string scenePath)
     {
         var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
@@ -636,8 +742,12 @@ private void RefreshCustomTags()
         }
     }
 
+    #endregion
+
+    #region Prop Library Management
+
     /// <summary>
-    /// Loads prop prefabs from the specified folder.
+    /// Loads prop prefabs from the designated props folder.
     /// </summary>
     private void LoadPropPrefabs()
     {
@@ -658,7 +768,7 @@ private void RefreshCustomTags()
     }
 
     /// <summary>
-    /// Draws the prop library in the GUI.
+    /// Draws the prop library GUI section, displaying a grid of available prop prefabs.
     /// </summary>
     private void DrawPropLibrary()
     {
@@ -689,23 +799,24 @@ private void RefreshCustomTags()
     }
 
     /// <summary>
-    /// Draws a button for a prop prefab in the GUI.
+    /// Draws an individual button for a prop prefab with its preview image and name.
     /// </summary>
-    /// <param name="prefab">The prop prefab to draw a button for.</param>
+    /// <param name="prefab">The prop prefab to display.</param>
     private void DrawPropButton(GameObject prefab)
     {
         if (prefab == null) return;
 
+        // Retrieve a preview texture for the prefab.
         Texture2D preview = AssetPreview.GetAssetPreview(prefab) ??
                             AssetPreview.GetMiniThumbnail(prefab);
 
         GUILayout.BeginVertical(GUILayout.Width(GRID_CELL_SIZE));
-        if (GUILayout.Button(preview, GUILayout.Width(GRID_CELL_SIZE),
-                GUILayout.Height(GRID_CELL_SIZE)))
+        if (GUILayout.Button(preview, GUILayout.Width(GRID_CELL_SIZE), GUILayout.Height(GRID_CELL_SIZE)))
         {
             InstantiateProp(prefab);
         }
 
+        // Enable drag-and-drop for the prefab.
         Rect rect = GUILayoutUtility.GetLastRect();
         if (Event.current.type == EventType.MouseDrag && rect.Contains(Event.current.mousePosition))
         {
@@ -715,6 +826,7 @@ private void RefreshCustomTags()
             Event.current.Use();
         }
 
+        // Display the prefab name.
         GUIStyle labelStyle = new GUIStyle(EditorStyles.miniLabel)
         {
             alignment = TextAnchor.UpperCenter,
@@ -725,14 +837,14 @@ private void RefreshCustomTags()
     }
 
     /// <summary>
-    /// Instantiates a prop prefab in the scene.
+    /// Instantiates a selected prop prefab into the scene, ensuring only one Portal exists.
     /// </summary>
     /// <param name="prefab">The prop prefab to instantiate.</param>
     private void InstantiateProp(GameObject prefab)
     {
         if (prefab == null) return;
         
-        // If the prefab being instantiated has the "Portal" tag, check if one already exists.
+        // If the prefab is tagged as "Portal", ensure only one instance exists.
         if (prefab.tag.Equals("Portal", StringComparison.OrdinalIgnoreCase))
         {
             GameObject existingPortal = GameObject.FindGameObjectWithTag("Portal");
@@ -743,17 +855,18 @@ private void RefreshCustomTags()
             }
         }
 
-
         GameObject newProp = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
-
         newProp.transform.SetParent(currentIsland.transform);
-
         newProp.transform.position = Vector3.zero;
         Selection.activeGameObject = newProp;
     }
 
+    #endregion
+
+    #region Island Top Prefab Management
+
     /// <summary>
-    /// Loads island top prefabs from the specified folder.
+    /// Loads island top prefabs from the designated folder.
     /// </summary>
     private void LoadIslandTopPrefabs()
     {
@@ -775,10 +888,13 @@ private void RefreshCustomTags()
             }
         }
 
+        // Update the selected index based on the current island top prefab.
         if (currentIsland != null && currentIsland.islandTopPrefab != null)
         {
             selectedIslandTopIndex = islandTopPrefabs.IndexOf(currentIsland.islandTopPrefab);
             if (selectedIslandTopIndex == -1) selectedIslandTopIndex = 0;
         }
     }
+
+    #endregion
 }
