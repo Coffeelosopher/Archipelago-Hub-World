@@ -61,6 +61,7 @@ public class RocketBoots : MonoBehaviour
             Animator.SetBool("isRunning", false);
             Animator.SetBool("isFlying", true);
             Animator.SetBool("isHovering", false);
+            Animator.SetBool("isFalling", false);
         }
         else
         {
@@ -69,13 +70,14 @@ public class RocketBoots : MonoBehaviour
             CameraManager.SetActive(true);
 
             // Optionally force the rocket to remain upright by resetting pitch & roll.
-            targetRotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationResetSpeed);
+            // targetRotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);
+            // transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationResetSpeed);
             
             Animator.SetBool("isWalking", false);
             Animator.SetBool("isRunning", false);
             Animator.SetBool("isFlying", false);
             Animator.SetBool("isHovering", true);
+            Animator.SetBool("isFalling", false);
         }
     }
 
