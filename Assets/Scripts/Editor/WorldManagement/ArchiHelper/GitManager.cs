@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Unity.Plastic.Newtonsoft.Json;
@@ -34,7 +35,8 @@ using Debug = UnityEngine.Debug;
 
             foreach (var line in lines)
             {
-                var match = regex.Match(line);
+                string processedLine = DecodeGitOctalEscapes(line.Trim().Trim('"'));
+                var match = regex.Match(processedLine);
                 if (match.Success)
                 {
                     string username = match.Groups["username"].Value;
@@ -45,8 +47,7 @@ using Debug = UnityEngine.Debug;
                 }
             }
 
-            var entry = userWorlds.FirstOrDefault();
-            if (entry.Key == null)
+            if (userWorlds.Count == 0)
                 return;
 
             var result = new
@@ -60,6 +61,37 @@ using Debug = UnityEngine.Debug;
 
             var json = JsonConvert.SerializeObject(result, Formatting.Indented);
             File.WriteAllText(jsonOnlineRepoPath, json);
+        }
+
+        private static string DecodeGitOctalEscapes(string input)
+        {
+            var regex = new Regex(@"\\([0-7]{3})", RegexOptions.Compiled);
+            var bytes = new List<byte>();
+            int lastIndex = 0;
+
+            foreach (Match match in regex.Matches(input))
+            {
+                // Add preceding text
+                if (match.Index > lastIndex)
+                {
+                    string textBefore = input.Substring(lastIndex, match.Index - lastIndex);
+                    bytes.AddRange(Encoding.UTF8.GetBytes(textBefore));
+                }
+
+                // Convert octal to byte
+                string octal = match.Groups[1].Value;
+                bytes.Add((byte)Convert.ToInt32(octal, 8));
+                lastIndex = match.Index + match.Length;
+            }
+
+            // Add remaining text
+            if (lastIndex < input.Length)
+            {
+                string remaining = input.Substring(lastIndex);
+                bytes.AddRange(Encoding.UTF8.GetBytes(remaining));
+            }
+
+            return Encoding.UTF8.GetString(bytes.ToArray());
         }
 
 

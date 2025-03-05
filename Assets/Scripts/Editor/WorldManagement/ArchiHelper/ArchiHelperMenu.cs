@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor.SceneTemplate;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
     public class ArchiHelperMenu : EditorWindow
@@ -183,19 +184,19 @@ using System.Threading.Tasks;
             menubar1.Add(myWorldsButton);
 
             var createWorldButton = new Button();
-            createWorldButton.text = "Create World";
+            createWorldButton.text = "Create";
             createWorldButton.AddToClassList("menuButton");
             createWorldButton.clicked += () => MenuButtonHandler(2, createWorldButton);
             menubar1.Add(createWorldButton);
 
             var downloadWorldsButton = new Button();
-            downloadWorldsButton.text = "Download Worlds";
+            downloadWorldsButton.text = "Download";
             downloadWorldsButton.AddToClassList("menuButton");
             downloadWorldsButton.clicked += () => MenuButtonHandler(3, downloadWorldsButton);
             menubar2.Add(downloadWorldsButton);
 
             var publishWorldsButton = new Button();
-            publishWorldsButton.text = "Sync/Publish Worlds";
+            publishWorldsButton.text = "Upload";
             publishWorldsButton.AddToClassList("menuButton");
             publishWorldsButton.clicked += () => MenuButtonHandler(4, publishWorldsButton);
             menubar2.Add(publishWorldsButton);
@@ -273,14 +274,14 @@ using System.Threading.Tasks;
         {
             var header = new VisualElement();
             header.AddToClassList("pageHeader");
-            page.Add(header);
+            //page.Add(header);
 
 
             var refreshButton = new Button();
             refreshButton.text = "\u21BB Refresh";
             refreshButton.AddToClassList("refreshButton");
             refreshButton.clicked += () => RefreshButtonClicked(refreshButton);
-            header.Add(refreshButton);
+            //header.Add(refreshButton);
 
             var localLabel = new Label("Local:");
             localLabel.AddToClassList("onOffTypeLabel");
@@ -298,11 +299,8 @@ using System.Threading.Tasks;
 
             var onlineWorldsList = new VisualElement();
             onlineWorldsList.AddToClassList("worldList");
-            
 
             FetchMyWorldsListOnline(onlineWorldsList);
-            
-
         }
 
         private void FetchMyWorldsList(VisualElement list)
@@ -364,7 +362,7 @@ using System.Threading.Tasks;
         {
             LoadSceneTemplates();
 
-            var createWorldLabel = new Label("Create World");
+            var createWorldLabel = new Label("Create World from Template");
             createWorldLabel.AddToClassList("pageTitle");
             page.Add(createWorldLabel);
 
@@ -391,7 +389,7 @@ using System.Threading.Tasks;
                     }
                 })
                 {
-                    text = $"Create {template.name} Game"
+                    text = $"{template.name}"
                 };
                 button.AddToClassList("createFromTemplateButton");
                 page.Add(button);
@@ -422,13 +420,13 @@ using System.Threading.Tasks;
         {
             var header = new VisualElement();
             header.AddToClassList("pageHeader");
-            page.Add(header);
+            //page.Add(header);
 
             var refreshButton = new Button();
             refreshButton.text = "\u21BB Refresh";
             refreshButton.AddToClassList("refreshButton");
             refreshButton.clicked += () => RefreshButtonClicked(refreshButton);
-            header.Add(refreshButton);
+            //header.Add(refreshButton);
 
             var localLabel = new Label("User Worlds");
             localLabel.AddToClassList("onOffTypeLabel");
@@ -446,8 +444,7 @@ using System.Threading.Tasks;
             var appDataM = new AppDataManager();
             List<string> usernames = appDataM.GetAllUsernames();
 
-            foreach (string username in usernames)
-            {
+            foreach (string username in usernames.Except(new List<string> { AppDataManager.GetUsername() }))            {
                 var userEntryContainer = new VisualElement();
                 userEntryContainer.AddToClassList("userEntryContainer");
 
@@ -523,14 +520,14 @@ using System.Threading.Tasks;
         {
             var header = new VisualElement();
             header.AddToClassList("pageHeader");
-            page.Add(header);
+            //page.Add(header);
 
 
             var refreshButton = new Button();
             refreshButton.text = "\u21BB Refresh";
             refreshButton.AddToClassList("refreshButton");
             refreshButton.clicked += () => RefreshButtonClicked(refreshButton);
-            header.Add(refreshButton);
+            //header.Add(refreshButton);
 
             //var localLabel = new Label("Not Uploaded yet:");
             var localLabel = new Label("Upload worlds:");
