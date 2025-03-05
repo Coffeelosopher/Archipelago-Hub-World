@@ -30,7 +30,7 @@
 .gradle/
 
 # Rider idea plugin files
-.idea/
+\.idea/
 
 # game-hub-world solution
 game-hub-world.sln
