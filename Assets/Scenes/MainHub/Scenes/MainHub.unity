@@ -151,7 +151,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 3.65, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: [{fileID: 1769996410}]
+  m_Children:
+  - {fileID: 1769996410}
   m_Father: {fileID: 375385208}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &78416947
@@ -373,6 +374,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 13743d9454ec38142be637ba3867a688, type: 3}
       propertyPath: m_Name
       value: Jetpack
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 13743d9454ec38142be637ba3867a688, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -804,6 +809,10 @@ PrefabInstance:
       propertyPath: playerCamera
       value: 
       objectReference: {fileID: 1973183548}
+    - target: {fileID: 1048406549023780195, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
+      propertyPath: groundMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3001434913184747792, guid: d321977b0d0bf784e8d2cb25b013de87, type: 3}
       propertyPath: m_Name
       value: Player
@@ -953,7 +962,7 @@ MonoBehaviour:
   PlayerCamThird: {fileID: 1973183552}
   PlayerCamFirst: {fileID: 78416949}
   CameraManager: {fileID: 375385207}
-  fireAnimation: {fileID: 0}
+  fireAnimation: {fileID: 1447673294}
   groundCheck: {fileID: 110823529}
   robot: {fileID: 930810849}
   player: {fileID: 607877431}
@@ -1584,11 +1593,11 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 7682338098397548711, guid: e14c14c0f7e39c24eac7e85a0a50c738, type: 3}
     - target: {fileID: 4285128077695161519, guid: 879d0b543e7fe3342a3739d9c521fa8d, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4d6a0e617a38755429bec757a891c074, type: 2}
     - target: {fileID: 4285128077695161519, guid: 879d0b543e7fe3342a3739d9c521fa8d, type: 3}
-      propertyPath: m_Materials.Array.data[1]
+      propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 8dcd7acd2d77b80489b9ebed4b777e15, type: 2}
     - target: {fileID: 5866666021909216657, guid: 879d0b543e7fe3342a3739d9c521fa8d, type: 3}
@@ -1606,8 +1615,8 @@ PrefabInstance:
     - target: {fileID: 5866666021909216657, guid: 879d0b543e7fe3342a3739d9c521fa8d, type: 3}
       propertyPath: m_WarningMessage
       value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed by
-        Humanoid clips.\n\tTransform 'Armature'\n\tTransform 'Bone.025.L'\n\tTransform
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'Armature'\n\tTransform 'Bone.025.L'\n\tTransform
         'Bone.035.L'\n\tTransform 'Bone.033.L'\n\tTransform 'Bone.025.R'\n\tTransform
         'Bone.012.R'\n\tTransform 'Bone.021.R'\n\tTransform 'Bone.029'\n\tTransform
         'Bone.032.R'\n\tTransform 'Bone.028'\n\tand more ...\n\tFrom animation clip
@@ -2081,6 +2090,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1447622131}
   m_CullTransparentMesh: 1
+--- !u!1 &1447673294 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1876375917517166, guid: ef30331bc4c461842a1da74c1c8052ab, type: 3}
+  m_PrefabInstance: {fileID: 1668582870}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1506730588 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4765786546748092, guid: ef30331bc4c461842a1da74c1c8052ab, type: 3}
@@ -2199,7 +2213,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 199001051460184180, guid: ef30331bc4c461842a1da74c1c8052ab, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 49ce1792a710a7c4ba022d5c6ce9a4e3, type: 2}
     - target: {fileID: 199616843188106880, guid: ef30331bc4c461842a1da74c1c8052ab, type: 3}
@@ -2228,7 +2242,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1677459487
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2658,7 +2672,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: e5d47ce4486a98d49aad6a5f2e619c42, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 627359b8fafbb9a4087a7dcf20c1ea0e, type: 2}
     - target: {fileID: 919132149155446097, guid: e5d47ce4486a98d49aad6a5f2e619c42, type: 3}

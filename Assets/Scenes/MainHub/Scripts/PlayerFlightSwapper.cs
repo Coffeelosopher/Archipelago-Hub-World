@@ -93,6 +93,7 @@ public class PlayerFlightSwapper : MonoBehaviour
             CharacterController.enabled = false;
             rb.freezeRotation = false;
             fireAnimation.SetActive(true);
+            Animator.SetFloat("velocityY", 0);
         }
         else
         {

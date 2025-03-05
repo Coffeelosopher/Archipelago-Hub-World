@@ -60,6 +60,11 @@ public class PlayerController : MonoBehaviour
         Animator = robot.GetComponent<Animator>();
     }
 
+    private void OnEnable()
+    {
+        velocity.y = 0;
+    }
+    
     /// <summary>
     /// Updates the player controller every frame.
     /// </summary>
@@ -73,6 +78,7 @@ public class PlayerController : MonoBehaviour
         HandleGravityAndJump();
         Animator.SetBool("isWalking", isMoving && !isSprinting);
         Animator.SetBool("isRunning", isMoving && isSprinting);
+        Animator.SetFloat("velocityY", velocity.y);
     }
 
     /// <summary>
@@ -103,6 +109,7 @@ public class PlayerController : MonoBehaviour
     void HandleGravityAndJump()
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        
         
         if (isGrounded && velocity.y < 0)
         {
