@@ -31,6 +31,8 @@ public class PlayerFlightSwapper : MonoBehaviour
     
     private float lastSpacePressTime = 0f;
     private float spacePressTimeThreshold = 0.2f;
+    
+    private AudioSource audioSource;
 
     /// <summary>
     /// Initializes the component references.
@@ -43,6 +45,8 @@ public class PlayerFlightSwapper : MonoBehaviour
      
         rb = transform.GetComponent<Rigidbody>();
         Animator = robot.GetComponent<Animator>();
+        
+        audioSource = GetComponent<AudioSource>();
     }
     
     /// <summary>
@@ -106,6 +110,8 @@ public class PlayerFlightSwapper : MonoBehaviour
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             fireAnimation.SetActive(false);
+            // Stop jetpack sound
+            audioSource.Stop();
         }
     }
 }
