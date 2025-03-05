@@ -118,6 +118,7 @@ public class MagnifyingGlass : MonoBehaviour
                                 BindingFlags.NonPublic | 
                                 BindingFlags.Instance;
             
+            //gets the information of a script
             FieldInfo[] fields = component.GetType().GetFields(flags);
             
             foreach (FieldInfo field in fields)
@@ -135,6 +136,8 @@ public class MagnifyingGlass : MonoBehaviour
                     }
                 }
             }
+            
+            //Gets the Property Information of an component
             PropertyInfo[] properties = component.GetType().GetProperties(flags);
             foreach (PropertyInfo property in properties)
             {
