@@ -387,7 +387,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 
+  m_Text: Portal(Clone)
 --- !u!222 &293017287
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1434,63 +1434,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1726795169}
   m_CullTransparentMesh: 1
---- !u!1001 &1768706052
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 98503452670696760, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.83744663
-      objectReference: {fileID: 0}
-    - target: {fileID: 98503452670696760, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 109.72874
-      objectReference: {fileID: 0}
-    - target: {fileID: 98503452670696760, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 11.486792
-      objectReference: {fileID: 0}
-    - target: {fileID: 98503452670696760, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 98503452670696760, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 98503452670696760, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 98503452670696760, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 98503452670696760, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 98503452670696760, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 98503452670696760, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7027166173697465602, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
-      propertyPath: m_Name
-      value: ExitLevel
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d458c63b00b9430499bb0ed0ce2f5de6, type: 3}
 --- !u!1 &1769996409
 GameObject:
   m_ObjectHideFlags: 0
@@ -1810,8 +1753,8 @@ MonoBehaviour:
   inspectionPanel: {fileID: 326599590}
   objectNameText: {fileID: 293017286}
   componentDataText: {fileID: 1954650281}
-  prefabHierarchyPathText: {fileID: 0}
-  prefabBrowserPathText: {fileID: 0}
+  prefabHierarchyPathText: {fileID: 1726795171}
+  prefabBrowserPathText: {fileID: 1672813235}
 --- !u!1 &1954650279
 GameObject:
   m_ObjectHideFlags: 0
@@ -1879,8 +1822,8 @@ MonoBehaviour:
     m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
 --- !u!222 &1954650282
@@ -1995,6 +1938,10 @@ PrefabInstance:
       propertyPath: robot
       value: 
       objectReference: {fileID: 930810849}
+    - target: {fileID: 8388281338859719750, guid: 9fa357405326bce4697e562e7095f5ff, type: 3}
+      propertyPath: gravity
+      value: 17
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 5859610565777223818, guid: 9fa357405326bce4697e562e7095f5ff, type: 3}
@@ -2499,4 +2446,3 @@ SceneRoots:
   - {fileID: 2004384716}
   - {fileID: 1027951193198581335}
   - {fileID: 4584379203730019318}
-  - {fileID: 1768706052}
