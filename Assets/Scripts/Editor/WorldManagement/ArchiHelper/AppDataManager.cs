@@ -5,7 +5,7 @@ using UnityEngine;
 using System.Linq;
 using Unity.Plastic.Newtonsoft.Json;
 
-public class AppDataManager : MonoBehaviour
+public class AppDataManager
 {
     public  static readonly string AppDataPath = System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "Archipelago");
     private static string _configPath = System.IO.Path.Combine(AppDataPath, "settings", "config.json");
@@ -200,7 +200,7 @@ public class AppDataManager : MonoBehaviour
     private class ConfigData
     {
         public string username;
-        public string selectedPage;
+        public string selectedPage = "1";
     }
     
     [System.Serializable]
