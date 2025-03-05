@@ -39,11 +39,13 @@ public class MagnifyingGlass : MonoBehaviour
 
     private Camera playerCamera;
     private bool isInspecting;
-
+    private bool isNavigating;
+    private CameraFirstPerson firstPersonCam;
     void Start()
     {
         playerCamera = Camera.main;
         inspectionPanel.SetActive(false);
+        firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
     }
 
     void Update()
@@ -54,6 +56,21 @@ public class MagnifyingGlass : MonoBehaviour
         {
             CopyToClipboard(prefabHierarchyPathText.text);
         } 
+        //if user clicks left mouse button, freeze the camera movements
+        if (Input.GetKeyDown(KeyCode.Mouse0) && isInspecting && !isNavigating)
+        {
+            isNavigating = true;
+            firstPersonCam.lockCamera = true;
+            Debug.Log("Navigating");
+        }
+        else if (Input.GetKeyDown(KeyCode.Mouse0) && isInspecting && isNavigating)
+        {
+            isNavigating = false;
+            firstPersonCam.lockCamera = false;
+            Debug.Log("Not Navigating");
+        }
+
+
     }
 
     private void HandleInspectionInput()

@@ -1942,6 +1942,10 @@ PrefabInstance:
       propertyPath: gravity
       value: 17
       objectReference: {fileID: 0}
+    - target: {fileID: 8388281338859719750, guid: 9fa357405326bce4697e562e7095f5ff, type: 3}
+      propertyPath: groundMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 5859610565777223818, guid: 9fa357405326bce4697e562e7095f5ff, type: 3}
