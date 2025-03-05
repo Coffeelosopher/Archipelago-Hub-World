@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +19,15 @@ public class MagnifyingGlass : MonoBehaviour
         "Collider",
     };
 
+    /*public List<string> includedComponents = new List<string>
+    {
+        "scale",
+        "mesh",
+        "material",
+        "texture",
+        "mass"
+    };*/
+    
     [Header("UI References")]
     public GameObject inspectionPanel;
     public Text objectNameText;
@@ -85,13 +95,24 @@ public class MagnifyingGlass : MonoBehaviour
     {
         objectNameText.text = target.name;
         
+        Debug.Log("BananaTest: " + target.name);
         
         StringBuilder sb = new StringBuilder();
         foreach (Component component in target.GetComponents<Component>())
         {
+            
             if (excludedComponents.Contains(component.GetType().Name)) continue;
             
-            sb.AppendLine($"<b>{component.GetType().Name}</b>");
+            if (component is MonoBehaviour scriptInstance)
+            {
+                sb.AppendLine($"<b>Script: {component.GetType().Name}</b>");
+            }
+            else
+            {
+                sb.AppendLine($"<b>{component.GetType().Name}</b>");
+            }
+            
+            
             
             BindingFlags flags = BindingFlags.Public | 
                                 BindingFlags.NonPublic | 
@@ -114,9 +135,26 @@ public class MagnifyingGlass : MonoBehaviour
                     }
                 }
             }
+            PropertyInfo[] properties = component.GetType().GetProperties(flags);
+            foreach (PropertyInfo property in properties)
+            {
+                if (property.CanRead)
+                {
+                    try
+                    {
+                        object value = property.GetValue(component);
+                        sb.AppendLine($"- {property.Name}: {value}");
+                    }
+                    catch
+                    {
+                        sb.AppendLine($"- {property.Name}: [Access Error]");
+                    }
+                }
+            }
             sb.AppendLine();
         }
         componentDataText.text = sb.ToString();
+        Debug.Log("Banana Result: " + componentDataText.text);
     }
 
     private bool IsFieldSerialized(FieldInfo field)
