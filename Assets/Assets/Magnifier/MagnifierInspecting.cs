@@ -39,6 +39,11 @@ public class MagnifyingGlass : MonoBehaviour
     void Update()
     {
         HandleInspectionInput();
+       // check if user wants to copy path to clipboard 
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            CopyToClipboard(prefabHierarchyPathText.text);
+        } 
     }
 
     private void HandleInspectionInput()
@@ -154,5 +159,13 @@ public class MagnifyingGlass : MonoBehaviour
         componentDataText.text = "";
         prefabBrowserPathText.text = "";
         prefabHierarchyPathText.text = "";
+    }
+    private void CopyToClipboard(string text)
+    {
+        if (text != "" )
+        {
+            GUIUtility.systemCopyBuffer = text;
+            Debug.Log($"Copied to clipboard: {text}");
+        }
     }
 }
