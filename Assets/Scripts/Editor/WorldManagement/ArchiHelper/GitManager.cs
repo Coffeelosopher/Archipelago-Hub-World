@@ -24,6 +24,15 @@ using Debug = UnityEngine.Debug;
             await Task.Delay(3000);
         }
         
+        
+        public static void InitAppdata()
+        {
+            if (!Directory.Exists(System.IO.Path.GetDirectoryName(txtOutputPath)))
+            {
+                Debug.Log("Login settings not found at: " + txtOutputPath);
+                System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(txtOutputPath));
+            }
+        }
 
         public static void getOnlineWorlds()
         {
