@@ -32,6 +32,8 @@ public class RocketBoots : MonoBehaviour
     private bool isBoosting = false;
     private Quaternion targetRotation;
     
+    private AudioSource audioSource;
+    
     private void Start()
     {
         rb = player.GetComponent<Rigidbody>();
@@ -41,6 +43,18 @@ public class RocketBoots : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         Animator = robot.GetComponent<Animator>();
+    }
+    
+    // Initialize AudioSource
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+    
+    // Play jetpack sound when object becomes active
+    private void OnEnable()
+    {
+        audioSource.Play();
     }
 
     /// <summary>
