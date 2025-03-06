@@ -37,20 +37,15 @@ public class IslandPortalController : MonoBehaviour
         {
             Debug.Log("Loading Scene: " + SceneToLoad);
 
-            // Unload all currently loaded scenes
-            for (int i = 0; i < SceneManager.sceneCount; i++)
-            {
-                Scene scene = SceneManager.GetSceneAt(i);
-                if (scene.isLoaded)
-                {
-                    SceneManager.UnloadSceneAsync(scene);
-                }
-            }
-
+       
+            SceneManager.UnloadSceneAsync(Global.Manager.mainHubPath);
+            
+            string sceneName = System.IO.Path.GetFileNameWithoutExtension(SceneToLoad);
+            
             // Load the new scene in single mode
-            SceneManager.LoadSceneAsync(SceneToLoad, LoadSceneMode.Single).completed +=
-                (op) => { SceneManager.SetActiveScene(SceneManager.GetSceneByName(SceneToLoad)); };
-        }
+            SceneManager.LoadSceneAsync(SceneToLoad, LoadSceneMode.Additive).completed +=
+                (op) => { SceneManager.SetActiveScene(SceneManager.GetSceneByName(sceneName)); };
+                 }
         else
         {
             Debug.LogError("Target scene not set!");

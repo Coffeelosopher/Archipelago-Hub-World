@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
 using System.Text;
 using System.Reflection;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
 using UnityEditor;
 
 public class MagnifyingGlass : MonoBehaviour
@@ -18,6 +19,7 @@ public class MagnifyingGlass : MonoBehaviour
         "MeshRenderer",
         "Player",
         "Collider",
+        "AudioSource",
     };
 
     [Header("UI References")]
@@ -26,9 +28,14 @@ public class MagnifyingGlass : MonoBehaviour
     public Text componentDataText;
     public Text prefabHierarchyPathText;
     public Text prefabBrowserPathText;
-    
+
     private Camera playerCamera;
     private bool isInspecting;
+    private GameObject lastInspectedObject;
+
+    // Caches for reflection info (avoid re-reflecting each frame)
+    private static Dictionary<Type, FieldInfo[]> fieldCache = new Dictionary<Type, FieldInfo[]>();
+    private static Dictionary<Type, PropertyInfo[]> propertyCache = new Dictionary<Type, PropertyInfo[]>();
 
     void Start()
     {
@@ -40,7 +47,6 @@ public class MagnifyingGlass : MonoBehaviour
     {
         HandleInspectionInput();
 
-        // Allow copying the project location to clipboard with key C
         if (Input.GetKeyDown(KeyCode.C))
         {
             CopyToClipboard(prefabBrowserPathText.text);
@@ -74,6 +80,7 @@ public class MagnifyingGlass : MonoBehaviour
     {
         isInspecting = false;
         inspectionPanel.SetActive(false);
+        lastInspectedObject = null;
     }
 
     private void UpdateInspection()
@@ -84,77 +91,95 @@ public class MagnifyingGlass : MonoBehaviour
         if (Physics.Raycast(ray, out hit, maxInspectionDistance, inspectionLayer))
         {
             GameObject inspectedObject = hit.collider.gameObject;
-            DisplayObjectInfo(inspectedObject);
+            if (inspectedObject != lastInspectedObject)
+            {
+                DisplayObjectInfo(inspectedObject);
+                lastInspectedObject = inspectedObject;
+            }
         }
         else
         {
             ClearDisplay();
+            lastInspectedObject = null;
         }
     }
 
-    // Recursively get the hierarchy path (if needed for additional info)
     private string GetHierarchyPath(GameObject obj)
     {
-        if (obj.transform.parent == null)
-            return obj.name;
-        return GetHierarchyPath(obj.transform.parent.gameObject) + "/" + obj.name;
+        StringBuilder path = new StringBuilder(obj.name);
+        Transform current = obj.transform.parent;
+
+        while (current != null)
+        {
+            path.Insert(0, current.name + "/");
+            current = current.parent;
+        }
+
+        return path.ToString();
     }
-    
+
     private void DisplayObjectInfo(GameObject target)
     {
         objectNameText.text = target.name;
+#if UNITY_EDITOR
         prefabBrowserPathText.text = GetProjectLocation(target);
-        
+#endif
         prefabHierarchyPathText.text = GetHierarchyPath(target);
 
         StringBuilder sb = new StringBuilder();
+        BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
 
-        foreach (Component component in target.GetComponents<Component>())
+        Component[] components = target.GetComponents<Component>();
+        foreach (Component component in components)
         {
             if (excludedComponents.Contains(component.GetType().Name))
                 continue;
 
-            // Label MonoBehaviour scripts differently.
-            if (component is MonoBehaviour)
-                sb.AppendLine($"<b>Script: {component.GetType().Name}</b>");
-            else
-                sb.AppendLine($"<b>{component.GetType().Name}</b>");
+            sb.AppendLine(component is MonoBehaviour ? $"<b>Script: {component.GetType().Name}</b>" : $"<b>{component.GetType().Name}</b>");
 
-            BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+            Type compType = component.GetType();
 
-            // Display serialized fields.
-            FieldInfo[] fields = component.GetType().GetFields(flags);
+            // Get or cache serialized fields for this type
+            FieldInfo[] fields;
+            if (!fieldCache.TryGetValue(compType, out fields))
+            {
+                fields = compType.GetFields(flags)
+                    .Where(field => IsFieldSerialized(field))
+                    .ToArray();
+                fieldCache[compType] = fields;
+            }
             foreach (FieldInfo field in fields)
             {
-                if (IsFieldSerialized(field))
+                try
                 {
-                    try
-                    {
-                        object value = field.GetValue(component);
-                        sb.AppendLine($"- {field.Name}: {value}");
-                    }
-                    catch
-                    {
-                        sb.AppendLine($"- {field.Name}: [Access Error]");
-                    }
+                    object value = field.GetValue(component);
+                    sb.AppendLine($"- {field.Name}: {value}");
+                }
+                catch
+                {
+                    sb.AppendLine($"- {field.Name}: [Access Error]");
                 }
             }
 
-            // Display properties.
-            PropertyInfo[] properties = component.GetType().GetProperties(flags);
+            // Get or cache readable properties for this type
+            PropertyInfo[] properties;
+            if (!propertyCache.TryGetValue(compType, out properties))
+            {
+                properties = compType.GetProperties(flags)
+                    .Where(prop => prop.CanRead)
+                    .ToArray();
+                propertyCache[compType] = properties;
+            }
             foreach (PropertyInfo property in properties)
             {
-                if (property.CanRead)
+                try
                 {
-                    try
-                    {
-                        object value = property.GetValue(component);
-                        sb.AppendLine($"- {property.Name}: {value}");
-                    }
-                    catch
-                    {
-                        sb.AppendLine($"- {property.Name}: [Access Error]");
-                    }
+                    object value = property.GetValue(component);
+                    sb.AppendLine($"- {property.Name}: {value}");
+                }
+                catch
+                {
+                    sb.AppendLine($"- {property.Name}: [Access Error]");
                 }
             }
 
@@ -162,17 +187,13 @@ public class MagnifyingGlass : MonoBehaviour
         }
 
         componentDataText.text = sb.ToString();
-        
     }
 
-    // Check if the field should be serialized (visible in the Inspector)
     private bool IsFieldSerialized(FieldInfo field)
     {
-        return field.IsPublic || 
-               field.GetCustomAttributes(typeof(SerializeField), false).Length > 0;
+        return field.IsPublic || field.GetCustomAttributes(typeof(SerializeField), false).Length > 0;
     }
 
-    // New method: Get the prefab path using hierarchy analysis
     private string GetProjectLocation(GameObject target)
     {
         string scenePath = GetHierarchyPath(target);
@@ -180,20 +201,15 @@ public class MagnifyingGlass : MonoBehaviour
         return FindPrefabInAssets(searchName);
     }
 
-    // Extracts the correct search name from the hierarchy path
     private string ExtractSearchName(string scenePath)
     {
         string[] parts = scenePath.Split('/');
-        if (parts.Length > 1 && parts[^1] == "default")
-        {
-            return parts[^2]; // Get the second-to-last part
-        }
-        return parts[^1]; // Default to the last part if no "/default"
+        return parts.Length > 1 && parts[^1] == "default" ? parts[^2] : parts[^1];
     }
 
-    // Searches all prefabs in the project for matching name
     private string FindPrefabInAssets(string searchName)
     {
+#if UNITY_EDITOR
         string[] allPrefabGUIDs = AssetDatabase.FindAssets("t:Prefab");
         foreach (string guid in allPrefabGUIDs)
         {
@@ -204,6 +220,7 @@ public class MagnifyingGlass : MonoBehaviour
                 return assetPath;
             }
         }
+#endif
         return "Prefab not found.";
     }
 
@@ -214,7 +231,7 @@ public class MagnifyingGlass : MonoBehaviour
         prefabBrowserPathText.text = "";
         prefabHierarchyPathText.text = "";
     }
-    
+
     private void CopyToClipboard(string text)
     {
         if (!string.IsNullOrEmpty(text))
