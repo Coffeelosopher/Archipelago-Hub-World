@@ -19,7 +19,7 @@ public class MenuManager : MonoBehaviour
         else
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject); // Persist across scenes
+            //DontDestroyOnLoad(gameObject); // Persist across scenes
         }
 
         menuCanvas.SetActive(false); // Hide menu at start
@@ -52,7 +52,7 @@ public class MenuManager : MonoBehaviour
     public void ToggleMenu()
     {
         menuCanvas.SetActive(!menuCanvas.activeSelf);
-        Time.timeScale = menuCanvas.activeSelf ? 0f : 1f; // Pause game
+        //Time.timeScale = menuCanvas.activeSelf ? 0f : 1f; // Pause game
         if (!menuCanvas.activeSelf)
         {
             Cursor.lockState = CursorLockMode.Locked;
