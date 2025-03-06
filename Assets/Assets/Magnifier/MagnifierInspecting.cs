@@ -38,9 +38,13 @@ public class MagnifyingGlass : MonoBehaviour
     public Text prefabBrowserPathText;
 
     private Camera playerCamera;
-    private bool isInspecting;
+    public bool isInspecting;
     private bool isNavigating;
     private CameraFirstPerson firstPersonCam;
+
+    public MagnifierController magnifierController;
+    
+    
     void Start()
     {
         playerCamera = Camera.main;
@@ -60,25 +64,29 @@ public class MagnifyingGlass : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Mouse0) && isInspecting && !isNavigating)
         {
             isNavigating = true;
+            magnifierController.lockMagnifierON = true;
             firstPersonCam.lockCamera = true;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             Debug.Log("Navigating");
         }
-        else if (Input.GetKeyDown(KeyCode.Mouse0) && isInspecting && isNavigating)
+        else if (Input.GetKeyDown(KeyCode.Mouse1) && isInspecting && isNavigating)
         {
             isNavigating = false;
+            magnifierController.lockMagnifierON = false;
             firstPersonCam.lockCamera = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
             Debug.Log("Not Navigating");
         }
-
-
     }
 
     private void HandleInspectionInput()
     {
-        if (Input.GetKeyDown(inspectKey)) {
+        if (magnifierController.magnifierON || magnifierController.lockMagnifierON){
             StartInspection();
         }
-        else if (Input.GetKeyUp(inspectKey))
+        else
         {
             StopInspection();
         }
