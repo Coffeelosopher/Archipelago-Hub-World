@@ -522,7 +522,7 @@ Canvas:
   m_RenderMode: 0
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
-  m_PixelPerfect: 0
+  m_PixelPerfect: 1
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
@@ -2077,7 +2077,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2558527660126273515, guid: 654658a730d057b429beafce13ae341e, type: 3}
       propertyPath: m_Name
-      value: starter_island_V2_2
+      value: starter_island_V2_245
       objectReference: {fileID: 0}
     - target: {fileID: 2558527660126273515, guid: 654658a730d057b429beafce13ae341e, type: 3}
       propertyPath: m_Layer
