@@ -351,7 +351,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1104038665}
+    m_TransformParent: {fileID: 322487998}
     m_Modifications:
     - target: {fileID: 1695437273901347064, guid: d7936c367c13d9c46953130202b622b4, type: 3}
       propertyPath: m_Name
@@ -442,6 +442,16 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d7936c367c13d9c46953130202b622b4, type: 3}
+--- !u!224 &739467111 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2807527321694968163, guid: d7936c367c13d9c46953130202b622b4, type: 3}
+  m_PrefabInstance: {fileID: 739467110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &739467112 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1695437273901347064, guid: d7936c367c13d9c46953130202b622b4, type: 3}
+  m_PrefabInstance: {fileID: 739467110}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &791068528 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8502841609948439806, guid: c2d247afb01517e41a341cedb5f1e9c1, type: 3}
@@ -1381,7 +1391,7 @@ PrefabInstance:
     - target: {fileID: 1123400266243255689, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: tooltipPanel
       value: 
-      objectReference: {fileID: 1777879140}
+      objectReference: {fileID: 739467112}
     - target: {fileID: 1123400266243255689, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: excludedComponents.Array.size
       value: 5
@@ -1456,6 +1466,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7153731780857206906, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1786834694}
+    - targetCorrespondingSourceObject: {fileID: 7153731780857206906, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 739467111}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e24313ec2c12bb244877e7485b435906, type: 3}
 --- !u!1660057539 &9223372036854775807
