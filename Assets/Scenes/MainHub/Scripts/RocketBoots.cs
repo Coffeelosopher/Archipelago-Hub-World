@@ -54,7 +54,10 @@ public class RocketBoots : MonoBehaviour
     // Play jetpack sound when object becomes active
     private void OnEnable()
     {
-        audioSource.Play();
+        if (audioSource != null)
+        {
+            audioSource.Play();
+        }
     }
 
     /// <summary>

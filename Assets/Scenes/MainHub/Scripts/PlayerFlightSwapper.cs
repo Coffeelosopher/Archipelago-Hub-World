@@ -44,7 +44,10 @@ public class PlayerFlightSwapper : MonoBehaviour
         CharacterController = transform.GetComponent<CharacterController>();
      
         rb = transform.GetComponent<Rigidbody>();
-        Animator = robot.GetComponent<Animator>();
+        if (robot != null)
+        {
+            Animator = robot.GetComponent<Animator>();
+        }
         
         audioSource = GetComponent<AudioSource>();
     }
@@ -54,7 +57,10 @@ public class PlayerFlightSwapper : MonoBehaviour
     /// </summary>
     void Update()
     {
-        Animator.SetBool("isFalling", !isGrounded && !Animator.GetBool("isHovering"));
+        if (Animator !=null)
+        {
+            Animator.SetBool("isFalling", !isGrounded && !Animator.GetBool("isHovering"));
+        }
 
         // Change on double space bar
        if (Input.GetKeyDown(KeyCode.Space))
