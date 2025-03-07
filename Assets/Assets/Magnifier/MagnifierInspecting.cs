@@ -27,6 +27,7 @@ public class MagnifyingGlass : MonoBehaviour
 
     [Header("UI References")]
     public GameObject inspectionPanel;
+    public GameObject tooltipPanel;
     public Text objectNameText;
     public Text componentDataText;
     public Text prefabHierarchyPathText;
@@ -35,7 +36,6 @@ public class MagnifyingGlass : MonoBehaviour
     private Camera playerCamera;
     private bool isInspecting;
     private GameObject lastInspectedObject;
-
     private GameObject currentInspectedObject; // Tracks the currently inspected object
     // Caches for reflection info (avoid re-reflecting each frame)
     private static Dictionary<Type, FieldInfo[]> fieldCache = new Dictionary<Type, FieldInfo[]>();
@@ -45,6 +45,8 @@ public class MagnifyingGlass : MonoBehaviour
     {
         playerCamera = Camera.main;
         inspectionPanel.SetActive(false);
+        tooltipPanel.SetActive(false);
+
     }
 
     void Update()
@@ -59,6 +61,7 @@ public class MagnifyingGlass : MonoBehaviour
         {
             currentInspectedObject.transform.localScale *= scaleMultiplier;
         }
+
     }
 
     private void HandleInspectionInput()
@@ -82,6 +85,7 @@ public class MagnifyingGlass : MonoBehaviour
     {
         isInspecting = true;
         inspectionPanel.SetActive(true);
+        tooltipPanel.SetActive(true);
     }
 
     private void StopInspection()
@@ -89,6 +93,7 @@ public class MagnifyingGlass : MonoBehaviour
         isInspecting = false;
         inspectionPanel.SetActive(false);
         lastInspectedObject = null;
+        tooltipPanel.SetActive(false);
     }
 
     private void UpdateInspection()
