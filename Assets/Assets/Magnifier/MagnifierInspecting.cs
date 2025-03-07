@@ -21,6 +21,9 @@ public class MagnifyingGlass : MonoBehaviour
         "Collider",
         "AudioSource",
     };
+    [Header("Scale Manipulation")]
+    public KeyCode scaleManipulationKey = KeyCode.O;
+    public float scaleMultiplier = 1.1f;
 
     [Header("UI References")]
     public GameObject inspectionPanel;
@@ -33,6 +36,7 @@ public class MagnifyingGlass : MonoBehaviour
     private bool isInspecting;
     private GameObject lastInspectedObject;
 
+    private GameObject currentInspectedObject; // Tracks the currently inspected object
     // Caches for reflection info (avoid re-reflecting each frame)
     private static Dictionary<Type, FieldInfo[]> fieldCache = new Dictionary<Type, FieldInfo[]>();
     private static Dictionary<Type, PropertyInfo[]> propertyCache = new Dictionary<Type, PropertyInfo[]>();
@@ -50,6 +54,10 @@ public class MagnifyingGlass : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.C))
         {
             CopyToClipboard(prefabBrowserPathText.text);
+        }
+        if (isInspecting && Input.GetKeyDown(scaleManipulationKey) && currentInspectedObject != null)
+        {
+            currentInspectedObject.transform.localScale *= scaleMultiplier;
         }
     }
 
@@ -91,6 +99,7 @@ public class MagnifyingGlass : MonoBehaviour
         if (Physics.Raycast(ray, out hit, maxInspectionDistance, inspectionLayer))
         {
             GameObject inspectedObject = hit.collider.gameObject;
+            currentInspectedObject = inspectedObject; // Update current inspected object
             if (inspectedObject != lastInspectedObject)
             {
                 DisplayObjectInfo(inspectedObject);
@@ -99,6 +108,7 @@ public class MagnifyingGlass : MonoBehaviour
         }
         else
         {
+            currentInspectedObject = null; // Clear when not inspecting
             ClearDisplay();
             lastInspectedObject = null;
         }
