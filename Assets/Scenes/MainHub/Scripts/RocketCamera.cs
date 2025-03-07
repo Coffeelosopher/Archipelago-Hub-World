@@ -1,14 +1,19 @@
 using System;
+using System.Numerics;
 using UnityEngine;
+using UnityEngine.Serialization;
+using Quaternion = UnityEngine.Quaternion;
+using Vector3 = UnityEngine.Vector3;
 
 /// <summary>
 /// Controls the camera to follow the player in both first-person and third-person modes.
 /// </summary>
 public class RocketCamera : MonoBehaviour
 {
+    [FormerlySerializedAs("target")]
     [Header("Target Settings")]
     [Tooltip("The player transform to follow.")]
-    public Transform target;
+    public Transform player;
     
     [Header("Third-Person Settings")]
     [Tooltip("Offset from the target in third-person mode.")]
@@ -20,17 +25,21 @@ public class RocketCamera : MonoBehaviour
     
     [Header("Camera Constraints")]
     [Tooltip("Minimum vertical angle the camera can look")]
-    public float minVerticalAngle = -180f;
+    public float minVerticalAngle = -90f;
     
     [Tooltip("Maximum vertical angle the camera can look")]
-    public float maxVerticalAngle = 180f;
+    public float maxVerticalAngle = 90f;
     
     [Header("Camera Rotation Settings")]
-    public float mouseSensitivity = 5f;
+    public float mouseSensitivity = 250f;
+    
+    [Tooltip("How quickly the player’s rotation resets when not boosting.")]
+    public float rotationResetSpeed = 5f;
 
-    private float cameraYaw = 0f;
-    private float cameraPitch = 0f;
+    private float rotationX = 0f;
+    private float rotationY = 0f;
     private Camera cam;
+    private Vector3 currentVelocity;
     
     /// <summary>
     /// Gets or sets a value indicating whether the camera is in first-person mode.
@@ -43,9 +52,11 @@ public class RocketCamera : MonoBehaviour
     private void OnEnable()
     {
         // Initialize camera rotation to match player's rotation
-        cameraYaw = target.eulerAngles.y;
-        cameraPitch = target.eulerAngles.x;
-        transform.rotation = Quaternion.Euler(cameraPitch, cameraYaw, 0f);
+        rotationX = player.eulerAngles.x;
+        if (rotationX > 180)
+            rotationX -= 360;
+        rotationY = player.eulerAngles.y;
+        transform.rotation = Quaternion.Euler(rotationX, rotationY, 0f);
     }
 
     /// <summary>
@@ -53,25 +64,26 @@ public class RocketCamera : MonoBehaviour
     /// </summary>
     private void LateUpdate()
     {
-        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;;
+        float mouseY = -Input.GetAxis("Mouse Y") * mouseSensitivity  * Time.deltaTime;;
 
-        cameraYaw += mouseX;
-        cameraPitch -= mouseY;
-        cameraPitch = Mathf.Clamp(cameraPitch, minVerticalAngle, maxVerticalAngle);
-
-        transform.rotation = Quaternion.Euler(cameraPitch, cameraYaw, 0f);
-        target.rotation = transform.rotation;
-
+        rotationY = mouseX;
+        rotationX = mouseY;
+        rotationX = Mathf.Clamp(rotationX, minVerticalAngle, maxVerticalAngle);
+        
+        player.Rotate(Vector3.up * rotationY + Vector3.right * rotationX);
+        
         // Update camera position based on mode
         if (FirstPerson)
         {
-            transform.position = target.position + target.TransformVector(firstPersonOffset);
+            transform.position = player.position + player.TransformVector(firstPersonOffset);
         }
         else
         {
             // Third-person offset relative to camera's rotation
-            transform.position = target.position + transform.rotation * thirdPersonOffset;
+            // desiredPosition = player.position + transform.rotation * thirdPersonOffset
+            Vector3 desiredPosition = player.position + transform.rotation * thirdPersonOffset;
+            transform.position = Vector3.Lerp(transform.position, desiredPosition, 0.9f);
         }
     }
 }

@@ -14,7 +14,7 @@ public class CameraFirstPerson : MonoBehaviour
     public GameObject playerMesh;
 
     [Tooltip("Mouse sensitivity for looking around")]
-    public float mouseSensitivity = 300f;
+    public float mouseSensitivity = 250f;
 
     [Tooltip("Field of view of the camera")]
     public float fieldOfView = 70f;
@@ -61,7 +61,7 @@ public class CameraFirstPerson : MonoBehaviour
         // Get the player controller component
         playerController = player.GetComponent<PlayerController>();
     }
-
+    
     private void Update()
     {
         // Get mouse input
@@ -75,12 +75,11 @@ public class CameraFirstPerson : MonoBehaviour
         // Adjust horizontal rotation
         rotationY += currentMouseX;
     }
-
+    
     private void LateUpdate()
     {
-        // Set camera rotation
-        transform.rotation = Quaternion.Euler(rotationX, rotationY, 0f);
-
+        
+        
         // Calculate bobbing offset
         Vector3 bobbingOffset = Vector3.zero;
         if (playerController.isGrounded)
@@ -114,6 +113,7 @@ public class CameraFirstPerson : MonoBehaviour
                 bobbingOffset = Vector3.up * translateChange;
             }
             transform.position = player.position + (Vector3.up * cameraHeight) + bobbingOffset;
+            // Set camera rotation
         }
         else
         {
@@ -129,21 +129,21 @@ public class CameraFirstPerson : MonoBehaviour
 
         // Rotate the player's body horizontally (so that mouse movement rotates the player)
         player.Rotate(Vector3.up * currentMouseX);
+        transform.rotation = Quaternion.Euler(rotationX, player.rotation.eulerAngles.y, 0f);
     }
 
     private void OnValidate()
     {
         // Update camera's field of view in the inspector
-        if (Camera.main != null)
-        {
-            Camera.main.fieldOfView = fieldOfView;
-        }
+        Camera.main.fieldOfView = fieldOfView;
     }
 
     public void initializeRotation()
     {
         // Initialize camera rotation to match the player's
         rotationX = player.eulerAngles.x;
+        if (rotationX > 180)
+            rotationX -= 360;
         rotationY = player.eulerAngles.y;
         transform.rotation = Quaternion.Euler(rotationX, rotationY, 0f);
     }
@@ -153,7 +153,7 @@ public class CameraFirstPerson : MonoBehaviour
         // Lock and hide the cursor
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-
+        
         initializeRotation();
 
         // Hide the player's mesh if needed

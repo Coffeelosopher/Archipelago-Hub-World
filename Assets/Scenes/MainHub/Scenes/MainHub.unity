@@ -1071,6 +1071,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 309192676228744006, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: mouseSensitivity
+      value: 250
+      objectReference: {fileID: 0}
     - target: {fileID: 979486934574547379, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13
@@ -1163,6 +1167,10 @@ PrefabInstance:
       propertyPath: playerMesh
       value: 
       objectReference: {fileID: 2137507902}
+    - target: {fileID: 6224442031339878959, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: mouseSensitivity
+      value: 250
+      objectReference: {fileID: 0}
     - target: {fileID: 6618190554709810875, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 24

@@ -1,12 +1,13 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// Controls the third-person camera behavior in the game.
 /// </summary>
 public class CameraThirdPerson : MonoBehaviour
 {
-    [Header("Camera Settings")]
-    public Transform target;
+    [FormerlySerializedAs("target")] [Header("Camera Settings")]
+    public Transform player;
     
     [Tooltip("The player's body game object (for hiding the mesh)")]
     public GameObject playerMesh;
@@ -20,7 +21,7 @@ public class CameraThirdPerson : MonoBehaviour
     public float fieldOfView = 70f;
     
     [Tooltip("Speed of the camera rotation")]
-    public float rotationSpeed = 5f;
+    public float mouseSensitivity = 250f;
     
     [Header("Camera Constraints")]
     [Tooltip("Minimum vertical angle the camera can look")]
@@ -34,14 +35,20 @@ public class CameraThirdPerson : MonoBehaviour
     public LayerMask collisionLayers;
     [Tooltip("Offset to prevent camera clipping into obstacles")]
     public float collisionOffset = 0.3f;
+    
+    [Tooltip("How quickly the player’s rotation resets when not boosting.")]
+    public float rotationResetSpeed = 5f;
 
-    private float currentAngleX = 0f;
-    private float currentAngleY = 10f;
+    private float currentMouseX;
+    private float currentMouseY;
     private Vector3 currentVelocity;
+    private float rotationX = 0f; // Vertical rotation
+    private float rotationY = 0f; // Horizontal rotation
+    private Vector3 offset;
 
     void Start()
     {
-        if (target == null)
+        if (player == null)
         {
             Debug.LogWarning("No target selected for camera!");
             return;
@@ -50,6 +57,7 @@ public class CameraThirdPerson : MonoBehaviour
         // Hide the cursor
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        offset = new Vector3(0, height, -maxDistance);
         
         // Show the player's body mesh
         // ToggleMeshRenderer(true);
@@ -57,18 +65,37 @@ public class CameraThirdPerson : MonoBehaviour
         // Set the field of view of the camera
         Camera.main.fieldOfView = fieldOfView;
     }
+    
+    public void initializeRotation()
+    {
+        // Initialize camera rotation to match the player's
+        currentMouseX = player.eulerAngles.x;
+        currentMouseY = player.eulerAngles.y;
+        
+        Quaternion rotation = Quaternion.Euler(currentMouseX, currentMouseY, 0);
+    
+        // Calculate the correct position based on the player's current rotation
+        transform.position = player.position + rotation * offset;
+        transform.LookAt(player);
+    }
+
+    private void OnEnable()
+    {
+        initializeRotation();
+
+        // Hide the player's mesh if needed
+        // ToggleMeshRenderer(false);
+    }
 
     void Update()
     {
         // Get mouse input
-        float mouseX = Input.GetAxis("Mouse X") * rotationSpeed;
-        float mouseY = -Input.GetAxis("Mouse Y") * rotationSpeed;
+        currentMouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
+        currentMouseY = -Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
         
-        currentAngleX += mouseX;
-        currentAngleY += mouseY;
-        
-        // Clamp the vertical angle
-        currentAngleY = Mathf.Clamp(currentAngleY, minVerticalAngle, maxVerticalAngle);
+        // Adjust vertical rotation (inverting Y input)
+        rotationX += currentMouseY;
+        rotationX = Mathf.Clamp(rotationX, minVerticalAngle, maxVerticalAngle);
     }
     
     /// <summary>
@@ -76,16 +103,20 @@ public class CameraThirdPerson : MonoBehaviour
     /// </summary>
     void LateUpdate()
     {
-        if (target == null) return;
+        if (player == null) return;
 
-        Quaternion rotation = Quaternion.Euler(currentAngleY, currentAngleX, 0);
+        // Rotate player horizontally
+        Quaternion targetRotation = Quaternion.Euler(0, player.eulerAngles.y, 0);
+        player.rotation = Quaternion.Slerp(player.rotation, targetRotation, Time.deltaTime * rotationResetSpeed);
+        player.Rotate(Vector3.up * currentMouseX);
 
-        // Calculate initial desired position
-        Vector3 dynamicOffset = new Vector3(0, height, -maxDistance);
-        Vector3 desiredPosition = target.position + rotation * dynamicOffset;
-
+        // Calculate camera rotation and position
+        Quaternion verticalRotation = Quaternion.Euler(rotationX, 0, 0);
+        Quaternion finalRotation = player.rotation * verticalRotation;
+        Vector3 desiredPosition = player.position + finalRotation * offset;
+        
         // Check for collisions between camera and target
-        Vector3 sphereCastOrigin  = target.position + Vector3.up * height;
+        Vector3 sphereCastOrigin  = player.position + Vector3.up * height;
         Vector3 direction = (desiredPosition - sphereCastOrigin ).normalized;
         float distance = Vector3.Distance(desiredPosition, sphereCastOrigin );
         float adjustedDistance = maxDistance;
@@ -102,37 +133,23 @@ public class CameraThirdPerson : MonoBehaviour
             collisionLayers
         ))
         {
-            castHit = true;
             adjustedDistance = Mathf.Clamp(hit.distance - collisionOffset, minDistance, maxDistance);
         }
-
-        // Recalculate position with collision-adjusted distance
         Vector3 collisionOffsetPosition = new Vector3(0, height, -adjustedDistance);
-        Vector3 desiredPos = target.position + rotation * collisionOffsetPosition;
         
-        float minAllowedY = target.position.y + height * 0.1f; // Adjust this factor as needed.
-        desiredPos.y = Mathf.Max(desiredPos.y, minAllowedY);
-
-        if (castHit)
-        {
-            // Smoothly update camera position
-            transform.position = Vector3.SmoothDamp(transform.position, desiredPos, ref currentVelocity, 0.1f);
-        }
-        else
-        {
-            transform.position = Vector3.Lerp(transform.position, desiredPos, 1.0f);
-        }
-
-        transform.LookAt(target.position + Vector3.up * height);
-        target.rotation = Quaternion.Euler(0, currentAngleX, 0);
+        float minAllowedY = player.position.y + height * 0.1f; // Adjust this factor as needed.
+        
+        // Apply final position with collision adjustment
+        desiredPosition = player.position + finalRotation * collisionOffsetPosition;
+        desiredPosition.y = Mathf.Max(desiredPosition.y, minAllowedY);
+        
+        transform.position = Vector3.Lerp(transform.position, desiredPosition, 0.8f);
+        transform.LookAt(player.position + Vector3.up * height);
     }
     
     public void OnValidate()
     {
-        if (Camera.main != null)
-        {
-            Camera.main.fieldOfView = fieldOfView;
-        }
+        Camera.main.fieldOfView = fieldOfView;
     }
 
     private void ToggleMeshRenderer(bool show = true)
