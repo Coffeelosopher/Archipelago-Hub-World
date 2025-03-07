@@ -28,10 +28,12 @@ public class MagnifyingGlass : MonoBehaviour
     [Header("UI References")]
     public GameObject inspectionPanel;
     public GameObject tooltipPanel;
+    public GameObject pathPanel;
     public Text objectNameText;
     public Text componentDataText;
     public Text prefabHierarchyPathText;
     public Text prefabBrowserPathText;
+    
 
     private Camera playerCamera;
     private bool isInspecting;
@@ -94,6 +96,7 @@ public class MagnifyingGlass : MonoBehaviour
         inspectionPanel.SetActive(false);
         lastInspectedObject = null;
         tooltipPanel.SetActive(false);
+        
     }
 
     private void UpdateInspection()
@@ -140,6 +143,7 @@ public class MagnifyingGlass : MonoBehaviour
         prefabBrowserPathText.text = GetProjectLocation(target);
 #endif
         prefabHierarchyPathText.text = GetHierarchyPath(target);
+        if(prefabHierarchyPathText.text != "" || prefabHierarchyPathText.text != "") pathPanel.SetActive(true);
 
         StringBuilder sb = new StringBuilder();
         BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
@@ -245,6 +249,7 @@ public class MagnifyingGlass : MonoBehaviour
         componentDataText.text = "";
         prefabBrowserPathText.text = "";
         prefabHierarchyPathText.text = "";
+        pathPanel.SetActive(false);
     }
 
     private void CopyToClipboard(string text)
