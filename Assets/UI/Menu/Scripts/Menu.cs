@@ -59,9 +59,10 @@ public class Menu : MonoBehaviour
     public void onAnalyzeButton()
     {
         onResumeButton();
-        DisableAllPlayers();
+        // DisableAllPlayers();
         DisableAllCameras();   
         Player.SetActive(true);
+        
     }
     
     /// <summary>

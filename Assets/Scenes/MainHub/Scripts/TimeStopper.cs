@@ -7,9 +7,9 @@ public class TimeStopper : MonoBehaviour
     public GameObject Player;
 
     
-    private bool toggleL = false;
+    private bool toggleL = true;
     private Stack<MonoBehaviour> deactivatedScripts = new Stack<MonoBehaviour>();
-    private Stack<Rigidbody> stoppedRigedbodies = new Stack<Rigidbody>();
+    private Stack<Rigidbody> stoppedRigidbodies = new Stack<Rigidbody>();
     private Rigidbody[] allRigidbodies;
 
     private void Update()
@@ -30,8 +30,9 @@ public class TimeStopper : MonoBehaviour
             }
         }
     }
-
-
+    
+    
+    
     void PauseScene() {
         allRigidbodies = FindObjectsOfType<Rigidbody>();
 
@@ -40,7 +41,7 @@ public class TimeStopper : MonoBehaviour
                 Debug.Log("RB: " + rb.gameObject);
                 DisableMovementScripts(rb.gameObject);
                 rb.isKinematic = true; // Bewegung stoppen
-                stoppedRigedbodies.Push(rb);
+                stoppedRigidbodies.Push(rb);
             }
         }
     }
@@ -48,8 +49,9 @@ public class TimeStopper : MonoBehaviour
     public void DisableMovementScripts(GameObject obj) {
         MonoBehaviour[] scripts = obj.GetComponents<MonoBehaviour>();
         foreach (MonoBehaviour script in scripts) {
-            if (script != this) { // Nicht sich selbst deaktivieren
+            if (script != this && script.enabled) { // Nicht sich selbst deaktivieren
                 script.enabled = false;
+                if (script.gameObject.CompareTag("Player")) continue;
                 deactivatedScripts.Push(script);
             }
         }
@@ -66,10 +68,10 @@ public class TimeStopper : MonoBehaviour
     }
 
     void ResumeScene() {
-        foreach (Rigidbody rb in stoppedRigedbodies) {
+        foreach (Rigidbody rb in stoppedRigidbodies) {
             rb.isKinematic = false; // Bewegung fortsetzen
             ReactivateScripts();
         }
-        stoppedRigedbodies.Clear();
+        stoppedRigidbodies.Clear();
     }
 }

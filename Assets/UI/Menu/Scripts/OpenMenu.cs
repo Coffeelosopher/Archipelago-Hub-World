@@ -16,6 +16,8 @@ public class MenuManager : MonoBehaviour
     public GameObject analyzeButton;
 
     private String activeSceneName;
+    
+    // Variables for shift key press detection to open menu
     private float lastShiftPressTime = 0f;
     private const float shiftPressTimeThreshold = 0.01f;
 
