@@ -1177,7 +1177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 278082761}
-  output: {fileID: 0}
+  output: {fileID: 1209197584}
 --- !u!1001 &1591376248
 PrefabInstance:
   m_ObjectHideFlags: 0
