@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Reflection;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEditor;
@@ -12,15 +13,13 @@ public class MagnifyingGlass : MonoBehaviour
     [Header("Inspection Settings")]
     public float maxInspectionDistance = 30f;
     public LayerMask inspectionLayer;
-    public KeyCode inspectKey = KeyCode.Mouse1;
-    public List<string> excludedComponents = new List<string>
-    {
-        "Transform",
-        "MeshRenderer",
-        "Player",
-        "Collider",
-        "AudioSource",
-    };
+    
+    // Change inspectKey to Q (you can remove inspectKey if not needed)
+    public KeyCode toggleInspectKey = KeyCode.Q;  
+
+    [Header("Player Controller Reference (Optional)")]
+    public MonoBehaviour playerController; // assign your FPS/camera controller here
+
     [Header("Scale Manipulation")]
     public KeyCode scaleManipulationKey = KeyCode.O;
     public float scaleMultiplier = 1.1f;
@@ -34,12 +33,24 @@ public class MagnifyingGlass : MonoBehaviour
     public Text prefabHierarchyPathText;
     public Text prefabBrowserPathText;
     
+    [Header("UI Prefabs (TextMeshPro)")]
+    public GameObject componentHeaderPrefab;      // Should contain TMP_Text
+    public GameObject fieldRowPrefab;               // Designed to display label and control side by side
+    public TMP_InputField inputFieldPrefab;         
+    public TMP_Dropdown dropdownPrefab;             
+    public TMP_Text readOnlyTextPrefab;             
+    public Toggle togglePrefab;                     
+    public Slider sliderPrefab;                     
+
+    [Header("UI References")]
+    public RectTransform componentContentPanel; // Assign the Content panel of the ScrollView
 
     private Camera playerCamera;
     private bool isInspecting;
     private GameObject lastInspectedObject;
     private GameObject currentInspectedObject; // Tracks the currently inspected object
-    // Caches for reflection info (avoid re-reflecting each frame)
+
+    // Caches for reflection info
     private static Dictionary<Type, FieldInfo[]> fieldCache = new Dictionary<Type, FieldInfo[]>();
     private static Dictionary<Type, PropertyInfo[]> propertyCache = new Dictionary<Type, PropertyInfo[]>();
 
@@ -48,66 +59,232 @@ public class MagnifyingGlass : MonoBehaviour
         playerCamera = Camera.main;
         inspectionPanel.SetActive(false);
         tooltipPanel.SetActive(false);
-
+        // Lock and hide the mouse by default
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     void Update()
     {
-        HandleInspectionInput();
+        // Toggle inspection mode on Q press
+        if (Input.GetKeyDown(toggleInspectKey))
+        {
+            if (isInspecting)
+                StopInspection();
+            else
+                StartInspection();
+        }
+        
+        if (isInspecting)
+        {
+            UpdateInspection();
+
+            // Allow scale manipulation while in inspection mode
+            if (Input.GetKeyDown(scaleManipulationKey) && currentInspectedObject != null)
+            {
+                currentInspectedObject.transform.localScale *= scaleMultiplier;
+            }
+        }
 
         if (Input.GetKeyDown(KeyCode.C))
         {
             CopyToClipboard(prefabBrowserPathText.text);
         }
-        if (isInspecting && Input.GetKeyDown(scaleManipulationKey) && currentInspectedObject != null)
-        {
-            currentInspectedObject.transform.localScale *= scaleMultiplier;
-        }
-
     }
 
-    private void HandleInspectionInput()
+    private void ClearComponentUI()
     {
-        if (Input.GetKeyDown(inspectKey))
+        foreach (Transform child in componentContentPanel)
         {
-            StartInspection();
-        }
-        else if (Input.GetKeyUp(inspectKey))
-        {
-            StopInspection();
-        }
-
-        if (isInspecting)
-        {
-            UpdateInspection();
+            Destroy(child.gameObject);
         }
     }
 
-    private void StartInspection()
+    private void DisplayObjectInfo(GameObject target)
     {
-        isInspecting = true;
-        inspectionPanel.SetActive(true);
-        tooltipPanel.SetActive(true);
+        ClearComponentUI();
+
+        objectNameText.text = target.name;
+#if UNITY_EDITOR
+        prefabBrowserPathText.text = GetProjectLocation(target);
+#endif
+        prefabHierarchyPathText.text = GetHierarchyPath(target);
+        pathPanel.SetActive(prefabHierarchyPathText.text != "");
+
+        Component[] components = target.GetComponents<Component>();
+        foreach (Component component in components)
+        {
+            if (new List<string> { "Transform", "MeshRenderer", "Player", "Collider", "AudioSource" }
+                .Contains(component.GetType().Name))
+                continue;
+
+            AddComponentUI(component);
+        }
+
+        // Refresh the layout so the UI elements are spaced correctly.
+        LayoutRebuilder.ForceRebuildLayoutImmediate(componentContentPanel);
     }
 
-    private void StopInspection()
+    private void AddComponentUI(Component component)
     {
-        isInspecting = false;
-        inspectionPanel.SetActive(false);
-        lastInspectedObject = null;
-        tooltipPanel.SetActive(false);
+        // Instantiate a header for the component type
+        GameObject header = Instantiate(componentHeaderPrefab, componentContentPanel);
+        header.GetComponentInChildren<TMP_Text>().text = component.GetType().Name;
+
+        Type compType = component.GetType();
+        foreach (FieldInfo field in GetCachedFields(compType))
+        {
+            CreateFieldUI(component, field);
+        }
+
+        foreach (PropertyInfo property in GetCachedProperties(compType))
+        {
+            CreatePropertyUI(component, property);
+        }
+    }
+
+    private FieldInfo[] GetCachedFields(Type type)
+    {
+        if (!fieldCache.ContainsKey(type))
+        {
+            fieldCache[type] = type.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                .Where(f => f.IsPublic || f.GetCustomAttributes(typeof(SerializeField), false).Length > 0)
+                .ToArray();
+        }
+        return fieldCache[type];
+    }
+
+    private PropertyInfo[] GetCachedProperties(Type type)
+    {
+        if (!propertyCache.ContainsKey(type))
+        {
+            propertyCache[type] = type.GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                .Where(p => p.CanRead)
+                .ToArray();
+        }
+        return propertyCache[type];
+    }
+
+    private void CreateFieldUI(Component component, FieldInfo field)
+    {
+        try
+        {
+            object value = field.GetValue(component);
+            bool isWritable = field.IsPublic || field.GetCustomAttributes(typeof(SerializeField), false).Length > 0;
+
+            CreateUIElement(
+                field.Name,
+                value,
+                field.FieldType,
+                isWritable,
+                newValue => field.SetValue(component, newValue)
+            );
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Error processing field {field.Name}: {e.Message}");
+        }
+    }
+
+    private void CreatePropertyUI(Component component, PropertyInfo property)
+    {
+        try
+        {
+            object value = property.GetValue(component);
+            bool isWritable = property.CanWrite;
+
+            CreateUIElement(
+                property.Name,
+                value,
+                property.PropertyType,
+                isWritable,
+                newValue => property.SetValue(component, newValue)
+            );
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Error processing property {property.Name}: {e.Message}");
+        }
+    }
+
+    private void CreateUIElement(string label, object value, Type type, bool isWritable, Action<object> onValueChanged)
+    {
+        // Instantiate a row for the field/property
+        GameObject row = Instantiate(fieldRowPrefab, componentContentPanel);
         
+        // IMPORTANT: Ensure your fieldRowPrefab has a Horizontal Layout Group!
+        // It should have two children:
+        //   1. A child for the label (with a TMP_Text component)
+        //   2. A child named "ControlContainer" where the input control is added.
+        TMP_Text labelText = row.GetComponentInChildren<TMP_Text>();
+        labelText.text = label;
+
+        Transform controlContainer = row.transform.Find("ControlContainer");
+        if (controlContainer == null)
+        {
+            Debug.LogWarning("ControlContainer not found in the fieldRowPrefab");
+            return;
+        }
+
+        if (!isWritable)
+        {
+            TMP_Text readOnly = Instantiate(readOnlyTextPrefab, controlContainer);
+            readOnly.text = value?.ToString() ?? "null";
+            return;
+        }
+
+        if (type == typeof(bool))
+        {
+            Toggle toggle = Instantiate(togglePrefab, controlContainer);
+            toggle.isOn = (bool)value;
+            toggle.onValueChanged.AddListener(b => onValueChanged(b));
+        }
+        else if (type == typeof(int))
+        {
+            TMP_InputField input = Instantiate(inputFieldPrefab, controlContainer);
+            input.text = value.ToString();
+            input.contentType = TMP_InputField.ContentType.IntegerNumber;
+            input.onEndEdit.AddListener(s =>
+            {
+                if (int.TryParse(s, out int i)) onValueChanged(i);
+            });
+        }
+        else if (type == typeof(float))
+        {
+            TMP_InputField input = Instantiate(inputFieldPrefab, controlContainer);
+            input.text = value.ToString();
+            input.contentType = TMP_InputField.ContentType.DecimalNumber;
+            input.onEndEdit.AddListener(s =>
+            {
+                if (float.TryParse(s, out float f)) onValueChanged(f);
+            });
+        }
+        else if (type.IsEnum)
+        {
+            TMP_Dropdown dropdown = Instantiate(dropdownPrefab, controlContainer);
+            dropdown.ClearOptions();
+            dropdown.AddOptions(Enum.GetNames(type).ToList());
+            dropdown.value = (int)value;
+            dropdown.onValueChanged.AddListener(i =>
+            {
+                onValueChanged(Enum.ToObject(type, i));
+            });
+        }
+        else
+        {
+            TMP_InputField input = Instantiate(inputFieldPrefab, controlContainer);
+            input.text = value?.ToString() ?? "";
+            input.onEndEdit.AddListener(s => onValueChanged(s));
+        }
     }
 
     private void UpdateInspection()
     {
         Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
-        RaycastHit hit;
-
-        if (Physics.Raycast(ray, out hit, maxInspectionDistance, inspectionLayer))
+        if (Physics.Raycast(ray, out RaycastHit hit, maxInspectionDistance, inspectionLayer))
         {
             GameObject inspectedObject = hit.collider.gameObject;
-            currentInspectedObject = inspectedObject; // Update current inspected object
+            currentInspectedObject = inspectedObject;
             if (inspectedObject != lastInspectedObject)
             {
                 DisplayObjectInfo(inspectedObject);
@@ -116,7 +293,7 @@ public class MagnifyingGlass : MonoBehaviour
         }
         else
         {
-            currentInspectedObject = null; // Clear when not inspecting
+            currentInspectedObject = null;
             ClearDisplay();
             lastInspectedObject = null;
         }
@@ -126,91 +303,12 @@ public class MagnifyingGlass : MonoBehaviour
     {
         StringBuilder path = new StringBuilder(obj.name);
         Transform current = obj.transform.parent;
-
         while (current != null)
         {
             path.Insert(0, current.name + "/");
             current = current.parent;
         }
-
         return path.ToString();
-    }
-
-    private void DisplayObjectInfo(GameObject target)
-    {
-        objectNameText.text = target.name;
-#if UNITY_EDITOR
-        prefabBrowserPathText.text = GetProjectLocation(target);
-#endif
-        prefabHierarchyPathText.text = GetHierarchyPath(target);
-        if(prefabHierarchyPathText.text != "" || prefabHierarchyPathText.text != "") pathPanel.SetActive(true);
-
-        StringBuilder sb = new StringBuilder();
-        BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-
-        Component[] components = target.GetComponents<Component>();
-        foreach (Component component in components)
-        {
-            if (excludedComponents.Contains(component.GetType().Name))
-                continue;
-
-            sb.AppendLine(component is MonoBehaviour ? $"<b>Script: {component.GetType().Name}</b>" : $"<b>{component.GetType().Name}</b>");
-
-            Type compType = component.GetType();
-
-            // Get or cache serialized fields for this type
-            FieldInfo[] fields;
-            if (!fieldCache.TryGetValue(compType, out fields))
-            {
-                fields = compType.GetFields(flags)
-                    .Where(field => IsFieldSerialized(field))
-                    .ToArray();
-                fieldCache[compType] = fields;
-            }
-            foreach (FieldInfo field in fields)
-            {
-                try
-                {
-                    object value = field.GetValue(component);
-                    sb.AppendLine($"- {field.Name}: {value}");
-                }
-                catch
-                {
-                    sb.AppendLine($"- {field.Name}: [Access Error]");
-                }
-            }
-
-            // Get or cache readable properties for this type
-            PropertyInfo[] properties;
-            if (!propertyCache.TryGetValue(compType, out properties))
-            {
-                properties = compType.GetProperties(flags)
-                    .Where(prop => prop.CanRead)
-                    .ToArray();
-                propertyCache[compType] = properties;
-            }
-            foreach (PropertyInfo property in properties)
-            {
-                try
-                {
-                    object value = property.GetValue(component);
-                    sb.AppendLine($"- {property.Name}: {value}");
-                }
-                catch
-                {
-                    sb.AppendLine($"- {property.Name}: [Access Error]");
-                }
-            }
-
-            sb.AppendLine();
-        }
-
-        componentDataText.text = sb.ToString();
-    }
-
-    private bool IsFieldSerialized(FieldInfo field)
-    {
-        return field.IsPublic || field.GetCustomAttributes(typeof(SerializeField), false).Length > 0;
     }
 
     private string GetProjectLocation(GameObject target)
@@ -235,9 +333,7 @@ public class MagnifyingGlass : MonoBehaviour
             string assetPath = AssetDatabase.GUIDToAssetPath(guid);
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
             if (prefab != null && prefab.name == searchName)
-            {
                 return assetPath;
-            }
         }
 #endif
         return "Prefab not found.";
@@ -259,5 +355,31 @@ public class MagnifyingGlass : MonoBehaviour
             GUIUtility.systemCopyBuffer = text;
             Debug.Log($"Copied to clipboard: {text}");
         }
+    }
+
+    private void StartInspection()
+    {
+        isInspecting = true;
+        // Free and show the mouse cursor
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        // Optionally disable the player controller to prevent camera movement
+        if (playerController != null)
+            playerController.enabled = false;
+        inspectionPanel.SetActive(true);
+        tooltipPanel.SetActive(true);
+    }
+
+    private void StopInspection()
+    {
+        isInspecting = false;
+        // Lock and hide the mouse cursor again
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        if (playerController != null)
+            playerController.enabled = true;
+        inspectionPanel.SetActive(false);
+        tooltipPanel.SetActive(false);
+        lastInspectedObject = null;
     }
 }
