@@ -65,7 +65,6 @@ public class TimeStopper : MonoBehaviour
         deactivatedScripts.Clear();
     }
 
-
     void ResumeScene() {
         foreach (Rigidbody rb in stoppedRigedbodies) {
             rb.isKinematic = false; // Bewegung fortsetzen
