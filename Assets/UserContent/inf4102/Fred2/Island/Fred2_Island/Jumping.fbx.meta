@@ -1,0 +1,809 @@
+fileFormatVersion: 2
+guid: cd4cc3115e0eb1444bad2e10621c9da5
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: "\nClip 'mixamo.com' has import animation warnings that
+      might lower retargeting quality:\nNote: Activate translation DOF on avatar
+      to improve retargeting quality.\n\t'Bone.034.L' is inbetween humanoid transforms
+      and has rotation animation that will be discarded.\n\t'Bone.034.R' is inbetween
+      humanoid transforms and has rotation animation that will be discarded.\n"
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: mixamo.com
+      takeName: mixamo.com
+      internalID: -203655887218126122
+      firstFrame: 3.71
+      lastFrame: 47
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: Bone
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.032.L
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.032.R
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.033.L
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.033.R
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.035.L
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.035.R
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.028
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.030.L
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.030.R
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.025.L
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.025.R
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.004.L
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.004.R
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.004.L.001
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.004.R.001
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.022.L
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.023.L
+      humanName: Left Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.024.L
+      humanName: Left Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.019.L
+      humanName: Left Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.020.L
+      humanName: Left Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.021.L
+      humanName: Left Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.016.L
+      humanName: Left Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.017.L
+      humanName: Left Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.018.L
+      humanName: Left Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.010.L
+      humanName: Left Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.011.L
+      humanName: Left Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.012.L
+      humanName: Left Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.022.R
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.023.R
+      humanName: Right Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.024.R
+      humanName: Right Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.019.R
+      humanName: Right Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.020.R
+      humanName: Right Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.021.R
+      humanName: Right Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.016.R
+      humanName: Right Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.017.R
+      humanName: Right Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.018.R
+      humanName: Right Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.010.R
+      humanName: Right Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.011.R
+      humanName: Right Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.012.R
+      humanName: Right Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.029
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Jumping(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Armature
+      parentName: Jumping(Clone)
+      position: {x: -0.13071226, y: -0.16723652, z: -0.08330492}
+      rotation: {x: -0.5647686, y: 0.33673644, z: 0.2676374, w: 0.7042835}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Bone
+      parentName: Armature
+      position: {x: 0.00031634315, y: -0.00008356988, z: 0.0060726246}
+      rotation: {x: 0.54609555, y: -0.32959846, z: -0.27638048, w: 0.71885914}
+      scale: {x: 1, y: 0.99999976, z: 0.9999999}
+    - name: Bone.028
+      parentName: Bone
+      position: {x: 1.4392191e-18, y: 0.000741245, z: 0}
+      rotation: {x: -0.004122108, y: -0, z: -0, w: 0.99999154}
+      scale: {x: 1.0000001, y: 1.0000002, z: 1}
+    - name: Jetpack
+      parentName: Bone.028
+      position: {x: -0.0000119465585, y: 0.00032096342, z: -0.0005897772}
+      rotation: {x: -0.049715616, y: 0.00000011906191, z: 0.000000005926557, w: 0.99876344}
+      scale: {x: 0.015887758, y: 0.015887758, z: 0.015887756}
+    - name: Bone.029
+      parentName: Bone.028
+      position: {x: -1.6092223e-17, y: 0.002059996, z: -6.868504e-11}
+      rotation: {x: -0.05431061, y: -0.00000007487372, z: 0.000000089099096, w: 0.9985241}
+      scale: {x: 0.9999999, y: 1, z: 1.0000001}
+    - name: Bone.029_end
+      parentName: Bone.029
+      position: {x: -0, y: 0.0016460473, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.030.R
+      parentName: Bone.028
+      position: {x: 0.00061523326, y: 0.001292149, z: -0.00015090263}
+      rotation: {x: -0.06491592, y: -0.063767195, z: -0.5823197, w: 0.80785114}
+      scale: {x: 1.0000005, y: 1.0000002, z: 1.0000001}
+    - name: Bone.025.R
+      parentName: Bone.030.R
+      position: {x: -3.8882716e-10, y: 0.0004061825, z: 2.3283064e-12}
+      rotation: {x: 0.1412582, y: 0.70666707, z: 0.10453584, w: -0.68537587}
+      scale: {x: 0.99999976, y: 0.9999996, z: 0.9999999}
+    - name: Bone.004.R
+      parentName: Bone.025.R
+      position: {x: -2.6077032e-10, y: 0.0010046371, z: 5.7742e-10}
+      rotation: {x: 0.002010114, y: -0.0156545, z: -0.041953806, w: 0.99899495}
+      scale: {x: 1.0000008, y: 1.0000008, z: 1.0000012}
+    - name: Bone.004.R.001
+      parentName: Bone.004.R
+      position: {x: -1.6763806e-10, y: 0.0013191433, z: -4.377216e-10}
+      rotation: {x: 0.07029746, y: 0.026921302, z: 0.017339315, w: 0.99701196}
+      scale: {x: 0.9999999, y: 1.0000005, z: 1.0000004}
+    - name: Bone.010.R
+      parentName: Bone.004.R.001
+      position: {x: -0.00011669427, y: 0.00038258443, z: 0.000046197325}
+      rotation: {x: -0.033976696, y: -0.013113047, z: 0.01925199, w: 0.9991511}
+      scale: {x: 1.0000004, y: 1.0000005, z: 1.0000013}
+    - name: Bone.011.R
+      parentName: Bone.010.R
+      position: {x: -3.352761e-10, y: 0.000096348755, z: -1.9557773e-10}
+      rotation: {x: -0.008644642, y: 0.005066599, z: -0.0020430712, w: 0.9999478}
+      scale: {x: 1.0000006, y: 1.0000007, z: 1.0000004}
+    - name: Bone.012.R
+      parentName: Bone.011.R
+      position: {x: -0, y: 0.00007624115, z: 3.5390257e-10}
+      rotation: {x: 0.012637475, y: 0.012818567, z: -0.0033369449, w: 0.9998325}
+      scale: {x: 1.0000001, y: 0.9999996, z: 1.0000001}
+    - name: Bone.012.R_end
+      parentName: Bone.012.R
+      position: {x: -0, y: 0.00010000011, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.016.R
+      parentName: Bone.004.R.001
+      position: {x: -0.00003836017, y: 0.00039073042, z: 0.000021722484}
+      rotation: {x: -0.04578834, y: 0.0021108678, z: 0.00800672, w: 0.99891686}
+      scale: {x: 1.0000005, y: 1.0000002, z: 1.000001}
+    - name: Bone.017.R
+      parentName: Bone.016.R
+      position: {x: -5.5879353e-11, y: 0.00010605005, z: 1.3969838e-10}
+      rotation: {x: 0.036609445, y: -0.002279967, z: -0.013103822, w: 0.9992412}
+      scale: {x: 0.9999998, y: 1.000001, z: 1.0000004}
+    - name: Bone.018.R
+      parentName: Bone.017.R
+      position: {x: -1.8626451e-11, y: 0.00011530401, z: 6.519258e-11}
+      rotation: {x: 0.028851666, y: 0.000010799148, z: -0.028737657, w: 0.99917054}
+      scale: {x: 1.0000002, y: 1, z: 1.0000001}
+    - name: Bone.018.R_end
+      parentName: Bone.018.R
+      position: {x: -0, y: 0.00011530389, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.019.R
+      parentName: Bone.004.R.001
+      position: {x: 0.000041262563, y: 0.00039491, z: 0.0000055749247}
+      rotation: {x: -0.054514967, y: 0.012498872, z: -0.0036857117, w: 0.9984279}
+      scale: {x: 1.0000001, y: 1.0000005, z: 1.0000008}
+    - name: Bone.020.R
+      parentName: Bone.019.R
+      position: {x: -7.4505804e-11, y: 0.00015567127, z: 4.8894433e-10}
+      rotation: {x: 0.037666157, y: -0.0016299378, z: -0.010296688, w: 0.99923605}
+      scale: {x: 1.0000004, y: 1.0000002, z: 1.0000006}
+    - name: Bone.021.R
+      parentName: Bone.020.R
+      position: {x: -1.3038516e-10, y: 0.00010527697, z: -6.0535965e-11}
+      rotation: {x: 0.021015786, y: 0.00047459645, z: -0.009576269, w: 0.99973315}
+      scale: {x: 0.99999994, y: 1.0000002, z: 1}
+    - name: Bone.021.R_end
+      parentName: Bone.021.R
+      position: {x: -0, y: 0.000105276966, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.022.R
+      parentName: Bone.004.R.001
+      position: {x: 0.000117539115, y: 0.00038885704, z: -0.000046594087}
+      rotation: {x: -0.044845924, y: -0.041788157, z: 0.011530316, w: 0.99805295}
+      scale: {x: 0.9999999, y: 1.0000005, z: 1.0000011}
+    - name: Bone.023.R
+      parentName: Bone.022.R
+      position: {x: 1.3969838e-11, y: 0.00013205156, z: 2.3283063e-11}
+      rotation: {x: 0.021675669, y: 0.0009746696, z: -0.018180663, w: 0.9995992}
+      scale: {x: 1.0000006, y: 1.000001, z: 1.0000004}
+    - name: Bone.024.R
+      parentName: Bone.023.R
+      position: {x: 3.259629e-10, y: 0.00010182476, z: 5.5879353e-11}
+      rotation: {x: 0.03606907, y: 0.0047082743, z: -0.016989317, w: 0.9991938}
+      scale: {x: 1, y: 0.9999997, z: 0.9999993}
+    - name: Bone.024.R_end
+      parentName: Bone.024.R
+      position: {x: -0, y: 0.0001018245, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.014.R
+      parentName: Bone.004.R.001
+      position: {x: 0.00017372266, y: 0.00019304782, z: -0.00009924378}
+      rotation: {x: -0.29822344, y: -0.09685968, z: -0.16042706, w: 0.9359189}
+      scale: {x: 1.0000008, y: 1, z: 1.0000012}
+    - name: Bone.015.R
+      parentName: Bone.014.R
+      position: {x: -4.1909514e-11, y: 0.00019425341, z: 3.1897798e-10}
+      rotation: {x: 0.039798718, y: -0.0052977265, z: 0.08751962, w: 0.99535334}
+      scale: {x: 1.0000002, y: 1.0000007, z: 1.0000001}
+    - name: Bone.015.R_end
+      parentName: Bone.015.R
+      position: {x: -0, y: 0.00019425304, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.030.L
+      parentName: Bone.028
+      position: {x: -0.0006152333, y: 0.001292149, z: -0.00015090227}
+      rotation: {x: -0.06491584, y: 0.06376742, z: 0.5823196, w: 0.80785114}
+      scale: {x: 1.0000005, y: 1.0000004, z: 1.0000002}
+    - name: Bone.025.L
+      parentName: Bone.030.L
+      position: {x: 4.1909514e-11, y: 0.0004061821, z: -1.1641532e-10}
+      rotation: {x: 0.14125754, y: -0.7066671, z: -0.10453603, w: -0.6853758}
+      scale: {x: 0.9999999, y: 0.9999998, z: 0.9999999}
+    - name: Bone.004.L
+      parentName: Bone.025.L
+      position: {x: 3.7252902e-11, y: 0.0010046383, z: -1.6763806e-10}
+      rotation: {x: 0.0020092505, y: 0.015654832, z: 0.041953456, w: 0.9989949}
+      scale: {x: 1.0000005, y: 1.0000008, z: 1.0000001}
+    - name: Bone.004.L.001
+      parentName: Bone.004.L
+      position: {x: 2.9802322e-10, y: 0.0013191436, z: 2.6077032e-10}
+      rotation: {x: 0.07029946, y: -0.026921527, z: -0.017338468, w: 0.99701184}
+      scale: {x: 1.0000004, y: 1.0000006, z: 1.0000004}
+    - name: Bone.010.L
+      parentName: Bone.004.L.001
+      position: {x: 0.00011669423, y: 0.00038258443, z: 0.000046197027}
+      rotation: {x: -0.033971917, y: 0.013113821, z: -0.019248923, w: 0.9991514}
+      scale: {x: 1.0000004, y: 1, z: 1.0000002}
+    - name: Bone.011.L
+      parentName: Bone.010.L
+      position: {x: -2.4214386e-10, y: 0.00009634928, z: -5.0291415e-10}
+      rotation: {x: -0.008644635, y: -0.005067026, z: 0.0020432929, w: 0.9999477}
+      scale: {x: 1.0000006, y: 1, z: 1.0000008}
+    - name: Bone.012.L
+      parentName: Bone.011.L
+      position: {x: 1.11758706e-10, y: 0.00007624132, z: 7.1711836e-10}
+      rotation: {x: 0.012637412, y: -0.012818355, z: 0.0033369176, w: 0.99983245}
+      scale: {x: 1.0000001, y: 1.0000006, z: 0.99999994}
+    - name: Bone.012.L_end
+      parentName: Bone.012.L
+      position: {x: -0, y: 0.00010000011, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.016.L
+      parentName: Bone.004.L.001
+      position: {x: 0.000038360264, y: 0.00039073022, z: 0.000021721888}
+      rotation: {x: -0.045786645, y: -0.0021110035, z: -0.008004818, w: 0.9989169}
+      scale: {x: 1.0000001, y: 0.99999976, z: 1.0000006}
+    - name: Bone.017.L
+      parentName: Bone.016.L
+      position: {x: -5.5879353e-11, y: 0.00010605031, z: -2.9802322e-10}
+      rotation: {x: 0.036609378, y: 0.0022806108, z: 0.013102355, w: 0.9992412}
+      scale: {x: 0.9999998, y: 1.0000004, z: 0.9999998}
+    - name: Bone.018.L
+      parentName: Bone.017.L
+      position: {x: -0, y: 0.00011530379, z: 4.6566126e-11}
+      rotation: {x: 0.028839454, y: -0.0000061918972, z: 0.02873064, w: 0.99917114}
+      scale: {x: 1.000001, y: 1.0000001, z: 1.0000006}
+    - name: Bone.018.L_end
+      parentName: Bone.018.L
+      position: {x: -0, y: 0.00011530373, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.019.L
+      parentName: Bone.004.L.001
+      position: {x: -0.000041262618, y: 0.0003949098, z: 0.000005574771}
+      rotation: {x: -0.054516897, y: -0.0124990605, z: 0.0036834858, w: 0.99842787}
+      scale: {x: 1.0000004, y: 1.0000002, z: 1.0000008}
+    - name: Bone.020.L
+      parentName: Bone.019.L
+      position: {x: 1.8626451e-11, y: 0.00015567159, z: 2.188608e-10}
+      rotation: {x: 0.037653193, y: 0.001635992, z: 0.010292827, w: 0.9992366}
+      scale: {x: 0.9999999, y: 0.99999964, z: 0.99999964}
+    - name: Bone.021.L
+      parentName: Bone.020.L
+      position: {x: 5.5879353e-11, y: 0.000105276005, z: 4.6100465e-10}
+      rotation: {x: 0.02102335, y: -0.00048310985, z: 0.009579946, w: 0.999733}
+      scale: {x: 0.99999964, y: 1.0000001, z: 1.0000001}
+    - name: Bone.021.L_end
+      parentName: Bone.021.L
+      position: {x: -0, y: 0.000105276704, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.022.L
+      parentName: Bone.004.L.001
+      position: {x: -0.00011753893, y: 0.00038885663, z: -0.00004659467}
+      rotation: {x: -0.04485104, y: 0.04178894, z: -0.011534302, w: 0.99805266}
+      scale: {x: 1.0000002, y: 1, z: 1.000001}
+    - name: Bone.023.L
+      parentName: Bone.022.L
+      position: {x: -1.44355e-10, y: 0.00013205069, z: 2.7939676e-10}
+      rotation: {x: 0.02167718, y: -0.00097602594, z: 0.018181302, w: 0.9995993}
+      scale: {x: 1.0000002, y: 1, z: 1}
+    - name: Bone.024.L
+      parentName: Bone.023.L
+      position: {x: 6.519258e-11, y: 0.00010182537, z: -4.9825755e-10}
+      rotation: {x: 0.036063336, y: -0.0047058575, z: 0.016987326, w: 0.9991941}
+      scale: {x: 0.9999997, y: 1.0000005, z: 1.0000002}
+    - name: Bone.024.L_end
+      parentName: Bone.024.L
+      position: {x: -0, y: 0.00010182535, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.014.L
+      parentName: Bone.004.L.001
+      position: {x: -0.00017372268, y: 0.00019304722, z: -0.00009924394}
+      rotation: {x: -0.29822344, y: 0.09685956, z: 0.16042721, w: 0.9359189}
+      scale: {x: 1.0000002, y: 0.99999994, z: 1.0000011}
+    - name: Bone.015.L
+      parentName: Bone.014.L
+      position: {x: -1.7695129e-10, y: 0.00019425154, z: -3.4691766e-10}
+      rotation: {x: 0.039799232, y: 0.005296855, z: -0.08751948, w: 0.99535334}
+      scale: {x: 1.0000011, y: 1.0000006, z: 1.0000008}
+    - name: Bone.015.L_end
+      parentName: Bone.015.L
+      position: {x: -0, y: 0.00019425176, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.031.L
+      parentName: Bone
+      position: {x: 1.4392191e-18, y: 0.000741245, z: 0}
+      rotation: {x: 0.69322956, y: -0.19655576, z: -0.6767093, w: -0.15120552}
+      scale: {x: 1.0000015, y: 1.0000006, z: 1.0000001}
+    - name: Bone.032.L
+      parentName: Bone.031.L
+      position: {x: 1.36788e-11, y: 0.0010880028, z: -8.9639796e-11}
+      rotation: {x: 0.23234975, y: 0.19041577, z: 0.10755887, w: -0.947727}
+      scale: {x: 0.9999994, y: 1.0000006, z: 1.0000001}
+    - name: Bone.033.L
+      parentName: Bone.032.L
+      position: {x: -1.16415315e-11, y: 0.0014104551, z: -5.3551046e-11}
+      rotation: {x: -0.016939133, y: -0.001781255, z: 0.033878274, w: 0.9992808}
+      scale: {x: 0.99999994, y: 0.9999994, z: 1.0000002}
+    - name: Bone.034.L
+      parentName: Bone.033.L
+      position: {x: -1.6298145e-11, y: 0.002133054, z: 1.8044375e-11}
+      rotation: {x: 0.1971794, y: -0.012536328, z: 0.6775705, w: 0.7084217}
+      scale: {x: 1.0000004, y: 0.99999964, z: 1.0000012}
+    - name: Bone.035.L
+      parentName: Bone.034.L
+      position: {x: 8.1490726e-12, y: 0.0004627451, z: -1.0710209e-10}
+      rotation: {x: -0.005974308, y: 0.0034636224, z: -0.092682354, w: 0.9956718}
+      scale: {x: 0.99999994, y: 0.9999998, z: 0.9999994}
+    - name: Bone.035.L_end
+      parentName: Bone.035.L
+      position: {x: -0, y: 0.00046274552, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.031.R
+      parentName: Bone
+      position: {x: 1.4392191e-18, y: 0.000741245, z: 0}
+      rotation: {x: 0.6932297, y: 0.19655544, z: 0.67670935, w: -0.1512057}
+      scale: {x: 0.99999964, y: 1.0000001, z: 0.99999994}
+    - name: Bone.032.R
+      parentName: Bone.031.R
+      position: {x: 5.2386893e-12, y: 0.0010880037, z: 1.2805685e-11}
+      rotation: {x: -0.23234865, y: 0.19041581, z: 0.10755881, w: 0.94772726}
+      scale: {x: 1.0000011, y: 1.0000013, z: 1.0000011}
+    - name: Bone.033.R
+      parentName: Bone.032.R
+      position: {x: 3.259629e-11, y: 0.0014104567, z: -4.1327438e-11}
+      rotation: {x: -0.016938817, y: 0.001781329, z: -0.033878166, w: 0.9992808}
+      scale: {x: 1.0000005, y: 1.0000006, z: 1.0000006}
+    - name: Bone.034.R
+      parentName: Bone.033.R
+      position: {x: -4.6566128e-12, y: 0.0021330537, z: -9.3132255e-12}
+      rotation: {x: 0.19717833, y: 0.012534495, z: -0.6775714, w: 0.7084212}
+      scale: {x: 0.99999905, y: 1.0000004, z: 0.9999991}
+    - name: Bone.035.R
+      parentName: Bone.034.R
+      position: {x: -6.984919e-12, y: 0.00046274523, z: 8.1490726e-12}
+      rotation: {x: -0.0059744557, y: -0.0034624008, z: 0.092682175, w: 0.9956718}
+      scale: {x: 1.0000002, y: 1.0000004, z: 1.0000005}
+    - name: Bone.035.R_end
+      parentName: Bone.035.R
+      position: {x: -0, y: 0.00046274508, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Camera
+      parentName: Jumping(Clone)
+      position: {x: -7.3588915, y: 4.958309, z: 6.925791}
+      rotation: {x: 0.09062847, y: 0.89379627, z: -0.20997298, w: 0.3857799}
+      scale: {x: 100, y: 100.00001, z: 99.99999}
+    - name: Light
+      parentName: Jumping(Clone)
+      position: {x: -4.0762453, y: 5.903862, z: -1.005454}
+      rotation: {x: 0.52327543, y: -0.34203392, z: 0.72694236, w: 0.28416622}
+      scale: {x: 100.00001, y: 100, z: 100}
+    - name: Robot
+      parentName: Jumping(Clone)
+      position: {x: -0.06276745, y: 0.12264085, z: -0.08173498}
+      rotation: {x: -0.0000000055575597, y: -0.0000000019371023, z: -0.000000003327221,
+        w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

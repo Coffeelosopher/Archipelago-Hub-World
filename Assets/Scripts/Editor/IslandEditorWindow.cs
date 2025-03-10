@@ -161,7 +161,7 @@ public class IslandPreviewWindow : EditorWindow
     [InitializeOnLoadMethod]
     private static void Initialize()
     {
-        EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
+        //EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
     }
 
     /// <summary>
