@@ -149,6 +149,7 @@ public class CameraThirdPerson : MonoBehaviour
     
     public void OnValidate()
     {
+        if(Camera.main == null)
         Camera.main.fieldOfView = fieldOfView;
     }
 
