@@ -36,6 +36,7 @@ public class CompassNeedle : MonoBehaviour
         transform.localRotation = Quaternion.Euler(0, 0, needleRotation);
 
         float playerPosY = GameObject.FindGameObjectWithTag("Player").transform.position.y;
+        
         if (target.y > playerPosY + 10)
         {
             up_arrow.SetActive(true);
