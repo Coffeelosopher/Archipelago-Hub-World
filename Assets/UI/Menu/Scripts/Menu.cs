@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -14,10 +16,8 @@ public class Menu : MonoBehaviour
     public void onHubButton()
     {
         menuCanvas.SetActive(false);
-        
         Player.SetActive(false);
         
-          
         SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene().name);
         SceneManager.LoadSceneAsync(Global.Manager.mainHubPath, LoadSceneMode.Additive).completed += (op) =>
         {
@@ -47,11 +47,15 @@ public class Menu : MonoBehaviour
     public void onResumeButton()
     {
         menuCanvas.SetActive(false);
-        Cursor.lockState = CursorLockMode.None; 
+        Cursor.lockState = CursorLockMode.Locked; 
         Cursor.visible = false;
         Time.timeScale = 1;
     }
     
+    /// <summary>
+    /// Handles the event when the Analyze button is pressed.
+    /// Resumes the game, disables all players and cameras, and activates the main player.
+    /// </summary>
     public void onAnalyzeButton()
     {
         onResumeButton();
@@ -60,6 +64,29 @@ public class Menu : MonoBehaviour
         Player.SetActive(true);
     }
     
+    /// <summary>
+    /// Handles the event when the Restart Level button is pressed.
+    /// Deactivates the menu canvas and player, unloads the current scene, and reloads it.
+    /// </summary>
+    public void onRestartLevelButton()
+    {
+        String activeScenePath = SceneManager.GetActiveScene().path;
+        String activeSceneName = Path.GetFileNameWithoutExtension(activeScenePath);
+        
+        menuCanvas.SetActive(false);
+        Player.SetActive(false);
+        
+        SceneManager.UnloadSceneAsync(activeSceneName);
+        SceneManager.LoadSceneAsync(activeScenePath, LoadSceneMode.Additive).completed += (op) =>
+        {
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName(activeSceneName));
+        };
+        Time.timeScale = 1f;
+    }
+    
+    /// <summary>
+    /// Disables all game objects tagged as "Player".
+    /// </summary>
     private void DisableAllPlayers()
     {
         GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
@@ -69,6 +96,10 @@ public class Menu : MonoBehaviour
         }
     }
     
+    /// <summary>
+    /// Disables all cameras except those that are children of the Player object.
+    /// Also disables the CameraManager if it exists.
+    /// </summary>
     private void DisableAllCameras()
     {
         GameObject[] cameras = GameObject.FindGameObjectsWithTag("MainCamera");
