@@ -2,20 +2,28 @@ using System;
 using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
+using UnityEditor;
 
 public class Menu : MonoBehaviour
 {
-    
     public GameObject Player;
     public TimeStopper ts;
+    public TMP_Text analyzeButtonText;
     
     [SerializeField] private GameObject menuCanvas;
+
+    private bool isAnalyzing = false;
+    private GameObject levelMainCamera;
+    
     /// <summary>
     /// Handles the event when the Hub button is pressed.
     /// Deactivates the menu canvas, unloads the current scene, and loads the main hub scene.
     /// </summary>
     public void onHubButton()
     {
+        if (isAnalyzing) onAnalyzeButton();
+        
         menuCanvas.SetActive(false);
         Player.SetActive(false);
         
@@ -60,14 +68,32 @@ public class Menu : MonoBehaviour
     public void onAnalyzeButton()
     {
         onResumeButton();
-        // DisableAllPlayers();
-        DisableAllCameras();   
-
-        RelocateMainPlayer();
-        Player.SetActive(true);
-    
-        ts.PauseScene();
-        ts.toggleL = true;
+        if (!isAnalyzing)
+        {
+            // DisableAllPlayers();
+            
+            RelocateMainPlayer();
+            Player.SetActive(true);
+            
+            DisableLevelCameras();  
+        
+            ts.PauseScene();
+            ts.toggleL = true;
+            
+            analyzeButtonText.text = "Stop Analyzing";
+        }
+        else
+        {
+            Player.SetActive(false);
+            EnableLevelCamera();  
+            
+            ts.ResumeScene();
+            ts.ReactivateScripts(ts.deactivatedPlayerScripts);
+            ts.toggleL = false;
+            
+            analyzeButtonText.text = "Analyze";
+        }
+        isAnalyzing = !isAnalyzing;
     }
     
     /// <summary>
@@ -77,65 +103,70 @@ public class Menu : MonoBehaviour
     /// If no valid position is found, it moves the player up by 5 units as a fallback.
     /// </summary>
     private void RelocateMainPlayer()
+{
+    GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
+    foreach (GameObject p in players)
     {
-        GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
-        foreach (GameObject player in players)
+        if (p != Player)
         {
-            if (player != Player)
-            {
-                Player.transform.position = players[0].transform.position;
-                return;
-            }
+            // Apply a horizontal offset (e.g., 2 units on X and Z) to position the Player around the existing one.
+            Vector3 offset = new Vector3(2f, 0f, 2f); // Adjust this offset as needed
+            Player.transform.position = p.transform.position + offset;
+            return;
         }
-        
-        Vector3 basePosition = Player.transform.position;
-        float checkRadius = 5.0f; // Should match player's collider size
-        bool positionFound = false;
-        int attempts = 0;
-        
-        // Check positions in expanding concentric circles
-        Vector3[] directions = {
-            Vector3.forward, Vector3.back, 
-            Vector3.left, Vector3.right,
-            new Vector3(1, 0, 1).normalized,
-            new Vector3(-1, 0, 1).normalized,
-            new Vector3(1, 0, -1).normalized,
-            new Vector3(-1, 0, -1).normalized
-        };
-        
-        while (!positionFound && attempts < 5)
+    }
+    
+    // If no other player exists, search for a valid position in expanding concentric circles.
+    Vector3 basePosition = Player.transform.position;
+    float checkRadius = 5.0f; // Should match player's collider size
+    bool positionFound = false;
+    int attempts = 0;
+    
+    // Check positions in expanding concentric circles
+    Vector3[] directions = {
+        Vector3.forward, Vector3.back, 
+        Vector3.left, Vector3.right,
+        new Vector3(1, 0, 1).normalized,
+        new Vector3(-1, 0, 1).normalized,
+        new Vector3(1, 0, -1).normalized,
+        new Vector3(-1, 0, -1).normalized
+    };
+    
+    while (!positionFound && attempts < 5)
+    {
+        foreach (Vector3 dir in directions)
         {
-            foreach (Vector3 dir in directions)
-            {
-                Vector3 candidatePos = basePosition + dir * (2 * attempts);
-                Collider[] colliders = Physics.OverlapSphere(candidatePos, checkRadius);
-            
-                bool valid = true;
-                foreach (Collider col in colliders)
-                {
-                    if (!col.isTrigger && col.gameObject != Player)
-                    {
-                        valid = false;
-                        break;
-                    }
-                }
+            Vector3 candidatePos = basePosition + dir * (2 * attempts);
+            Collider[] colliders = Physics.OverlapSphere(candidatePos, checkRadius);
         
-                if (valid)
+            bool valid = true;
+            foreach (Collider col in colliders)
+            {
+                if (!col.isTrigger && col.gameObject != Player)
                 {
-                    Player.transform.position = candidatePos;
-                    positionFound = true;
+                    valid = false;
                     break;
                 }
             }
-            attempts++;
+    
+            if (valid)
+            {
+                Player.transform.position = candidatePos;
+                positionFound = true;
+                break;
+            }
         }
-        
-        if (!positionFound)
-        {
-            Player.transform.position += Vector3.up * 5f; // Fallback to elevated position
-            Debug.Log("Used fallback position");
-        }
+        attempts++;
     }
+    
+    if (!positionFound)
+    {
+        // Instead of elevating the player, apply a fallback horizontal offset.
+        Player.transform.position += new Vector3(2f, 0f, 2f);
+        Debug.Log("Used fallback position");
+    }
+}
+
     
     /// <summary>
     /// Handles the event when the Restart Level button is pressed.
@@ -143,6 +174,8 @@ public class Menu : MonoBehaviour
     /// </summary>
     public void onRestartLevelButton()
     {
+        if (isAnalyzing) onAnalyzeButton();
+        
         String activeScenePath = SceneManager.GetActiveScene().path;
         String activeSceneName = Path.GetFileNameWithoutExtension(activeScenePath);
         
@@ -172,21 +205,18 @@ public class Menu : MonoBehaviour
     }
     
     /// <summary>
-    /// Disables all cameras except those that are children of the Player object.
+    /// Disables all cameras tagged as "MainCamera" that are not children of the Player.
     /// Also disables the CameraManager if it exists.
     /// </summary>
-    private void DisableAllCameras()
+    private void DisableLevelCameras()
     {
         GameObject[] cameras = GameObject.FindGameObjectsWithTag("MainCamera");
         foreach (GameObject camera in cameras)
         {
             // check if camera is child of any level of Player
-            if (camera.transform.IsChildOf(Player.transform))
+            if (!camera.transform.IsChildOf(Player.transform))
             {
-                camera.SetActive(true);
-            }
-            else
-            {
+                if (camera.activeSelf) levelMainCamera = camera;
                 camera.SetActive(false);
             }
         }
@@ -196,6 +226,21 @@ public class Menu : MonoBehaviour
         if (cameraManager != null)
         {
             cameraManager.SetActive(false);
+        }
+    }
+    
+    /// <summary>
+    /// Enables the main level camera and the CameraManager if they exist.
+    /// </summary>
+    private void EnableLevelCamera()
+    {
+        levelMainCamera.SetActive(true);
+        
+        // get the camera manager by name
+        GameObject cameraManager = GameObject.Find("CameraManager");
+        if (cameraManager != null)
+        {
+            cameraManager.SetActive(true);
         }
     }
 }

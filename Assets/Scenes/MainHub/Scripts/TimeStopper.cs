@@ -14,21 +14,11 @@ public class TimeStopper : MonoBehaviour
     /// <summary>
     /// Toggle to check if the scene is paused.
     /// </summary>
-    public bool toggleL = false;
-
-    /// <summary>
-    /// Stack to keep track of deactivated scripts.
-    /// </summary>
+    [System.NonSerialized] public bool toggleL = false;
+    
     public Stack<MonoBehaviour> deactivatedScripts = new Stack<MonoBehaviour>();
-
-    /// <summary>
-    /// Stack to keep track of stopped rigidbodies.
-    /// </summary>
+    public Stack<MonoBehaviour> deactivatedPlayerScripts = new Stack<MonoBehaviour>();
     public Stack<Rigidbody> stoppedRigidbodies = new Stack<Rigidbody>();
-
-    /// <summary>
-    /// Array to store all rigidbodies in the scene.
-    /// </summary>
     private Rigidbody[] allRigidbodies;
 
     /// <summary>
@@ -84,7 +74,11 @@ public class TimeStopper : MonoBehaviour
             if (script != this && script.enabled)
             {
                 script.enabled = false;
-                if (script.gameObject.CompareTag("Player")) continue;
+                if (script.gameObject.CompareTag("Player"))
+                {
+                    deactivatedPlayerScripts.Push(script);
+                    continue;
+                };
                 deactivatedScripts.Push(script);
             }
         }
@@ -93,26 +87,27 @@ public class TimeStopper : MonoBehaviour
     /// <summary>
     /// Reactivates all previously deactivated scripts.
     /// </summary>
-    public void ReactivateScripts()
+    public void ReactivateScripts(Stack<MonoBehaviour> scripts)
     {
-        foreach (MonoBehaviour script in deactivatedScripts)
+        foreach (MonoBehaviour script in scripts)
         {
             script.enabled = true;
             Debug.Log($"Reactivated script: {script.GetType().Name} on {script.gameObject.name}");
         }
-        deactivatedScripts.Clear();
+        scripts.Clear();
     }
 
     /// <summary>
     /// Resumes the scene by reactivating scripts and making rigidbodies non-kinematic.
     /// </summary>
-    void ResumeScene()
+    public void ResumeScene()
     {
         foreach (Rigidbody rb in stoppedRigidbodies)
         {
             rb.isKinematic = false; // Resume movement
-            ReactivateScripts();
+            ReactivateScripts(deactivatedScripts);
         }
         stoppedRigidbodies.Clear();
     }
+    
 }
