@@ -7,6 +7,7 @@ public class Menu : MonoBehaviour
 {
     
     public GameObject Player;
+    public TimeStopper ts;
     
     [SerializeField] private GameObject menuCanvas;
     /// <summary>
@@ -61,8 +62,79 @@ public class Menu : MonoBehaviour
         onResumeButton();
         // DisableAllPlayers();
         DisableAllCameras();   
+
+        RelocateMainPlayer();
         Player.SetActive(true);
+    
+        ts.PauseScene();
+        ts.toggleL = true;
+    }
+    
+    /// <summary>
+    /// Relocates the main player to a valid position.
+    /// If there are other players, it sets the main player's position to the first other player's position.
+    /// Otherwise, it searches for a valid position in expanding concentric circles.
+    /// If no valid position is found, it moves the player up by 5 units as a fallback.
+    /// </summary>
+    private void RelocateMainPlayer()
+    {
+        GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
+        foreach (GameObject player in players)
+        {
+            if (player != Player)
+            {
+                Player.transform.position = players[0].transform.position;
+                return;
+            }
+        }
         
+        Vector3 basePosition = Player.transform.position;
+        float checkRadius = 5.0f; // Should match player's collider size
+        bool positionFound = false;
+        int attempts = 0;
+        
+        // Check positions in expanding concentric circles
+        Vector3[] directions = {
+            Vector3.forward, Vector3.back, 
+            Vector3.left, Vector3.right,
+            new Vector3(1, 0, 1).normalized,
+            new Vector3(-1, 0, 1).normalized,
+            new Vector3(1, 0, -1).normalized,
+            new Vector3(-1, 0, -1).normalized
+        };
+        
+        while (!positionFound && attempts < 5)
+        {
+            foreach (Vector3 dir in directions)
+            {
+                Vector3 candidatePos = basePosition + dir * (2 * attempts);
+                Collider[] colliders = Physics.OverlapSphere(candidatePos, checkRadius);
+            
+                bool valid = true;
+                foreach (Collider col in colliders)
+                {
+                    if (!col.isTrigger && col.gameObject != Player)
+                    {
+                        valid = false;
+                        break;
+                    }
+                }
+        
+                if (valid)
+                {
+                    Player.transform.position = candidatePos;
+                    positionFound = true;
+                    break;
+                }
+            }
+            attempts++;
+        }
+        
+        if (!positionFound)
+        {
+            Player.transform.position += Vector3.up * 5f; // Fallback to elevated position
+            Debug.Log("Used fallback position");
+        }
     }
     
     /// <summary>

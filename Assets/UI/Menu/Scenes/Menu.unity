@@ -832,6 +832,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Player: {fileID: 1727486359}
+  ts: {fileID: 1959595985}
   menuCanvas: {fileID: 1067239197}
 --- !u!1 &1082808439
 GameObject:
@@ -1987,6 +1988,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+--- !u!114 &1959595985 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2022052640236855919, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+  m_PrefabInstance: {fileID: 1959595984}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727486359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3aa0e0652b7c3834ebdfb36bd8bbc29c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1986786354
 GameObject:
   m_ObjectHideFlags: 0
