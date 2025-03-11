@@ -33,7 +33,12 @@ public class IslandSelector : MonoBehaviour
         islandSelectorCanvas.SetActive(true); // Hide menu at start
 
         _playersAndWorlds = ExtractPlayersAndWorlds();
-        Debug.Log(_playersAndWorlds);
+        
+        // Add player buttons to the scroll view
+        foreach (string player in _playersAndWorlds.Keys)
+        {
+            AddPlayerButton(player);
+        }
     }
 
     // Update is called once per frame
