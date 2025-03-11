@@ -27,7 +27,7 @@ EditorBuildSettings:
     path: Assets/CoreLevels/testScene/Scenes/testScene.unity
     guid: 7e7f0f481f5b08742a6af0d93e60ed30
   - enabled: 1
-    path: Assets/UI/Island Selector/Scenes/IslandSelector.unity
+    path: Assets/UI/IslandSelector/Scenes/IslandSelector.unity
     guid: 18b6dbf7333aed54594ab6a8d898ccbc
   - enabled: 1
     path: Assets/UI/Menu/Scenes/Menu.unity
