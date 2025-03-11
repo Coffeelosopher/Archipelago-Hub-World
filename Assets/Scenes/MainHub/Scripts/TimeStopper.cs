@@ -19,12 +19,12 @@ public class TimeStopper : MonoBehaviour
     /// <summary>
     /// Stack to keep track of deactivated scripts.
     /// </summary>
-    private Stack<MonoBehaviour> deactivatedScripts = new Stack<MonoBehaviour>();
+    public Stack<MonoBehaviour> deactivatedScripts = new Stack<MonoBehaviour>();
 
     /// <summary>
     /// Stack to keep track of stopped rigidbodies.
     /// </summary>
-    private Stack<Rigidbody> stoppedRigidbodies = new Stack<Rigidbody>();
+    public Stack<Rigidbody> stoppedRigidbodies = new Stack<Rigidbody>();
 
     /// <summary>
     /// Array to store all rigidbodies in the scene.

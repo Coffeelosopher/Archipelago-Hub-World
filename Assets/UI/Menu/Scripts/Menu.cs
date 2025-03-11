@@ -154,6 +154,8 @@ public class Menu : MonoBehaviour
         {
             SceneManager.SetActiveScene(SceneManager.GetSceneByName(activeSceneName));
         };
+        ts.deactivatedScripts.Clear();
+        ts.stoppedRigidbodies.Clear();
         Time.timeScale = 1f;
     }
     
