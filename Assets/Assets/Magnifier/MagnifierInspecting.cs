@@ -28,6 +28,8 @@ public class MagnifyingGlass : MonoBehaviour
     [Header("UI References")]
     public GameObject inspectionPanel;
     public GameObject tooltipPanel;
+
+    public GameObject scrollAreaContent;
     //public GameObject pathPanel;
     //public Text objectNameText;
     //public Text componentDataText;

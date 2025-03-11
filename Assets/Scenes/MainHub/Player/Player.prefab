@@ -1308,6 +1308,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Player: {fileID: 8174068177505192748}
+  toggleL: 0
 --- !u!114 &675801294927944564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1622,6 +1623,7 @@ MonoBehaviour:
   scaleMultiplier: 1.1
   inspectionPanel: {fileID: 9004422789278180582}
   tooltipPanel: {fileID: 0}
+  scrollAreaContent: {fileID: 1300667190519509718}
   prefabBrowserPathText: {fileID: 6703807793527403899}
   magnifierController: {fileID: 8459635595788586967}
 --- !u!1 &8630460610733598277
