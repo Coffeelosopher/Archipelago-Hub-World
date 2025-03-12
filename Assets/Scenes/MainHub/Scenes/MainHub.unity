@@ -325,7 +325,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2019337613}
   m_HandleRect: {fileID: 2019337612}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -511,8 +511,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2, y: 24.5}
-  m_SizeDelta: {x: 500, y: 30}
+  m_AnchoredPosition: {x: 2, y: 13.55}
+  m_SizeDelta: {x: 500, y: 35.475}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &436658727
 MonoBehaviour:
@@ -626,7 +626,7 @@ GameObject:
   - component: {fileID: 490623618}
   - component: {fileID: 490623617}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: InspectCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -768,7 +768,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.59607846}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -867,6 +867,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &611366089 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6224442031339878959, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+  m_PrefabInstance: {fileID: 8024580042276565550}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b88c3ff49660ec44b5d84b4fa29b4d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &669708890
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2333,9 +2344,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1848775900}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.0000019073486}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: 164, y: 516.5}
   m_SizeDelta: {x: -1863, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1993964756
@@ -3011,7 +3022,7 @@ PrefabInstance:
     - target: {fileID: 1123400266243255689, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: sliderPrefab
       value: 
-      objectReference: {fileID: 2403619981666309355, guid: 7b1803762f3978842aeb2f57f4a2e142, type: 3}
+      objectReference: {fileID: 7643351271486336063, guid: b01f07f91b25d544a860abcc33418bea, type: 3}
     - target: {fileID: 1123400266243255689, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: spacerPrefab
       value: 
@@ -3044,6 +3055,10 @@ PrefabInstance:
       propertyPath: inputFieldPrefab
       value: 
       objectReference: {fileID: 983197085835647494, guid: bd4aa42f0019f864db18388577ca2c4c, type: 3}
+    - target: {fileID: 1123400266243255689, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: cameraFirstPerson
+      value: 
+      objectReference: {fileID: 611366089}
     - target: {fileID: 1123400266243255689, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: readOnlyTextPrefab
       value: 

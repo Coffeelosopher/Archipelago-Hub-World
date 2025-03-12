@@ -16,7 +16,7 @@ public class MagnifyingGlass : MonoBehaviour
     public KeyCode toggleInspectKey = KeyCode.Q;
 
     [Header("Player Controller Reference (Optional)")]
-    public MonoBehaviour playerController;
+    public CameraFirstPerson cameraFirstPerson;
 
     [Header("Scale Manipulation")]
     public KeyCode scaleManipulationKey = KeyCode.O;
@@ -39,11 +39,11 @@ public class MagnifyingGlass : MonoBehaviour
     public FontStyles defaultFontStyle = FontStyles.Normal;
 
     [Header("UI Prefabs")]
-    public TMP_InputField inputFieldPrefab;   // For numeric and text fields
+    public TMP_InputField inputFieldPrefab;   // For text (if needed)
     public TMP_Dropdown dropdownPrefab;         // For enum types
-    public TMP_Text readOnlyTextPrefab;         // For read-only display
+    public TMP_Text readOnlyTextPrefab;         // For read-only display and labels
     public Toggle togglePrefab;                 // For bool values
-    public Slider sliderPrefab;                 // For Vector3 slider controls
+    public Slider sliderPrefab;                 // For numeric values and vector sliders
 
     private Camera playerCamera;
     private bool isInspecting;
@@ -61,6 +61,9 @@ public class MagnifyingGlass : MonoBehaviour
         tooltipPanel.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        // Set a fixed width for the content panel to help with layout.
+        componentContentPanel.sizeDelta = new Vector2(600, componentContentPanel.sizeDelta.y);
     }
 
     void EnsureEventSystem()
@@ -97,8 +100,8 @@ public class MagnifyingGlass : MonoBehaviour
         isInspecting = true;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        if (playerController != null)
-            playerController.enabled = false;
+        if (cameraFirstPerson != null)
+            cameraFirstPerson.enabled = false;
         inspectionPanel.SetActive(true);
         tooltipPanel.SetActive(true);
     }
@@ -108,8 +111,8 @@ public class MagnifyingGlass : MonoBehaviour
         isInspecting = false;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        if (playerController != null)
-            playerController.enabled = true;
+        if (cameraFirstPerson != null)
+            cameraFirstPerson.enabled = true;
         inspectionPanel.SetActive(false);
         tooltipPanel.SetActive(false);
         ClearComponentUI();
@@ -154,7 +157,7 @@ public class MagnifyingGlass : MonoBehaviour
 
     private bool ShouldSkipComponent(Component component)
     {
-        string[] skipComponents = { "Transform", "MeshRenderer", "Player", "Collider", "AudioSource" };
+        string[] skipComponents = { "MeshRenderer", "Player", "Collider", "AudioSource" };
         return skipComponents.Contains(component.GetType().Name);
     }
 
@@ -228,7 +231,15 @@ public class MagnifyingGlass : MonoBehaviour
         {
             object value = property.GetValue(component);
             bool isWritable = property.CanWrite;
+            if (component is Transform && property.Name == "localScale")
+            {
+                isWritable = true;
+            }
             CreateUIElement(property.Name, value, property.PropertyType, isWritable, newValue => property.SetValue(component, newValue));
+        }
+        catch (TargetInvocationException tie)
+        {
+            Debug.LogError($"Error processing property {property.Name}: {tie.InnerException?.Message ?? tie.Message}");
         }
         catch (Exception e)
         {
@@ -238,60 +249,57 @@ public class MagnifyingGlass : MonoBehaviour
 
     private void CreateComponentHeader(string headerText)
     {
-        // Instantiate header using a simple TextMeshPro object
-        GameObject header = new GameObject("Header");
-        header.AddComponent<CanvasRenderer>();
-        RectTransform rt = header.AddComponent<RectTransform>();
-        rt.SetParent(componentContentPanel, false);
-
-        TMP_Text tmp = header.AddComponent<TextMeshProUGUI>();
-        tmp.text = headerText;
-        tmp.fontSize = 20;
-        tmp.color = headerColor;
-        tmp.fontStyle = FontStyles.Bold;
-
-        LayoutElement layout = header.AddComponent<LayoutElement>();
+        // Use the readOnlyTextPrefab as a header template.
+        TMP_Text header = Instantiate(readOnlyTextPrefab, componentContentPanel);
+        header.text = headerText;
+        header.fontSize = 30;
+        header.color = headerColor;
+        header.fontStyle = FontStyles.Bold;
+        LayoutElement layout = header.gameObject.AddComponent<LayoutElement>();
         layout.minHeight = 30;
-        layout.preferredWidth = 300;
+        layout.preferredWidth = 600;
     }
 
     private void CreateUIElement(string label, object value, Type type, bool isWritable, Action<object> onValueChanged)
     {
-        // Create a row container that uses a Horizontal Layout Group.
+        // Create a container row with a HorizontalLayoutGroup.
         GameObject row = new GameObject("Row");
         row.AddComponent<CanvasRenderer>();
+        row.transform.SetParent(componentContentPanel, false);
+
         HorizontalLayoutGroup hlg = row.AddComponent<HorizontalLayoutGroup>();
         hlg.spacing = 10;
         hlg.childAlignment = TextAnchor.MiddleLeft;
         hlg.padding = new RectOffset(5, 5, 2, 2);
+        hlg.childControlHeight = true;
+        hlg.childControlWidth = false;
+        hlg.childForceExpandHeight = false;
+        hlg.childForceExpandWidth = false;
         row.AddComponent<LayoutElement>().minHeight = 30;
-        row.transform.SetParent(componentContentPanel, false);
 
+        // Create the label.
         CreateLabel(row.transform, label);
+        // Create the control element.
         CreateControl(row.transform, value, type, isWritable, onValueChanged);
     }
 
     private void CreateLabel(Transform parent, string text)
     {
-        // Instantiate your label prefab if available or create a new TextMeshPro object.
-        GameObject labelObj = new GameObject("Label");
-        labelObj.AddComponent<CanvasRenderer>();
-        RectTransform rt = labelObj.AddComponent<RectTransform>();
-        rt.SetParent(parent, false);
-
-        TMP_Text tmp = labelObj.AddComponent<TextMeshProUGUI>();
-        tmp.text = text;
-        tmp.fontSize = 16;
-        tmp.color = Color.black;
-        tmp.fontStyle = defaultFontStyle;
-
-        LayoutElement layout = labelObj.AddComponent<LayoutElement>();
+        // Use readOnlyTextPrefab as a label template.
+        TMP_Text labelText = Instantiate(readOnlyTextPrefab, parent);
+        labelText.text = text;
+        labelText.fontSize = 25;
+        labelText.color = Color.black;
+        labelText.fontStyle = defaultFontStyle;
+        labelText.enableWordWrapping = false;
+        labelText.overflowMode = TextOverflowModes.Ellipsis;
+        LayoutElement layout = labelText.gameObject.AddComponent<LayoutElement>();
         layout.preferredWidth = 150;
         layout.minWidth = 100;
+        layout.flexibleWidth = 0;
     }
 
-    private void CreateControl(Transform parent, object value, Type type, bool isWritable,
-        Action<object> onValueChanged)
+    private void CreateControl(Transform parent, object value, Type type, bool isWritable, Action<object> onValueChanged)
     {
         if (!isWritable)
         {
@@ -300,46 +308,49 @@ public class MagnifyingGlass : MonoBehaviour
             return;
         }
 
-        // === Boolean: Use Toggle Prefab ===
+        // Boolean: use the toggle prefab.
         if (type == typeof(bool))
         {
             Toggle toggle = Instantiate(togglePrefab, parent);
             toggle.isOn = (bool)value;
             toggle.onValueChanged.AddListener(b => onValueChanged(b));
+            LayoutElement toggleLayout = toggle.gameObject.AddComponent<LayoutElement>();
+            toggleLayout.preferredWidth = 100;
         }
-        // === Integer: Use InputField or Slider Prefab (if range is required, can customize) ===
+        // Integer slider setup
         else if (type == typeof(int))
         {
-            TMP_InputField inputField = Instantiate(inputFieldPrefab, parent);
-            inputField.contentType = TMP_InputField.ContentType.IntegerNumber;
-            inputField.text = value.ToString();
-            inputField.onEndEdit.AddListener(text =>
-            {
-                if (int.TryParse(text, out int newVal))
-                    onValueChanged(newVal);
-            });
+            Slider intSlider = Instantiate(sliderPrefab, parent);
+            intSlider.wholeNumbers = true;
+            intSlider.minValue = -100f;      
+            intSlider.maxValue = 100f;    
+            intSlider.value = (int)value;
+            intSlider.onValueChanged.AddListener(v => onValueChanged((int)v));
+            LayoutElement intLayout = intSlider.gameObject.AddComponent<LayoutElement>();
+            intLayout.preferredWidth = 200;
         }
-        // === Float: Use InputField for arbitrary floats ===
+        // Float slider setup
         else if (type == typeof(float))
         {
-            TMP_InputField inputField = Instantiate(inputFieldPrefab, parent);
-            inputField.contentType = TMP_InputField.ContentType.DecimalNumber;
-            inputField.text = value.ToString();
-            inputField.onEndEdit.AddListener(text =>
-            {
-                if (float.TryParse(text, out float newVal))
-                    onValueChanged(newVal);
-            });
+            Slider floatSlider = Instantiate(sliderPrefab, parent);
+            floatSlider.minValue = -100f;
+            floatSlider.maxValue = 100f;
+            floatSlider.value = (float)value;
+            floatSlider.onValueChanged.AddListener(v => onValueChanged(v));
+            LayoutElement floatLayout = floatSlider.gameObject.AddComponent<LayoutElement>();
+            floatLayout.preferredWidth = 200;
         }
-        // === String: Use InputField Prefab ===
+        // String: use an input field.
         else if (type == typeof(string))
         {
-            TMP_InputField inputField = Instantiate(inputFieldPrefab, parent);
-            inputField.contentType = TMP_InputField.ContentType.Standard;
-            inputField.text = value as string;
-            inputField.onEndEdit.AddListener(newVal => onValueChanged(newVal));
+            TMP_InputField stringInput = Instantiate(inputFieldPrefab, parent);
+            stringInput.contentType = TMP_InputField.ContentType.Standard;
+            stringInput.text = value as string;
+            stringInput.onEndEdit.AddListener(newVal => onValueChanged(newVal));
+            LayoutElement stringLayout = stringInput.gameObject.AddComponent<LayoutElement>();
+            stringLayout.preferredWidth = 200;
         }
-        // === Enum: Use Dropdown Prefab ===
+        // Enum: use the dropdown prefab.
         else if (type.IsEnum)
         {
             TMP_Dropdown dropdown = Instantiate(dropdownPrefab, parent);
@@ -352,101 +363,82 @@ public class MagnifyingGlass : MonoBehaviour
                 object enumValue = Enum.Parse(type, options[index]);
                 onValueChanged(enumValue);
             });
+            LayoutElement dropdownLayout = dropdown.gameObject.AddComponent<LayoutElement>();
+            dropdownLayout.preferredWidth = 200;
         }
-        // === Vector3: Use 3 InputFields in a Horizontal Layout ===
+        // Vector3: create three sliders.
         else if (type == typeof(Vector3))
         {
-            Vector3 vector = (Vector3)value;
-
-            GameObject vectorContainer = new GameObject("Vector3Container");
-            vectorContainer.transform.SetParent(parent, false);
-            HorizontalLayoutGroup layout = vectorContainer.AddComponent<HorizontalLayoutGroup>();
-            layout.spacing = 5;
-            layout.childForceExpandWidth = false;
-            layout.childForceExpandHeight = false;
-
-            void CreateVectorInputField(float val, Action<float> onValueChangedAxis)
-            {
-                TMP_InputField inputField = Instantiate(inputFieldPrefab, vectorContainer.transform);
-                inputField.contentType = TMP_InputField.ContentType.DecimalNumber;
-                inputField.text = val.ToString();
-                inputField.onEndEdit.AddListener(text =>
-                {
-                    if (float.TryParse(text, out float newVal))
-                        onValueChangedAxis(newVal);
-                });
-            }
-
-            CreateVectorInputField(vector.x, newX => onValueChanged(new Vector3(newX, vector.y, vector.z)));
-            CreateVectorInputField(vector.y, newY => onValueChanged(new Vector3(vector.x, newY, vector.z)));
-            CreateVectorInputField(vector.z, newZ => onValueChanged(new Vector3(vector.x, vector.y, newZ)));
+            Vector3 vec = (Vector3)value;
+            CreateVectorSlider(parent, "X", vec.x, v => { vec.x = v; onValueChanged(vec); });
+            CreateVectorSlider(parent, "Y", vec.y, v => { vec.y = v; onValueChanged(vec); });
+            CreateVectorSlider(parent, "Z", vec.z, v => { vec.z = v; onValueChanged(vec); });
         }
-        // === Default: Read-Only Text if unsupported type ===
+        // Vector2: create two sliders.
+        else if (type == typeof(Vector2))
+        {
+            Vector2 vec = (Vector2)value;
+            CreateVectorSlider(parent, "X", vec.x, v => { vec.x = v; onValueChanged(vec); });
+            CreateVectorSlider(parent, "Y", vec.y, v => { vec.y = v; onValueChanged(vec); });
+        }
+        // Fallback: use an input field.
         else
         {
-            TMP_Text roText = Instantiate(readOnlyTextPrefab, parent);
-            roText.text = value?.ToString() ?? "null";
+            TMP_InputField input = Instantiate(inputFieldPrefab, parent);
+            input.contentType = TMP_InputField.ContentType.Standard;
+            input.text = value?.ToString() ?? "";
+            input.onEndEdit.AddListener(str =>
+            {
+                try
+                {
+                    var converted = Convert.ChangeType(str, type);
+                    onValueChanged(converted);
+                }
+                catch
+                {
+                    Debug.LogWarning($"Failed to convert '{str}' to {type.Name}");
+                }
+            });
+            LayoutElement defaultLayout = input.gameObject.AddComponent<LayoutElement>();
+            defaultLayout.preferredWidth = 200;
         }
     }
 
-
-  
-
-    private void CreateVector3Control(Transform parent, Vector3 value, Action<object> callback)
+    private void CreateVectorSlider(Transform parent, string label, float value, Action<float> onValueChanged)
     {
-        // Create a container that will hold three sliders (one for each axis)
-        GameObject container = new GameObject("Vector3");
-        container.transform.SetParent(parent, false);
-        HorizontalLayoutGroup hlg = container.AddComponent<HorizontalLayoutGroup>();
+        // Create a container row.
+        GameObject row = new GameObject($"{label} Row");
+        row.AddComponent<CanvasRenderer>();
+        row.transform.SetParent(parent, false);
+
+        HorizontalLayoutGroup hlg = row.AddComponent<HorizontalLayoutGroup>();
         hlg.spacing = 5;
+        hlg.childAlignment = TextAnchor.MiddleLeft;
+        hlg.childControlHeight = true;
+        hlg.childControlWidth = false;
+        hlg.childForceExpandHeight = false;
+        hlg.childForceExpandWidth = false;
+        row.AddComponent<LayoutElement>().preferredWidth = 200;
 
-        CreateVectorComponentField("X", value.x, container.transform, f => {
-            callback(new Vector3(f, value.y, value.z));
-        });
-        CreateVectorComponentField("Y", value.y, container.transform, f => {
-            callback(new Vector3(value.x, f, value.z));
-        });
-        CreateVectorComponentField("Z", value.z, container.transform, f => {
-            callback(new Vector3(value.x, value.y, f));
-        });
-    }
+        // Create label for the slider.
+        TMP_Text sliderLabel = Instantiate(readOnlyTextPrefab, row.transform);
+        sliderLabel.text = label;
+        sliderLabel.fontSize = 14;
+        sliderLabel.color = Color.gray;
+        sliderLabel.enableWordWrapping = false;
+        sliderLabel.overflowMode = TextOverflowModes.Ellipsis;
+        LayoutElement labelLayout = sliderLabel.gameObject.AddComponent<LayoutElement>();
+        labelLayout.preferredWidth = 30;
+        labelLayout.minWidth = 30;
 
-    private void CreateVectorComponentField(string axis, float value, Transform parent, Action<float> callback)
-    {
-        // For each axis, instantiate a slider prefab and a label if needed.
-        GameObject field = new GameObject(axis + "Field");
-        field.transform.SetParent(parent, false);
-        VerticalLayoutGroup vlg = field.AddComponent<VerticalLayoutGroup>();
-        vlg.spacing = 2;
-        vlg.childAlignment = TextAnchor.MiddleCenter;
-
-        // Create axis label (using a simple TextMeshPro object)
-        GameObject axisLabelObj = new GameObject(axis + "Label");
-        axisLabelObj.transform.SetParent(field.transform, false);
-        TMP_Text axisLabel = axisLabelObj.AddComponent<TextMeshProUGUI>();
-        axisLabel.text = axis;
-        axisLabel.fontSize = 14;
-        axisLabel.color = Color.gray;
-
-        // Instantiate the slider prefab.
-        Slider slider = Instantiate(sliderPrefab, field.transform);
+        // Create the slider.
+        Slider slider = Instantiate(sliderPrefab, row.transform);
         slider.minValue = -100f;
         slider.maxValue = 100f;
         slider.value = value;
-        slider.onValueChanged.AddListener(val => callback(val));
-
-        // Optionally, you can add a text display for the slider value (or rely on your slider prefab having one).
-    }
-
-    private bool IsNumericType(Type type)
-    {
-        return Type.GetTypeCode(type) switch
-        {
-            TypeCode.Byte or TypeCode.SByte or TypeCode.UInt16 or TypeCode.UInt32 or
-            TypeCode.UInt64 or TypeCode.Int16 or TypeCode.Int32 or TypeCode.Int64 or
-            TypeCode.Decimal or TypeCode.Double or TypeCode.Single => true,
-            _ => false,
-        };
+        slider.onValueChanged.AddListener(new UnityEngine.Events.UnityAction<float>(onValueChanged));
+        LayoutElement sliderLayout = slider.gameObject.AddComponent<LayoutElement>();
+        sliderLayout.preferredWidth = 150;
     }
 
     private string GetHierarchyPath(GameObject obj)
@@ -463,7 +455,7 @@ public class MagnifyingGlass : MonoBehaviour
 
     private string GetProjectLocation(GameObject target)
     {
-        // Implement actual prefab/path detection if needed
+        // Implement actual prefab/path detection if needed.
         return "Project location not implemented";
     }
 }
