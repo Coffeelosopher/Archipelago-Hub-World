@@ -39,11 +39,13 @@ public class CameraManager : MonoBehaviour
         {
             ShowSecondView();
             RocketCam.FirstPerson = true;
+            RocketCam.GetComponent<Camera>().cullingMask &= ~(1 << LayerMask.NameToLayer("Player Model"));
         }
         else
         {
             ShowMainView();
             RocketCam.FirstPerson = false;
+            RocketCam.GetComponent<Camera>().cullingMask |= (1 << LayerMask.NameToLayer("Player Model"));
         }
     }
     
