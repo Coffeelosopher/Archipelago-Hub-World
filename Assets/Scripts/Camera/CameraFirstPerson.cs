@@ -134,8 +134,10 @@ public class CameraFirstPerson : MonoBehaviour
 
     private void OnValidate()
     {
-        if(Camera.main == null)
-        Camera.main.fieldOfView = fieldOfView;
+        if (Camera.main != null)
+        {
+            Camera.main.fieldOfView = fieldOfView;
+        }
     }
 
     public void initializeRotation()
