@@ -28,14 +28,17 @@ public class MagnifyingGlass : MonoBehaviour
     [Header("UI References")]
     public GameObject inspectionPanel;
     public GameObject tooltipPanel;
-    public GameObject pathPanel;
-    public Text objectNameText;
-    public Text componentDataText;
-    public Text prefabHierarchyPathText;
+
+    public GameObject scrollAreaContent;
+    //public GameObject pathPanel;
+    //public Text objectNameText;
+    //public Text componentDataText;
+    //public Text prefabHierarchyPathText;
     public Text prefabBrowserPathText;
     
 
     private Camera playerCamera;
+    private CameraFirstPerson firstPersonCam;
     private bool isInspecting;
     private GameObject lastInspectedObject;
     private GameObject currentInspectedObject; // Tracks the currently inspected object
@@ -43,11 +46,15 @@ public class MagnifyingGlass : MonoBehaviour
     private static Dictionary<Type, FieldInfo[]> fieldCache = new Dictionary<Type, FieldInfo[]>();
     private static Dictionary<Type, PropertyInfo[]> propertyCache = new Dictionary<Type, PropertyInfo[]>();
 
+    public magnifierController magnifierController;
+    private bool isNavigating;
+
     void Start()
     {
         playerCamera = Camera.main;
         inspectionPanel.SetActive(false);
         tooltipPanel.SetActive(false);
+        firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
 
     }
 
@@ -59,17 +66,30 @@ public class MagnifyingGlass : MonoBehaviour
         {
             CopyToClipboard(prefabBrowserPathText.text);
         }
-        if (isInspecting && Input.GetKeyDown(scaleManipulationKey) && currentInspectedObject != null)
+        if (Input.GetKeyDown(KeyCode.Mouse0) && isInspecting && !isNavigating)
         {
-            currentInspectedObject.transform.localScale *= scaleMultiplier;
+            isNavigating = true;
+            magnifierController.lockMagnifierON = true;
+            firstPersonCam.lockCamera = true;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            Debug.Log("Navigating");
+        }
+        else if (Input.GetKeyDown(KeyCode.Mouse1) && isInspecting && isNavigating)
+        {
+            isNavigating = false;
+            magnifierController.lockMagnifierON = false;
+            firstPersonCam.lockCamera = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            Debug.Log("Not Navigating");
         }
 
     }
 
     private void HandleInspectionInput()
     {
-        if (Input.GetKeyDown(inspectKey))
-        {
+        if (magnifierController.magnifierON || magnifierController.lockMagnifierON){
             StartInspection();
         }
         else if (Input.GetKeyUp(inspectKey))
@@ -138,12 +158,12 @@ public class MagnifyingGlass : MonoBehaviour
 
     private void DisplayObjectInfo(GameObject target)
     {
-        objectNameText.text = target.name;
+        //objectNameText.text = target.name;
 #if UNITY_EDITOR
         prefabBrowserPathText.text = GetProjectLocation(target);
 #endif
-        prefabHierarchyPathText.text = GetHierarchyPath(target);
-        if(prefabHierarchyPathText.text != "" || prefabHierarchyPathText.text != "") pathPanel.SetActive(true);
+        //prefabHierarchyPathText.text = GetHierarchyPath(target);
+        //if(prefabHierarchyPathText.text != "" || prefabHierarchyPathText.text != "") pathPanel.SetActive(true);
 
         StringBuilder sb = new StringBuilder();
         BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
@@ -205,7 +225,7 @@ public class MagnifyingGlass : MonoBehaviour
             sb.AppendLine();
         }
 
-        componentDataText.text = sb.ToString();
+        //componentDataText.text = sb.ToString();
     }
 
     private bool IsFieldSerialized(FieldInfo field)
@@ -245,11 +265,11 @@ public class MagnifyingGlass : MonoBehaviour
 
     private void ClearDisplay()
     {
-        objectNameText.text = "No Object Detected";
-        componentDataText.text = "";
+        //objectNameText.text = "No Object Detected";
+        //componentDataText.text = "";
         prefabBrowserPathText.text = "";
-        prefabHierarchyPathText.text = "";
-        pathPanel.SetActive(false);
+        //prefabHierarchyPathText.text = "";
+        //pathPanel.SetActive(false);
     }
 
     private void CopyToClipboard(string text)

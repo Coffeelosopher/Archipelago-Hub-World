@@ -45,7 +45,9 @@ public class CameraFirstPerson : MonoBehaviour
     private float currentMouseY;  // Mouse input Y
     private float bobbingTimer = 0f; // Timer for bobbing effect
     private PlayerController playerController; // Reference to the player controller
+    public bool lockCamera = false; // Lock the camera movement
 
+    
     private void Start()
     {
         // Lock and hide the cursor
@@ -64,16 +66,19 @@ public class CameraFirstPerson : MonoBehaviour
     
     private void Update()
     {
-        // Get mouse input
-        currentMouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
-        currentMouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+        if (!lockCamera)
+        {
+            // Get mouse input
+            currentMouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
+            currentMouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
 
-        // Adjust vertical rotation (inverting Y input)
-        rotationX -= currentMouseY;
-        rotationX = Mathf.Clamp(rotationX, minVerticalAngle, maxVerticalAngle);
+            // Adjust vertical rotation (inverting Y input)
+            rotationX -= currentMouseY;
+            rotationX = Mathf.Clamp(rotationX, minVerticalAngle, maxVerticalAngle);
 
-        // Adjust horizontal rotation
-        rotationY += currentMouseX;
+            // Adjust horizontal rotation
+            rotationY += currentMouseX;
+        }
     }
     
     private void LateUpdate()
