@@ -2,9 +2,6 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.Serialization;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.LowLevel;
 
 public class MenuManager : MonoBehaviour
 {
@@ -84,7 +81,6 @@ public class MenuManager : MonoBehaviour
     private void rearrangeButtons()
     {
         bool isMainHub = activeSceneName == "MainHub";
-        
         hubButtonText.text = isMainHub ? "Respawn" : "Back to Hub";
         restartLevelButton.SetActive(!isMainHub);
         analyzeButton.SetActive(!isMainHub);
