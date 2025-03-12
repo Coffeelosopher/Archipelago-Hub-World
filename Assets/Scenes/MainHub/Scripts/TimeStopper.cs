@@ -1,17 +1,29 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Class responsible for pausing and resuming the scene by toggling the state of rigidbodies and scripts.
+/// </summary>
 public class TimeStopper : MonoBehaviour
 {
+    /// <summary>
+    /// The player GameObject.
+    /// </summary>
     public GameObject Player;
 
+    /// <summary>
+    /// Toggle to check if the scene is paused.
+    /// </summary>
+    [System.NonSerialized] public bool toggleL = false;
     
-    private bool toggleL = false;
-    private Stack<MonoBehaviour> deactivatedScripts = new Stack<MonoBehaviour>();
-    private Stack<Rigidbody> stoppedRigedbodies = new Stack<Rigidbody>();
+    public Stack<MonoBehaviour> deactivatedScripts = new Stack<MonoBehaviour>();
+    public Stack<MonoBehaviour> deactivatedPlayerScripts = new Stack<MonoBehaviour>();
+    public Stack<Rigidbody> stoppedRigidbodies = new Stack<Rigidbody>();
     private Rigidbody[] allRigidbodies;
 
+    /// <summary>
+    /// Update is called once per frame. Checks for the L key press to toggle pause/resume.
+    /// </summary>
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.L))
@@ -30,47 +42,72 @@ public class TimeStopper : MonoBehaviour
             }
         }
     }
-
-
-    void PauseScene() {
+    
+    /// <summary>
+    /// Pauses the scene by disabling movement scripts and making rigidbodies kinematic.
+    /// </summary>
+    public void PauseScene()
+    {
         allRigidbodies = FindObjectsOfType<Rigidbody>();
 
-        foreach (Rigidbody rb in allRigidbodies) {
-            if (rb.gameObject != Player) {
+        foreach (Rigidbody rb in allRigidbodies)
+        {
+            if (rb.gameObject != Player)
+            {
                 Debug.Log("RB: " + rb.gameObject);
                 DisableMovementScripts(rb.gameObject);
-                rb.isKinematic = true; // Bewegung stoppen
-                stoppedRigedbodies.Push(rb);
+                rb.isKinematic = true; // Stop movement
+                stoppedRigidbodies.Push(rb);
             }
         }
     }
     
-    public void DisableMovementScripts(GameObject obj) {
+    /// <summary>
+    /// Disables all movement scripts on the given GameObject.
+    /// </summary>
+    /// <param name="obj">The GameObject whose scripts will be disabled.</param>
+    public void DisableMovementScripts(GameObject obj)
+    {
         MonoBehaviour[] scripts = obj.GetComponents<MonoBehaviour>();
-        foreach (MonoBehaviour script in scripts) {
-            if (script != this) { // Nicht sich selbst deaktivieren
+        foreach (MonoBehaviour script in scripts)
+        {
+            if (script != this && script.enabled)
+            {
                 script.enabled = false;
+                if (script.gameObject.CompareTag("Player"))
+                {
+                    deactivatedPlayerScripts.Push(script);
+                    continue;
+                };
                 deactivatedScripts.Push(script);
             }
         }
     }
 
-    public void ReactivateScripts()
+    /// <summary>
+    /// Reactivates all previously deactivated scripts.
+    /// </summary>
+    public void ReactivateScripts(Stack<MonoBehaviour> scripts)
     {
-        foreach (MonoBehaviour script in deactivatedScripts)
+        foreach (MonoBehaviour script in scripts)
         {
             script.enabled = true;
             Debug.Log($"Reactivated script: {script.GetType().Name} on {script.gameObject.name}");
         }
-        deactivatedScripts.Clear();
+        scripts.Clear();
     }
 
-
-    void ResumeScene() {
-        foreach (Rigidbody rb in stoppedRigedbodies) {
-            rb.isKinematic = false; // Bewegung fortsetzen
-            ReactivateScripts();
+    /// <summary>
+    /// Resumes the scene by reactivating scripts and making rigidbodies non-kinematic.
+    /// </summary>
+    public void ResumeScene()
+    {
+        foreach (Rigidbody rb in stoppedRigidbodies)
+        {
+            rb.isKinematic = false; // Resume movement
+            ReactivateScripts(deactivatedScripts);
         }
-        stoppedRigedbodies.Clear();
+        stoppedRigidbodies.Clear();
     }
+    
 }

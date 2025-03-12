@@ -94,7 +94,7 @@ public class PlayerFlightSwapper : MonoBehaviour
     /// <summary>
     /// Swaps between flight mode and ground movement mode.
     /// </summary>
-    private void SwapFlightMode()
+    public void SwapFlightMode()
     {
         if (PlayerController.enabled)
         {
