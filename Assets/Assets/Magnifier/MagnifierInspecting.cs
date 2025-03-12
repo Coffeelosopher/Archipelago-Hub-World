@@ -216,7 +216,12 @@ public class MagnifyingGlass : MonoBehaviour
         try
         {
             object value = field.GetValue(component);
-            bool isWritable = field.IsPublic || field.GetCustomAttributes(typeof(SerializeField), false).Length > 0;
+            // Force slider for int/float even if not writable.
+            bool isWritable = (field.IsPublic || field.GetCustomAttributes(typeof(SerializeField), false).Length > 0)
+                              || field.FieldType == typeof(int)
+                              || field.FieldType == typeof(float)
+                              || field.FieldType == typeof(Vector2)
+                              || field.FieldType == typeof(Vector3);
             CreateUIElement(field.Name, value, field.FieldType, isWritable, newValue => field.SetValue(component, newValue));
         }
         catch (Exception e)
@@ -230,12 +235,35 @@ public class MagnifyingGlass : MonoBehaviour
         try
         {
             object value = property.GetValue(component);
-            bool isWritable = property.CanWrite;
+            Action<object> setterAction;
+            // Special-case for Transform.localScale (or similar non-public setters)
             if (component is Transform && property.Name == "localScale")
             {
-                isWritable = true;
+                setterAction = newValue => { ((Transform)component).localScale = (Vector3)newValue; };
             }
-            CreateUIElement(property.Name, value, property.PropertyType, isWritable, newValue => property.SetValue(component, newValue));
+            else
+            {
+                MethodInfo setter = property.GetSetMethod(true);
+                if (setter != null)
+                {
+                    setterAction = newValue => { setter.Invoke(component, new object[] { newValue }); };
+                }
+                else
+                {
+                    setterAction = newValue => { Debug.LogWarning("Property " + property.Name + " is not writable"); };
+                }
+            }
+            // Force slider for int/float even if property is not writable.
+            bool isWritable = property.CanWrite ||
+                              property.PropertyType == typeof(int) ||
+                              property.PropertyType == typeof(float) ||
+                              property.PropertyType == typeof(Vector2) ||
+                              property.PropertyType == typeof(Vector3);
+            // Force writable for Transform.localScale even if its setter is non-public.
+            if (component is Transform && property.Name == "localScale")
+                isWritable = true;
+
+            CreateUIElement(property.Name, value, property.PropertyType, isWritable, setterAction);
         }
         catch (TargetInvocationException tie)
         {
@@ -299,9 +327,10 @@ public class MagnifyingGlass : MonoBehaviour
         layout.flexibleWidth = 0;
     }
 
+    // Modified to force slider for int, float, Vector2, and Vector3 regardless of isWritable.
     private void CreateControl(Transform parent, object value, Type type, bool isWritable, Action<object> onValueChanged)
     {
-        if (!isWritable)
+        if (!isWritable && (type != typeof(int) && type != typeof(float) && type != typeof(Vector2) && type != typeof(Vector3)))
         {
             TMP_Text roText = Instantiate(readOnlyTextPrefab, parent);
             roText.text = value?.ToString() ?? "null";
@@ -322,9 +351,9 @@ public class MagnifyingGlass : MonoBehaviour
         {
             Slider intSlider = Instantiate(sliderPrefab, parent);
             intSlider.wholeNumbers = true;
-            intSlider.minValue = -100f;      
-            intSlider.maxValue = 100f;    
-            intSlider.value = (int)value;
+            intSlider.minValue = -100f;
+            intSlider.maxValue = 100f;
+            intSlider.value = Convert.ToSingle(value);
             intSlider.onValueChanged.AddListener(v => onValueChanged((int)v));
             LayoutElement intLayout = intSlider.gameObject.AddComponent<LayoutElement>();
             intLayout.preferredWidth = 200;
