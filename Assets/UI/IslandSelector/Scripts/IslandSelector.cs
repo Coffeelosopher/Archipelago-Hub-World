@@ -1,6 +1,8 @@
 using System.IO;
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
+using UnityEngine.UI;
 
 public class IslandSelector : MonoBehaviour
 {
@@ -16,7 +18,9 @@ public class IslandSelector : MonoBehaviour
     [SerializeField] private GameObject scrollViewContentPlayers;
     [SerializeField] private GameObject scrollViewContentIslands;
     
-    private Dictionary<string, List<string>> _playersAndWorlds;
+    private static Dictionary<string, List<string>> _playersAndWorlds;
+
+    private static string _selectedPlayerName;
     
     void Start()
     {
@@ -32,7 +36,8 @@ public class IslandSelector : MonoBehaviour
 
         islandSelectorCanvas.SetActive(true); // Hide menu at start
 
-        _playersAndWorlds = ExtractPlayersAndWorlds();
+        _playersAndWorlds = ExtractPlayersAndWorlds();  // Extract players and their worlds from the JSON file
+        _selectedPlayerName = _playersAndWorlds.Keys.First();  // Set the first player in the list as the active player
         
         // Add player buttons to the scroll view
         foreach (string player in _playersAndWorlds.Keys)
@@ -69,9 +74,65 @@ public class IslandSelector : MonoBehaviour
         // Create a new player button
         GameObject playerButton = Instantiate(playerButtonPrefab, scrollViewContentPlayers.transform);
         playerButton.GetComponentInChildren<TMPro.TextMeshProUGUI>().text = playerName;
+        
+        // Get the Button component from the instantiated prefab
+        Button buttonComponent = playerButton.GetComponent<Button>();
+
+        // Add a listener to the button's onClick event
+        if (buttonComponent != null)
+        {
+            buttonComponent.onClick.AddListener(() => OnPlayerButtonClicked(playerName));
+        }
+        else
+        {
+            Debug.LogError("Button component not found on the player button prefab.");
+        }
     }
     
-    public Dictionary<string, List<string>> ExtractPlayersAndWorlds()
+    private void OnPlayerButtonClicked(string playerName)
+    {
+        _selectedPlayerName = playerName; // Set the selected player name
+        
+        // Clear the islands scroll view
+        foreach (Transform child in scrollViewContentIslands.transform)
+        {
+            Destroy(child.gameObject);
+        }
+
+        // Add island buttons to the scroll view
+        foreach (string world in _playersAndWorlds[_selectedPlayerName])
+        {
+            AddIslandButton(world);
+        }
+    }
+    
+    private void AddIslandButton(string worldName)
+    {
+        // Create a new island button
+        GameObject islandButton = Instantiate(islandButtonPrefab, scrollViewContentIslands.transform);
+        islandButton.GetComponentInChildren<TMPro.TextMeshProUGUI>().text = worldName;
+        
+        // Get the Button component from the instantiated prefab
+        Button buttonComponent = islandButton.GetComponent<Button>();
+
+        // Add a listener to the button's onClick event
+        if (buttonComponent != null)
+        {
+            buttonComponent.onClick.AddListener(() => OnIslandButtonClicked(worldName));
+        }
+        else
+        {
+            Debug.LogError("Button component not found on the island button prefab.");
+        }
+    }
+    
+    private void OnIslandButtonClicked(string worldName)
+    {
+        //TODO: Logic to quicktravel to the selected island
+        return;
+    }
+    
+    private Dictionary<string, List<string>> ExtractPlayersAndWorlds()
     {
         // Initialize the dictionary to store players and their worlds
         Dictionary<string, List<string>> playersAndWorlds = new Dictionary<string, List<string>>();
