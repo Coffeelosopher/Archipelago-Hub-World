@@ -11,16 +11,18 @@ public class IslandSelector : MonoBehaviour
     public GameObject playerButtonPrefab;
     public GameObject islandButtonPrefab;
     
-    public static readonly string AppDataPath = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "Archipelago");
-    private static readonly string _jsonAssetDatabasePath = Path.Combine(AppDataPath, "gitmanager", "localRepo.json");
+    private static readonly string AppDataPath = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "Archipelago");
+    private static readonly string JsonAssetDatabasePath = Path.Combine(AppDataPath, "gitmanager", "localRepo.json");
+    private static readonly string ConfigPath = Path.Combine(AppDataPath, "settings", "config.json");
     
     [SerializeField] private GameObject islandSelectorCanvas;
     [SerializeField] private GameObject scrollViewContentPlayers;
     [SerializeField] private GameObject scrollViewContentIslands;
     
     private static Dictionary<string, List<string>> _playersAndWorlds;
-
+    private static string _activeUser;
     private static string _selectedPlayerName;
+    private string suffix = "";
     
     void Start()
     {
@@ -37,7 +39,7 @@ public class IslandSelector : MonoBehaviour
         islandSelectorCanvas.SetActive(true); // Hide menu at start
 
         _playersAndWorlds = ExtractPlayersAndWorlds();  // Extract players and their worlds from the JSON file
-        _selectedPlayerName = _playersAndWorlds.Keys.First();  // Set the first player in the list as the active player
+        _activeUser = ExtractCurrentUser(); // Extract the current user from the config file
         
         // Add player buttons to the scroll view
         foreach (string player in _playersAndWorlds.Keys)
@@ -73,7 +75,8 @@ public class IslandSelector : MonoBehaviour
     {
         // Create a new player button
         GameObject playerButton = Instantiate(playerButtonPrefab, scrollViewContentPlayers.transform);
-        playerButton.GetComponentInChildren<TMPro.TextMeshProUGUI>().text = playerName;
+        suffix = (playerName == _activeUser) ? " (You)" : ""; // Add suffix to the player name label
+        playerButton.GetComponentInChildren<TMPro.TextMeshProUGUI>().text = playerName + suffix;
         
         // Get the Button component from the instantiated prefab
         Button buttonComponent = playerButton.GetComponent<Button>();
@@ -138,16 +141,16 @@ public class IslandSelector : MonoBehaviour
         Dictionary<string, List<string>> playersAndWorlds = new Dictionary<string, List<string>>();
 
         // Check if the JSON file exists
-        if (!File.Exists(_jsonAssetDatabasePath))
+        if (!File.Exists(JsonAssetDatabasePath))
         {
-            Debug.LogError($"JSON file not found at: {_jsonAssetDatabasePath}");
+            Debug.LogError($"JSON file not found at: {JsonAssetDatabasePath}");
             return playersAndWorlds; // Return an empty dictionary
         }
 
         try
         {
             // Read the JSON file
-            string jsonContent = File.ReadAllText(_jsonAssetDatabasePath);
+            string jsonContent = File.ReadAllText(JsonAssetDatabasePath);
 
             // Deserialize the JSON into a UsersWrapper object
             UsersWrapper wrapper = JsonUtility.FromJson<UsersWrapper>(jsonContent);
@@ -176,6 +179,41 @@ public class IslandSelector : MonoBehaviour
         return playersAndWorlds;
     }
     
+    private string ExtractCurrentUser()
+    {
+        // Check if the config file exists
+        if (!File.Exists(ConfigPath))
+        {
+            Debug.LogError($"Config file not found at: {ConfigPath}");
+            return null; // Return null if the config file does not exist
+        }
+
+        try
+        {
+            // Read the config file
+            string jsonContent = File.ReadAllText(ConfigPath);
+
+            // Deserialize the JSON into a ConfigData object
+            ActiveUser user = JsonUtility.FromJson<ActiveUser>(jsonContent);
+
+            // Check if the deserialized data is valid
+            if (user != null)
+            {
+                // Return the current player name
+                return user.username;
+            }
+            
+            Debug.LogError("Invalid JSON data or no current player found.");
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogError($"Failed to parse JSON file: {ex.Message}");
+        }
+
+        // Return null if the current player could not be extracted
+        return null;
+    }
+    
     [System.Serializable]
     public class UserData
     {
@@ -187,6 +225,13 @@ public class IslandSelector : MonoBehaviour
     public class UsersWrapper
     {
         public UserData[] Users;
+    }
+
+    [System.Serializable]
+    public class ActiveUser
+    {
+        public string username;
+        public string selectedPage;
     }
 }
 
