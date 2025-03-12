@@ -4,7 +4,7 @@ using UnityEngine;
 public class CompassNeedle : MonoBehaviour
 {
 	public GameObject targetObject;
-    public TextMeshProUGUI output;
+    //public TextMeshProUGUI textOutput;
     private GameObject up_arrow;
     private GameObject down_arrow;
 
@@ -16,18 +16,16 @@ public class CompassNeedle : MonoBehaviour
     
     void Update()
     {
-        /*Vector3 target;
+        Vector3 target;
         if (targetObject != null)
         {
-            target = targetObject.transform.position; //point to target object
+            target = targetObject.transform.position; //point to selected target object
         }
         else
         {
-            target = transform.position + Vector3.forward; //point north by default
-        }*/
-        //output.text = "Target: " + targetObject.name;
-        
-        Vector3 target = targetObject.transform.position;
+            target = GameObject.Find("spawn_island_V2_3").transform.position; //point to spawn island by default
+        }
+        //textOutput.text = "Target: " + targetObject.name;
         
         Vector3 relativeTarget = transform.parent.InverseTransformPoint(target);
         
