@@ -18,6 +18,8 @@ public class IslandSelector : MonoBehaviour
     [SerializeField] private GameObject islandSelectorCanvas;
     [SerializeField] private GameObject scrollViewContentPlayers;
     [SerializeField] private GameObject scrollViewContentIslands;
+
+    private GameObject compassNeedle;
     
     private static Dictionary<string, List<string>> _playersAndWorlds;
     private static string _activeUser;
@@ -40,6 +42,8 @@ public class IslandSelector : MonoBehaviour
 
         _playersAndWorlds = ExtractPlayersAndWorlds();  // Extract players and their worlds from the JSON file
         _activeUser = ExtractCurrentUser(); // Extract the current user from the config file
+
+        compassNeedle = GameObject.Find("Compass_Needle");
         
         // Add player buttons to the scroll view
         foreach (string player in _playersAndWorlds.Keys)
