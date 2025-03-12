@@ -1256,7 +1256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65b088ab6622d584e85878575c33e631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetObject: {fileID: 0}
+  targetObject: {fileID: 1650958638}
   output: {fileID: 0}
 --- !u!1001 &1591376248
 PrefabInstance:
@@ -1323,6 +1323,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 28bb1232e45428b4282e29c8b4e1f569, type: 3}
+--- !u!1 &1650958638 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8447589138776349598, guid: eae16746e1ef7e4439101137be560c32, type: 3}
+  m_PrefabInstance: {fileID: 258958436}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1786834693
 GameObject:
   m_ObjectHideFlags: 0
@@ -2018,8 +2023,11 @@ MonoBehaviour:
   xCoordinate: 0
   yCoordinate: 0
   zCoordinate: 0
+  spawnAboveGround: 30
   island: {fileID: 851233844}
   player: {fileID: 167232920}
+  flightSwapper: {fileID: 0}
+  PlayerController: {fileID: 0}
 --- !u!1001 &8024580042276565550
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2101,6 +2109,10 @@ PrefabInstance:
       value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 887594500816308427, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: m_Pivot.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 887594500816308427, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
@@ -2110,7 +2122,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 887594500816308427, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -588.45
+      value: -0.000025943522
       objectReference: {fileID: 0}
     - target: {fileID: 979486934574547379, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2331,7 +2343,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8435094342143732945, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       insertIndex: 0
       addedObject: {fileID: 1324731159}
-    m_AddedComponents: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8174068177505192748, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       insertIndex: -1
