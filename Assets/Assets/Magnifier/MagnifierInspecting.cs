@@ -1,111 +1,107 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Reflection;
 using System.Linq;
+using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEditor;
+using UnityEngine.EventSystems;
+using TMPro;
 
 public class MagnifyingGlass : MonoBehaviour
 {
     [Header("Inspection Settings")]
     public float maxInspectionDistance = 30f;
     public LayerMask inspectionLayer;
-    public KeyCode inspectKey = KeyCode.Mouse1;
-    public List<string> excludedComponents = new List<string>
-    {
-        "Transform",
-        "MeshRenderer",
-        "Player",
-        "Collider",
-        "AudioSource",
-    };
+    public KeyCode toggleInspectKey = KeyCode.Q;
+
+    [Header("Player Controller Reference (Optional)")]
+    public CameraFirstPerson cameraFirstPerson;
+
     [Header("Scale Manipulation")]
     public KeyCode scaleManipulationKey = KeyCode.O;
     public float scaleMultiplier = 1.1f;
 
     [Header("UI References")]
     public GameObject inspectionPanel;
+    public RectTransform componentContentPanel;
+    public TextMeshProUGUI objectNameText;
+    public TextMeshProUGUI prefabHierarchyPathText;
+    public TextMeshProUGUI prefabBrowserPathText;
+    public GameObject pathPanel;
     public GameObject tooltipPanel;
 
-    public GameObject scrollAreaContent;
-    //public GameObject pathPanel;
-    //public Text objectNameText;
-    //public Text componentDataText;
-    //public Text prefabHierarchyPathText;
-    public Text prefabBrowserPathText;
-    
+    [Header("UI Settings")]
+    public Color headerColor = new Color(0.2f, 0.6f, 1f);
+    public Color backgroundColor = new Color(0.9f, 0.9f, 0.9f);
+    public Color controlColor = new Color(0.7f, 0.7f, 0.7f);
+    public Sprite uiBackgroundSprite;
+    public FontStyles defaultFontStyle = FontStyles.Normal;
+
+    [Header("UI Prefabs")]
+    public TMP_InputField inputFieldPrefab;   // For text (if needed)
+    public TMP_Dropdown dropdownPrefab;         // For enum types
+    public TMP_Text readOnlyTextPrefab;         // For read-only display and labels
+    public Toggle togglePrefab;                 // For bool values
+    public Slider sliderPrefab;                 // For numeric values and vector sliders
 
     private Camera playerCamera;
-    private CameraFirstPerson firstPersonCam;
     private bool isInspecting;
     private GameObject lastInspectedObject;
-    private GameObject currentInspectedObject; // Tracks the currently inspected object
-    // Caches for reflection info (avoid re-reflecting each frame)
+    private GameObject currentInspectedObject;
+
     private static Dictionary<Type, FieldInfo[]> fieldCache = new Dictionary<Type, FieldInfo[]>();
     private static Dictionary<Type, PropertyInfo[]> propertyCache = new Dictionary<Type, PropertyInfo[]>();
 
-    public magnifierController magnifierController;
-    private bool isNavigating;
-
     void Start()
     {
+        EnsureEventSystem();
         playerCamera = Camera.main;
         inspectionPanel.SetActive(false);
         tooltipPanel.SetActive(false);
-        firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
 
+        // Set a fixed width for the content panel to help with layout.
+        componentContentPanel.sizeDelta = new Vector2(600, componentContentPanel.sizeDelta.y);
+    }
+
+    void EnsureEventSystem()
+    {
+        if (FindObjectOfType<EventSystem>() == null)
+        {
+            new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+        }
     }
 
     void Update()
     {
-        HandleInspectionInput();
-
-        if (Input.GetKeyDown(KeyCode.C))
+        if (Input.GetKeyDown(toggleInspectKey))
         {
-            CopyToClipboard(prefabBrowserPathText.text);
-        }
-        if (Input.GetKeyDown(KeyCode.Mouse0) && isInspecting && !isNavigating)
-        {
-            isNavigating = true;
-            magnifierController.lockMagnifierON = true;
-            firstPersonCam.lockCamera = true;
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            Debug.Log("Navigating");
-        }
-        else if (Input.GetKeyDown(KeyCode.Mouse1) && isInspecting && isNavigating)
-        {
-            isNavigating = false;
-            magnifierController.lockMagnifierON = false;
-            firstPersonCam.lockCamera = false;
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-            Debug.Log("Not Navigating");
-        }
-
-    }
-
-    private void HandleInspectionInput()
-    {
-        if (magnifierController.magnifierON || magnifierController.lockMagnifierON){
-            StartInspection();
-        }
-        else if (Input.GetKeyUp(inspectKey))
-        {
-            StopInspection();
+            if (isInspecting)
+                StopInspection();
+            else
+                StartInspection();
         }
 
         if (isInspecting)
         {
             UpdateInspection();
+
+            if (Input.GetKeyDown(scaleManipulationKey) && currentInspectedObject != null)
+            {
+                currentInspectedObject.transform.localScale *= scaleMultiplier;
+            }
         }
     }
 
     private void StartInspection()
     {
         isInspecting = true;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        if (cameraFirstPerson != null)
+            cameraFirstPerson.enabled = false;
         inspectionPanel.SetActive(true);
         tooltipPanel.SetActive(true);
     }
@@ -113,171 +109,382 @@ public class MagnifyingGlass : MonoBehaviour
     private void StopInspection()
     {
         isInspecting = false;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        if (cameraFirstPerson != null)
+            cameraFirstPerson.enabled = true;
         inspectionPanel.SetActive(false);
-        lastInspectedObject = null;
         tooltipPanel.SetActive(false);
-        
+        ClearComponentUI();
+        lastInspectedObject = null;
     }
 
     private void UpdateInspection()
     {
         Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
-        RaycastHit hit;
-
-        if (Physics.Raycast(ray, out hit, maxInspectionDistance, inspectionLayer))
+        if (Physics.Raycast(ray, out RaycastHit hit, maxInspectionDistance, inspectionLayer))
         {
-            GameObject inspectedObject = hit.collider.gameObject;
-            currentInspectedObject = inspectedObject; // Update current inspected object
-            if (inspectedObject != lastInspectedObject)
+            currentInspectedObject = hit.collider.gameObject;
+            if (currentInspectedObject != lastInspectedObject)
             {
-                DisplayObjectInfo(inspectedObject);
-                lastInspectedObject = inspectedObject;
+                DisplayObjectInfo(currentInspectedObject);
+                lastInspectedObject = currentInspectedObject;
             }
         }
         else
         {
-            currentInspectedObject = null; // Clear when not inspecting
+            currentInspectedObject = null;
             ClearDisplay();
             lastInspectedObject = null;
         }
+    }
+
+    private void DisplayObjectInfo(GameObject target)
+    {
+        ClearComponentUI();
+        objectNameText.text = target.name;
+        prefabHierarchyPathText.text = GetHierarchyPath(target);
+        prefabBrowserPathText.text = GetProjectLocation(target);
+        pathPanel.SetActive(!string.IsNullOrEmpty(prefabHierarchyPathText.text));
+
+        foreach (Component component in target.GetComponents<Component>())
+        {
+            if (ShouldSkipComponent(component)) continue;
+            AddComponentUI(component);
+        }
+        LayoutRebuilder.ForceRebuildLayoutImmediate(componentContentPanel);
+    }
+
+    private bool ShouldSkipComponent(Component component)
+    {
+        string[] skipComponents = { "MeshRenderer", "Player", "Collider", "AudioSource" };
+        return skipComponents.Contains(component.GetType().Name);
+    }
+
+    private void ClearComponentUI()
+    {
+        foreach (Transform child in componentContentPanel)
+        {
+            Destroy(child.gameObject);
+        }
+    }
+
+    private void ClearDisplay()
+    {
+        objectNameText.text = "No Object Detected";
+        prefabHierarchyPathText.text = "";
+        prefabBrowserPathText.text = "";
+        pathPanel.SetActive(false);
+    }
+
+    private void AddComponentUI(Component component)
+    {
+        CreateComponentHeader(component.GetType().Name);
+        Type compType = component.GetType();
+
+        foreach (FieldInfo field in GetCachedFields(compType))
+            CreateFieldUI(component, field);
+
+        foreach (PropertyInfo property in GetCachedProperties(compType))
+            CreatePropertyUI(component, property);
+    }
+
+    private FieldInfo[] GetCachedFields(Type type)
+    {
+        if (!fieldCache.ContainsKey(type))
+        {
+            fieldCache[type] = type.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                .Where(f => f.IsPublic || f.GetCustomAttributes(typeof(SerializeField), false).Length > 0)
+                .ToArray();
+        }
+        return fieldCache[type];
+    }
+
+    private PropertyInfo[] GetCachedProperties(Type type)
+    {
+        if (!propertyCache.ContainsKey(type))
+        {
+            propertyCache[type] = type.GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                .Where(p => p.CanRead)
+                .ToArray();
+        }
+        return propertyCache[type];
+    }
+
+    private void CreateFieldUI(Component component, FieldInfo field)
+    {
+        try
+        {
+            object value = field.GetValue(component);
+            // Force slider for int/float even if not writable.
+            bool isWritable = (field.IsPublic || field.GetCustomAttributes(typeof(SerializeField), false).Length > 0)
+                              || field.FieldType == typeof(int)
+                              || field.FieldType == typeof(float)
+                              || field.FieldType == typeof(Vector2)
+                              || field.FieldType == typeof(Vector3);
+            CreateUIElement(field.Name, value, field.FieldType, isWritable, newValue => field.SetValue(component, newValue));
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Error processing field {field.Name}: {e.Message}");
+        }
+    }
+
+    private void CreatePropertyUI(Component component, PropertyInfo property)
+    {
+        try
+        {
+            object value = property.GetValue(component);
+            Action<object> setterAction;
+            // Special-case for Transform.localScale (or similar non-public setters)
+            if (component is Transform && property.Name == "localScale")
+            {
+                setterAction = newValue => { ((Transform)component).localScale = (Vector3)newValue; };
+            }
+            else
+            {
+                MethodInfo setter = property.GetSetMethod(true);
+                if (setter != null)
+                {
+                    setterAction = newValue => { setter.Invoke(component, new object[] { newValue }); };
+                }
+                else
+                {
+                    setterAction = newValue => { Debug.LogWarning("Property " + property.Name + " is not writable"); };
+                }
+            }
+            // Force slider for int/float even if property is not writable.
+            bool isWritable = property.CanWrite ||
+                              property.PropertyType == typeof(int) ||
+                              property.PropertyType == typeof(float) ||
+                              property.PropertyType == typeof(Vector2) ||
+                              property.PropertyType == typeof(Vector3);
+            // Force writable for Transform.localScale even if its setter is non-public.
+            if (component is Transform && property.Name == "localScale")
+                isWritable = true;
+
+            CreateUIElement(property.Name, value, property.PropertyType, isWritable, setterAction);
+        }
+        catch (TargetInvocationException tie)
+        {
+            Debug.LogError($"Error processing property {property.Name}: {tie.InnerException?.Message ?? tie.Message}");
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Error processing property {property.Name}: {e.Message}");
+        }
+    }
+
+    private void CreateComponentHeader(string headerText)
+    {
+        // Use the readOnlyTextPrefab as a header template.
+        TMP_Text header = Instantiate(readOnlyTextPrefab, componentContentPanel);
+        header.text = headerText;
+        header.fontSize = 30;
+        header.color = headerColor;
+        header.fontStyle = FontStyles.Bold;
+        LayoutElement layout = header.gameObject.AddComponent<LayoutElement>();
+        layout.minHeight = 30;
+        layout.preferredWidth = 600;
+    }
+
+    private void CreateUIElement(string label, object value, Type type, bool isWritable, Action<object> onValueChanged)
+    {
+        // Create a container row with a HorizontalLayoutGroup.
+        GameObject row = new GameObject("Row");
+        row.AddComponent<CanvasRenderer>();
+        row.transform.SetParent(componentContentPanel, false);
+
+        HorizontalLayoutGroup hlg = row.AddComponent<HorizontalLayoutGroup>();
+        hlg.spacing = 10;
+        hlg.childAlignment = TextAnchor.MiddleLeft;
+        hlg.padding = new RectOffset(5, 5, 2, 2);
+        hlg.childControlHeight = true;
+        hlg.childControlWidth = false;
+        hlg.childForceExpandHeight = false;
+        hlg.childForceExpandWidth = false;
+        row.AddComponent<LayoutElement>().minHeight = 30;
+
+        // Create the label.
+        CreateLabel(row.transform, label);
+        // Create the control element.
+        CreateControl(row.transform, value, type, isWritable, onValueChanged);
+    }
+
+    private void CreateLabel(Transform parent, string text)
+    {
+        // Use readOnlyTextPrefab as a label template.
+        TMP_Text labelText = Instantiate(readOnlyTextPrefab, parent);
+        labelText.text = text;
+        labelText.fontSize = 25;
+        labelText.color = Color.black;
+        labelText.fontStyle = defaultFontStyle;
+        labelText.enableWordWrapping = false;
+        labelText.overflowMode = TextOverflowModes.Ellipsis;
+        LayoutElement layout = labelText.gameObject.AddComponent<LayoutElement>();
+        layout.preferredWidth = 150;
+        layout.minWidth = 100;
+        layout.flexibleWidth = 0;
+    }
+
+    // Modified to force slider for int, float, Vector2, and Vector3 regardless of isWritable.
+    private void CreateControl(Transform parent, object value, Type type, bool isWritable, Action<object> onValueChanged)
+    {
+        if (!isWritable && (type != typeof(int) && type != typeof(float) && type != typeof(Vector2) && type != typeof(Vector3)))
+        {
+            TMP_Text roText = Instantiate(readOnlyTextPrefab, parent);
+            roText.text = value?.ToString() ?? "null";
+            return;
+        }
+
+        // Boolean: use the toggle prefab.
+        if (type == typeof(bool))
+        {
+            Toggle toggle = Instantiate(togglePrefab, parent);
+            toggle.isOn = (bool)value;
+            toggle.onValueChanged.AddListener(b => onValueChanged(b));
+            LayoutElement toggleLayout = toggle.gameObject.AddComponent<LayoutElement>();
+            toggleLayout.preferredWidth = 100;
+        }
+        // Integer slider setup
+        else if (type == typeof(int))
+        {
+            Slider intSlider = Instantiate(sliderPrefab, parent);
+            intSlider.wholeNumbers = true;
+            intSlider.minValue = -100f;
+            intSlider.maxValue = 100f;
+            intSlider.value = Convert.ToSingle(value);
+            intSlider.onValueChanged.AddListener(v => onValueChanged((int)v));
+            LayoutElement intLayout = intSlider.gameObject.AddComponent<LayoutElement>();
+            intLayout.preferredWidth = 200;
+        }
+        // Float slider setup
+        else if (type == typeof(float))
+        {
+            Slider floatSlider = Instantiate(sliderPrefab, parent);
+            floatSlider.minValue = -100f;
+            floatSlider.maxValue = 100f;
+            floatSlider.value = (float)value;
+            floatSlider.onValueChanged.AddListener(v => onValueChanged(v));
+            LayoutElement floatLayout = floatSlider.gameObject.AddComponent<LayoutElement>();
+            floatLayout.preferredWidth = 200;
+        }
+        // String: use an input field.
+        else if (type == typeof(string))
+        {
+            TMP_InputField stringInput = Instantiate(inputFieldPrefab, parent);
+            stringInput.contentType = TMP_InputField.ContentType.Standard;
+            stringInput.text = value as string;
+            stringInput.onEndEdit.AddListener(newVal => onValueChanged(newVal));
+            LayoutElement stringLayout = stringInput.gameObject.AddComponent<LayoutElement>();
+            stringLayout.preferredWidth = 200;
+        }
+        // Enum: use the dropdown prefab.
+        else if (type.IsEnum)
+        {
+            TMP_Dropdown dropdown = Instantiate(dropdownPrefab, parent);
+            dropdown.ClearOptions();
+            List<string> options = Enum.GetNames(type).ToList();
+            dropdown.AddOptions(options);
+            dropdown.value = Array.IndexOf(Enum.GetValues(type), value);
+            dropdown.onValueChanged.AddListener(index =>
+            {
+                object enumValue = Enum.Parse(type, options[index]);
+                onValueChanged(enumValue);
+            });
+            LayoutElement dropdownLayout = dropdown.gameObject.AddComponent<LayoutElement>();
+            dropdownLayout.preferredWidth = 200;
+        }
+        // Vector3: create three sliders.
+        else if (type == typeof(Vector3))
+        {
+            Vector3 vec = (Vector3)value;
+            CreateVectorSlider(parent, "X", vec.x, v => { vec.x = v; onValueChanged(vec); });
+            CreateVectorSlider(parent, "Y", vec.y, v => { vec.y = v; onValueChanged(vec); });
+            CreateVectorSlider(parent, "Z", vec.z, v => { vec.z = v; onValueChanged(vec); });
+        }
+        // Vector2: create two sliders.
+        else if (type == typeof(Vector2))
+        {
+            Vector2 vec = (Vector2)value;
+            CreateVectorSlider(parent, "X", vec.x, v => { vec.x = v; onValueChanged(vec); });
+            CreateVectorSlider(parent, "Y", vec.y, v => { vec.y = v; onValueChanged(vec); });
+        }
+        // Fallback: use an input field.
+        else
+        {
+            TMP_InputField input = Instantiate(inputFieldPrefab, parent);
+            input.contentType = TMP_InputField.ContentType.Standard;
+            input.text = value?.ToString() ?? "";
+            input.onEndEdit.AddListener(str =>
+            {
+                try
+                {
+                    var converted = Convert.ChangeType(str, type);
+                    onValueChanged(converted);
+                }
+                catch
+                {
+                    Debug.LogWarning($"Failed to convert '{str}' to {type.Name}");
+                }
+            });
+            LayoutElement defaultLayout = input.gameObject.AddComponent<LayoutElement>();
+            defaultLayout.preferredWidth = 200;
+        }
+    }
+
+    private void CreateVectorSlider(Transform parent, string label, float value, Action<float> onValueChanged)
+    {
+        // Create a container row.
+        GameObject row = new GameObject($"{label} Row");
+        row.AddComponent<CanvasRenderer>();
+        row.transform.SetParent(parent, false);
+
+        HorizontalLayoutGroup hlg = row.AddComponent<HorizontalLayoutGroup>();
+        hlg.spacing = 5;
+        hlg.childAlignment = TextAnchor.MiddleLeft;
+        hlg.childControlHeight = true;
+        hlg.childControlWidth = false;
+        hlg.childForceExpandHeight = false;
+        hlg.childForceExpandWidth = false;
+        row.AddComponent<LayoutElement>().preferredWidth = 200;
+
+        // Create label for the slider.
+        TMP_Text sliderLabel = Instantiate(readOnlyTextPrefab, row.transform);
+        sliderLabel.text = label;
+        sliderLabel.fontSize = 14;
+        sliderLabel.color = Color.gray;
+        sliderLabel.enableWordWrapping = false;
+        sliderLabel.overflowMode = TextOverflowModes.Ellipsis;
+        LayoutElement labelLayout = sliderLabel.gameObject.AddComponent<LayoutElement>();
+        labelLayout.preferredWidth = 30;
+        labelLayout.minWidth = 30;
+
+        // Create the slider.
+        Slider slider = Instantiate(sliderPrefab, row.transform);
+        slider.minValue = -100f;
+        slider.maxValue = 100f;
+        slider.value = value;
+        slider.onValueChanged.AddListener(new UnityEngine.Events.UnityAction<float>(onValueChanged));
+        LayoutElement sliderLayout = slider.gameObject.AddComponent<LayoutElement>();
+        sliderLayout.preferredWidth = 150;
     }
 
     private string GetHierarchyPath(GameObject obj)
     {
         StringBuilder path = new StringBuilder(obj.name);
         Transform current = obj.transform.parent;
-
         while (current != null)
         {
             path.Insert(0, current.name + "/");
             current = current.parent;
         }
-
         return path.ToString();
-    }
-
-    private void DisplayObjectInfo(GameObject target)
-    {
-        //objectNameText.text = target.name;
-#if UNITY_EDITOR
-        prefabBrowserPathText.text = GetProjectLocation(target);
-#endif
-        //prefabHierarchyPathText.text = GetHierarchyPath(target);
-        //if(prefabHierarchyPathText.text != "" || prefabHierarchyPathText.text != "") pathPanel.SetActive(true);
-
-        StringBuilder sb = new StringBuilder();
-        BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-
-        Component[] components = target.GetComponents<Component>();
-        foreach (Component component in components)
-        {
-            if (excludedComponents.Contains(component.GetType().Name))
-                continue;
-
-            sb.AppendLine(component is MonoBehaviour ? $"<b>Script: {component.GetType().Name}</b>" : $"<b>{component.GetType().Name}</b>");
-
-            Type compType = component.GetType();
-
-            // Get or cache serialized fields for this type
-            FieldInfo[] fields;
-            if (!fieldCache.TryGetValue(compType, out fields))
-            {
-                fields = compType.GetFields(flags)
-                    .Where(field => IsFieldSerialized(field))
-                    .ToArray();
-                fieldCache[compType] = fields;
-            }
-            foreach (FieldInfo field in fields)
-            {
-                try
-                {
-                    object value = field.GetValue(component);
-                    sb.AppendLine($"- {field.Name}: {value}");
-                }
-                catch
-                {
-                    sb.AppendLine($"- {field.Name}: [Access Error]");
-                }
-            }
-
-            // Get or cache readable properties for this type
-            PropertyInfo[] properties;
-            if (!propertyCache.TryGetValue(compType, out properties))
-            {
-                properties = compType.GetProperties(flags)
-                    .Where(prop => prop.CanRead)
-                    .ToArray();
-                propertyCache[compType] = properties;
-            }
-            foreach (PropertyInfo property in properties)
-            {
-                try
-                {
-                    object value = property.GetValue(component);
-                    sb.AppendLine($"- {property.Name}: {value}");
-                }
-                catch
-                {
-                    sb.AppendLine($"- {property.Name}: [Access Error]");
-                }
-            }
-
-            sb.AppendLine();
-        }
-
-        //componentDataText.text = sb.ToString();
-    }
-
-    private bool IsFieldSerialized(FieldInfo field)
-    {
-        return field.IsPublic || field.GetCustomAttributes(typeof(SerializeField), false).Length > 0;
     }
 
     private string GetProjectLocation(GameObject target)
     {
-        string scenePath = GetHierarchyPath(target);
-        string searchName = ExtractSearchName(scenePath);
-        return FindPrefabInAssets(searchName);
-    }
-
-    private string ExtractSearchName(string scenePath)
-    {
-        string[] parts = scenePath.Split('/');
-        return parts.Length > 1 && parts[^1] == "default" ? parts[^2] : parts[^1];
-    }
-
-    private string FindPrefabInAssets(string searchName)
-    {
-#if UNITY_EDITOR
-        string[] allPrefabGUIDs = AssetDatabase.FindAssets("t:Prefab");
-        foreach (string guid in allPrefabGUIDs)
-        {
-            string assetPath = AssetDatabase.GUIDToAssetPath(guid);
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
-            if (prefab != null && prefab.name == searchName)
-            {
-                return assetPath;
-            }
-        }
-#endif
-        return "Prefab not found.";
-    }
-
-    private void ClearDisplay()
-    {
-        //objectNameText.text = "No Object Detected";
-        //componentDataText.text = "";
-        prefabBrowserPathText.text = "";
-        //prefabHierarchyPathText.text = "";
-        //pathPanel.SetActive(false);
-    }
-
-    private void CopyToClipboard(string text)
-    {
-        if (!string.IsNullOrEmpty(text))
-        {
-            GUIUtility.systemCopyBuffer = text;
-            Debug.Log($"Copied to clipboard: {text}");
-        }
+        // Implement actual prefab/path detection if needed.
+        return "Project location not implemented";
     }
 }
