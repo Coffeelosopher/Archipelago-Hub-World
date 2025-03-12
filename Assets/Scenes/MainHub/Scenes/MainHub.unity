@@ -1257,7 +1257,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 1650958638}
-  output: {fileID: 0}
 --- !u!1001 &1591376248
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2182,7 +2181,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2063433329526604903, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2310394410792694939, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2230,7 +2229,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3860681760195490916, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_CullingMask.m_Bits
-      value: 127
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 3976882919268674523, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: playerMesh
