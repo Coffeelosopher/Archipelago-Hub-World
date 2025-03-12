@@ -6,6 +6,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEditor;
 using UnityEngine.EventSystems;
 
 public class ComponentInspector : MonoBehaviour
@@ -396,7 +397,30 @@ public class ComponentInspector : MonoBehaviour
 
     private string GetProjectLocation(GameObject target)
     {
-        // Implement actual prefab/path detection if needed.
-        return "Project location not implemented";
+        string scenePath = GetHierarchyPath(target);
+        string searchName = ExtractSearchName(scenePath);
+        return FindPrefabInAssets(searchName);
     }
+
+    private string ExtractSearchName(string scenePath)
+    {
+        string[] parts = scenePath.Split('/');
+        return parts.Length > 1 && parts[^1] == "default" ? parts[^2] : parts[^1];
+    }
+
+    private string FindPrefabInAssets(string searchName)
+    {
+        #if UNITY_EDITOR
+        string[] allPrefabGUIDs = AssetDatabase.FindAssets("t:Prefab");
+        foreach (string guid in allPrefabGUIDs)
+        {
+            string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
+            if (prefab != null && prefab.name == searchName)
+                return assetPath;
+        }
+        #endif
+        return "Prefab not found.";
+    }
+
 }

@@ -331,7 +331,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 2019337612}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.99999624
+  m_Size: 0.99965906
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2897,7 +2897,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 164, y: 516.49994}
+  m_AnchoredPosition: {x: 164, y: 516.49976}
   m_SizeDelta: {x: -1863, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1993964756
@@ -3761,6 +3761,10 @@ PrefabInstance:
       propertyPath: tooltipPanel
       value: 
       objectReference: {fileID: 1075160482}
+    - target: {fileID: 1123400266243255689, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: inspectCanvas
+      value: 
+      objectReference: {fileID: 490623615}
     - target: {fileID: 1123400266243255689, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: dropdownPrefab
       value: 

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
 
 public class MagnifyingGlass : MonoBehaviour
 {
@@ -18,15 +19,17 @@ public class MagnifyingGlass : MonoBehaviour
     public float scaleMultiplier = 1.1f;
 
     // Reference to the ComponentInspector script (assign via Inspector)
-    public ComponentInspector componentInspector;
+    [FormerlySerializedAs("inspectCanvas")] public GameObject inspectCanvas;
 
     private Camera playerCamera;
     private bool isInspecting;
     private GameObject lastInspectedObject;
     private GameObject currentInspectedObject;
+    private ComponentInspector componentInspector;
 
     void Start()
     {
+        componentInspector = inspectCanvas.GetComponent<ComponentInspector>();
         EnsureEventSystem();
         playerCamera = Camera.main;
         // Initially hide the inspection UI
@@ -90,7 +93,7 @@ public class MagnifyingGlass : MonoBehaviour
         if (componentInspector != null)
         {
             componentInspector.SetActive(false);
-            componentInspector.ClearDisplay();
+            // componentInspector.GetComponent();
         }
         lastInspectedObject = null;
     }
@@ -101,7 +104,7 @@ public class MagnifyingGlass : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit hit, maxInspectionDistance, inspectionLayer))
         {
             currentInspectedObject = hit.collider.gameObject;
-            if (currentInspectedObject != lastInspectedObject && componentInspector != null)
+            if (currentInspectedObject != lastInspectedObject && inspectCanvas != null)
             {
                 componentInspector.DisplayObjectInfo(currentInspectedObject);
                 lastInspectedObject = currentInspectedObject;
@@ -110,7 +113,7 @@ public class MagnifyingGlass : MonoBehaviour
         else
         {
             currentInspectedObject = null;
-            if (componentInspector != null)
+            if (inspectCanvas != null)
             {
                 componentInspector.ClearDisplay();
             }
