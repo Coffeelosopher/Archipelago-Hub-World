@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,7 +9,15 @@ public class MenuManager : MonoBehaviour
 
     [SerializeField] private GameObject menuCanvas;
     [SerializeField] private TMP_Text hubButtonText;
+    public GameObject restartLevelButton;
+    public GameObject analyzeButton;
+
+    private String activeSceneName;
     
+    // Variables for shift key press detection to open menu
+    private float lastShiftPressTime = 0f;
+    private const float shiftPressTimeThreshold = 0.01f;
+
     private void Awake()
     {
         // Singleton pattern to prevent duplicates of menu manager class
@@ -25,26 +34,34 @@ public class MenuManager : MonoBehaviour
         menuCanvas.SetActive(false); // Hide menu at start
     }
 
+    /// <summary>
+    /// Unity's Update method called once per frame.
+    /// Listens for the ESC key and toggles the menu if the ESC key is pressed
+    /// while the Left Shift key is held down.
+    /// </summary>
     private void Update()
     {
         // Listen for ESC key in any scene
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            lastShiftPressTime = Time.time;
+        }
+
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            // Change displayed Text on button accoding to current scene
-            if (SceneManager.GetActiveScene().name == "MainHub")
+            float timeSinceLastPress = Time.time - lastShiftPressTime;
+            if (!(timeSinceLastPress <= shiftPressTimeThreshold)) return;
+            
+            if (!menuCanvas.activeSelf)
             {
-                hubButtonText.text = "Respawn";
+                activeSceneName = SceneManager.GetActiveScene().name;
+
+                // Change displayed buttons and text according to current scene
+                rearrangeButtons();
             }
-            else
-            {
-                hubButtonText.text = "Back to Hub";
-            }
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
             ToggleMenu();
         }
     }
-
     
     /// <summary>
     /// Toggles the visibility of the menu canvas and pauses or resumes the game.
@@ -52,11 +69,20 @@ public class MenuManager : MonoBehaviour
     public void ToggleMenu()
     {
         menuCanvas.SetActive(!menuCanvas.activeSelf);
-        //Time.timeScale = menuCanvas.activeSelf ? 0f : 1f; // Pause game
-        if (!menuCanvas.activeSelf)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-        }
+        
+        Cursor.lockState = menuCanvas.activeSelf ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = menuCanvas.activeSelf;
+        Time.timeScale = menuCanvas.activeSelf ? 0f : 1f;
+    }
+
+    /// <summary>
+    /// Rearranges the buttons on the menu based on the active scene.
+    /// </summary>
+    private void rearrangeButtons()
+    {
+        bool isMainHub = activeSceneName == "MainHub";
+        hubButtonText.text = isMainHub ? "Respawn" : "Back to Hub";
+        restartLevelButton.SetActive(!isMainHub);
+        analyzeButton.SetActive(!isMainHub);
     }
 }
