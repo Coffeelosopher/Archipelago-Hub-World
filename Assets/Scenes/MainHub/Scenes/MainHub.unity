@@ -2180,6 +2180,10 @@ PrefabInstance:
       propertyPath: 'excludedComponents.Array.data[4]'
       value: AudioSource
       objectReference: {fileID: 0}
+    - target: {fileID: 2063433329526604903, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2310394410792694939, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2219,6 +2223,14 @@ PrefabInstance:
     - target: {fileID: 3699899338915584270, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 424
+      objectReference: {fileID: 0}
+    - target: {fileID: 3767908228827674984, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 127
+      objectReference: {fileID: 0}
+    - target: {fileID: 3860681760195490916, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 127
       objectReference: {fileID: 0}
     - target: {fileID: 3976882919268674523, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: playerMesh
