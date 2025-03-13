@@ -25,7 +25,7 @@ public class IslandSelector : MonoBehaviour
     private static Dictionary<string, List<string>> _playersAndWorlds;
     private static string _activeUser;
     private static string _selectedPlayerName;
-    private static string _selectedWorldName;
+    private static string _selectedIslandName;
     private string suffix = "";
     
     void Start()
@@ -104,6 +104,7 @@ public class IslandSelector : MonoBehaviour
     private void OnPlayerButtonClicked(string playerName)
     {
         _selectedPlayerName = playerName; // Set the selected player name
+        _selectedIslandName = ""; // Reset the selected island name
         
         // Clear the islands scroll view
         foreach (Transform child in scrollViewContentIslands.transform)
@@ -138,9 +139,13 @@ public class IslandSelector : MonoBehaviour
         }
     }
     
-    private void OnIslandButtonClicked(string worldName)
+    private void OnIslandButtonClicked(string islandName)
     {
-        _selectedWorldName = worldName; // Set the selected world name
+        GameObject gameManager = GameObject.Find("GameManager");
+        IslandManager islandManagerScript = gameManager.GetComponent<IslandManager>();
+        // islandManagerScript.
+        
+        _selectedIslandName = islandName; // Set the selected island name
     }
 
     public void OnCompassButtonClicked()
@@ -151,15 +156,13 @@ public class IslandSelector : MonoBehaviour
 
         if (needleScript == null) { return; }
         
-        // Set new target object for the compass needle
-        GameObject newTargetObject = new GameObject();
-        newTargetObject.transform.position = new Vector3(500, 100, 0);
-        needleScript.targetObject = newTargetObject;
+        // TODO: Set new target object for the compass needle
+        //needleScript.targetPosition = Vector3(0, 0, 0);
     }
     
     public void OnFastTravelButtonClicked()
     {
-        // Fast travel logic here
+        // TODO: Fast travel logic here
     }
 
     private Dictionary<string, List<string>> ExtractPlayersAndWorlds()
