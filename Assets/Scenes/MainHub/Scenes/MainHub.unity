@@ -794,11 +794,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &851233844 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1559523234208476017, guid: 70d29f1e0f2788f4dbcf9d1f953f5828, type: 3}
-  m_PrefabInstance: {fileID: 4584379203730019318}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &851978064 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6715999921077061779, guid: e24313ec2c12bb244877e7485b435906, type: 3}
@@ -2019,14 +2014,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34eb9711ecd8c9a4487137836a315f96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  xCoordinate: 0
-  yCoordinate: 0
-  zCoordinate: 0
   spawnAboveGround: 30
-  island: {fileID: 851233844}
   player: {fileID: 167232920}
-  flightSwapper: {fileID: 0}
-  PlayerController: {fileID: 0}
+  flightSwapper: {fileID: 7685334693382218399}
+  playerController: {fileID: 7685334693382218403}
+--- !u!114 &7685334693382218399 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1583268713951028124, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+  m_PrefabInstance: {fileID: 8024580042276565550}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 167232920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adb84faeb9759094e81cb0216e5cede1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7685334693382218403 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 675801294927944564, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+  m_PrefabInstance: {fileID: 8024580042276565550}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 167232920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bb6c0e4d88604e40aa60b877c8f8557, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &8024580042276565550
 PrefabInstance:
   m_ObjectHideFlags: 0
