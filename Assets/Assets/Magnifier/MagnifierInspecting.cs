@@ -3,16 +3,17 @@ using System.Collections.Generic;
 using System.Text;
 using System.Reflection;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEditor;
 
 public class MagnifyingGlass : MonoBehaviour
 {
-    [Header("Inspection Settings")]
-    public float maxInspectionDistance = 30f;
+    [Header("Inspection Settings")] public float maxInspectionDistance = 30f;
     public LayerMask inspectionLayer;
     public KeyCode inspectKey = KeyCode.Mouse1;
+
     public List<string> excludedComponents = new List<string>
     {
         "Transform",
@@ -21,27 +22,32 @@ public class MagnifyingGlass : MonoBehaviour
         "Collider",
         "AudioSource",
     };
-    [Header("Scale Manipulation")]
-    public KeyCode scaleManipulationKey = KeyCode.O;
+
+    [Header("Scale Manipulation")] public KeyCode scaleManipulationKey = KeyCode.O;
     public float scaleMultiplier = 1.1f;
 
-    [Header("UI References")]
-    public GameObject inspectionPanel;
+    [Header("UI References")] public GameObject inspectionPanel;
     public GameObject tooltipPanel;
 
     public GameObject scrollAreaContent;
+
     //public GameObject pathPanel;
     //public Text objectNameText;
     //public Text componentDataText;
     //public Text prefabHierarchyPathText;
     public Text prefabBrowserPathText;
+    public GameObject collapsiblePrefab;
     
+
 
     private Camera playerCamera;
     private CameraFirstPerson firstPersonCam;
     private bool isInspecting;
     private GameObject lastInspectedObject;
+    
+
     private GameObject currentInspectedObject; // Tracks the currently inspected object
+
     // Caches for reflection info (avoid re-reflecting each frame)
     private static Dictionary<Type, FieldInfo[]> fieldCache = new Dictionary<Type, FieldInfo[]>();
     private static Dictionary<Type, PropertyInfo[]> propertyCache = new Dictionary<Type, PropertyInfo[]>();
@@ -55,7 +61,6 @@ public class MagnifyingGlass : MonoBehaviour
         inspectionPanel.SetActive(false);
         tooltipPanel.SetActive(false);
         firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
-
     }
 
     void Update()
@@ -66,6 +71,7 @@ public class MagnifyingGlass : MonoBehaviour
         {
             CopyToClipboard(prefabBrowserPathText.text);
         }
+
         if (Input.GetKeyDown(KeyCode.Mouse0) && isInspecting && !isNavigating)
         {
             isNavigating = true;
@@ -84,12 +90,12 @@ public class MagnifyingGlass : MonoBehaviour
             Cursor.visible = false;
             Debug.Log("Not Navigating");
         }
-
     }
 
     private void HandleInspectionInput()
     {
-        if (magnifierController.magnifierON || magnifierController.lockMagnifierON){
+        if (magnifierController.magnifierON || magnifierController.lockMagnifierON)
+        {
             StartInspection();
         }
         else if (Input.GetKeyUp(inspectKey))
@@ -116,7 +122,6 @@ public class MagnifyingGlass : MonoBehaviour
         inspectionPanel.SetActive(false);
         lastInspectedObject = null;
         tooltipPanel.SetActive(false);
-        
     }
 
     private void UpdateInspection()
@@ -159,9 +164,11 @@ public class MagnifyingGlass : MonoBehaviour
     private void DisplayObjectInfo(GameObject target)
     {
         //objectNameText.text = target.name;
+
 #if UNITY_EDITOR
         prefabBrowserPathText.text = GetProjectLocation(target);
 #endif
+
         //prefabHierarchyPathText.text = GetHierarchyPath(target);
         //if(prefabHierarchyPathText.text != "" || prefabHierarchyPathText.text != "") pathPanel.SetActive(true);
 
@@ -169,63 +176,39 @@ public class MagnifyingGlass : MonoBehaviour
         BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
 
         Component[] components = target.GetComponents<Component>();
+        
+        //clear the scrollAreaContent before adding new collapsibles
+        foreach (Transform child in scrollAreaContent.transform)
+        {
+            Destroy(child.gameObject);
+        }
+        
+        //new method which fills the scrollContentArea with collabsiple prefabs and append the data to them
+
         foreach (Component component in components)
         {
             if (excludedComponents.Contains(component.GetType().Name))
                 continue;
 
-            sb.AppendLine(component is MonoBehaviour ? $"<b>Script: {component.GetType().Name}</b>" : $"<b>{component.GetType().Name}</b>");
+            GameObject collapsible = Instantiate(collapsiblePrefab, scrollAreaContent.transform, false);
 
-            Type compType = component.GetType();
-
-            // Get or cache serialized fields for this type
-            FieldInfo[] fields;
-            if (!fieldCache.TryGetValue(compType, out fields))
+            
+            var headerTextTransform = collapsible.transform.Find("HeaderButton/HeaderText");
+            if(headerTextTransform != null)
             {
-                fields = compType.GetFields(flags)
-                    .Where(field => IsFieldSerialized(field))
-                    .ToArray();
-                fieldCache[compType] = fields;
+                TMP_Text headerTMP = headerTextTransform.GetComponent<TMP_Text>();
+                if(headerTMP != null)
+                    headerTMP.text = component.GetType().Name;
+                else
+                    Debug.LogError("TMP_Text component not found on HeaderText.");
             }
-            foreach (FieldInfo field in fields)
+            else
             {
-                try
-                {
-                    object value = field.GetValue(component);
-                    sb.AppendLine($"- {field.Name}: {value}");
-                }
-                catch
-                {
-                    sb.AppendLine($"- {field.Name}: [Access Error]");
-                }
+                Debug.LogError("HeaderText not found. Check the hierarchy path.");
             }
 
-            // Get or cache readable properties for this type
-            PropertyInfo[] properties;
-            if (!propertyCache.TryGetValue(compType, out properties))
-            {
-                properties = compType.GetProperties(flags)
-                    .Where(prop => prop.CanRead)
-                    .ToArray();
-                propertyCache[compType] = properties;
-            }
-            foreach (PropertyInfo property in properties)
-            {
-                try
-                {
-                    object value = property.GetValue(component);
-                    sb.AppendLine($"- {property.Name}: {value}");
-                }
-                catch
-                {
-                    sb.AppendLine($"- {property.Name}: [Access Error]");
-                }
-            }
-
-            sb.AppendLine();
+            
         }
-
-        //componentDataText.text = sb.ToString();
     }
 
     private bool IsFieldSerialized(FieldInfo field)
@@ -265,11 +248,11 @@ public class MagnifyingGlass : MonoBehaviour
 
     private void ClearDisplay()
     {
-        //objectNameText.text = "No Object Detected";
-        //componentDataText.text = "";
         prefabBrowserPathText.text = "";
-        //prefabHierarchyPathText.text = "";
-        //pathPanel.SetActive(false);
+        foreach (Transform child in scrollAreaContent.transform)
+        {
+            Destroy(child.gameObject);
+        }
     }
 
     private void CopyToClipboard(string text)
