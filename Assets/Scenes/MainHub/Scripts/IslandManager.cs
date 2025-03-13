@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Threading.Tasks;
 using TMPro;
 
 public class IslandManager : MonoBehaviour
@@ -102,23 +103,38 @@ public class IslandManager : MonoBehaviour
         //CreatePortal(position, sceneName);
     }
 
-    void AddOutlineToIsland(GameObject island)
+    private void AddOutlineToIsland(GameObject island)
     {
+        // get outline of gameobject
         Outline outline = island.AddComponent<Outline>();
+        
+        // configure Island Outline 
         outline.OutlineMode = Outline.Mode.OutlineAll;
         outline.OutlineColor = Color.white;
         outline.OutlineWidth = 8f;
+        
+        // deactivate Outline 
         outline.enabled = false;
     }
 
-    void deactivateOutlineOfIsland(GameObject island)
+    public static async Task DeactivateOutlineOfIsland(string islandName)
     {
+      // avoid blocking  
+      await Task.Yield(); 
+      
+      // get island via name and disable outline script 
+      GameObject island = GameObject.Find(islandName);
       Outline outline = island.GetComponent<Outline>();  
       outline.enabled = false;
     }
 
-    void activateOutlineOfIsland(GameObject island)
+    public static async Task ActivateOutlineOfIsland(string islandName)
     {
+      // avoid blocking  
+      await Task.Yield(); 
+      
+      // get island via name and enable outline script
+      GameObject island = GameObject.Find(islandName);
       Outline outline = island.GetComponent<Outline>();  
       outline.enabled = true;
     }
