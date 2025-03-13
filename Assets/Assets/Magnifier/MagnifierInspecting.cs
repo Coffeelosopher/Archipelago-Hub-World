@@ -30,9 +30,6 @@ public class MagnifyingGlass : MonoBehaviour
     public GameObject tooltipPanel;
     public GameObject scrollAreaContent;
 
-    [Header("Script References")]
-    public magnifierController magnifierController;
-    public ToolSwitcher toolSwitcher;
     
     //public GameObject pathPanel;
     //public Text objectNameText;
@@ -56,6 +53,9 @@ public class MagnifyingGlass : MonoBehaviour
 
     private bool isNavigating;
 
+    [Header("Script References")]
+    public magnifierController magnifierController;
+    public ToolSwitcher toolSwitcher;
     void Start()
     {
         playerCamera = Camera.main;
