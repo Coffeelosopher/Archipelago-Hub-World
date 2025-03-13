@@ -2,10 +2,14 @@ using UnityEngine;
 
 public class ToolSwitcher : MonoBehaviour
 {
-    // Assign these in the Inspector
+    [Header("Tools")]
     public GameObject magnifier;
-    public GameObject inspectionManager; 
     public GameObject compass;
+    
+    [Header("Script References")]
+    public GameObject inspectionManager; 
+    public MagnifyingGlass
+    
     private int currenttoolIndex = 0;
     private readonly int totaltools = 2;
 
