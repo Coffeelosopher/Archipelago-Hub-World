@@ -88,6 +88,8 @@ public class IslandManager : MonoBehaviour
 
         // Move island to main scene
         GameObject island = roots[0];
+        AddOutlineToIsland(island);
+        
         SceneManager.MoveGameObjectToScene(island, mainScene);
         yield return SceneManager.UnloadSceneAsync(islandScene);
 
@@ -100,6 +102,27 @@ public class IslandManager : MonoBehaviour
         //CreatePortal(position, sceneName);
     }
 
+    void AddOutlineToIsland(GameObject island)
+    {
+        Outline outline = island.AddComponent<Outline>();
+        outline.OutlineMode = Outline.Mode.OutlineAll;
+        outline.OutlineColor = Color.white;
+        outline.OutlineWidth = 8f;
+        outline.enabled = false;
+    }
+
+    void deactivateOutlineOfIsland(GameObject island)
+    {
+      Outline outline = island.GetComponent<Outline>();  
+      outline.enabled = false;
+    }
+
+    void activateOutlineOfIsland(GameObject island)
+    {
+      Outline outline = island.GetComponent<Outline>();  
+      outline.enabled = true;
+    }
+    
     Vector3 CalculateIslandPosition()
     {
         Vector3 position;
