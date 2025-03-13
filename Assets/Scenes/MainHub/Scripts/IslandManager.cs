@@ -17,7 +17,8 @@ public class ActiveUser
 
 public class IslandManager : MonoBehaviour
 {
-    [Header("Configuration")] public float radius = 1000f;
+    [Header("Configuration")]
+    public float radius = 1000f;
     public float minHeight = 10f;
     public float maxHeight = 50f;
     public float minDistanceBetweenIslands = 50f;
@@ -33,20 +34,39 @@ public class IslandManager : MonoBehaviour
 
     private static readonly string ConfigPath = Path.Combine(AppDataPath, "settings", "config.json");
 
-    [Header("User Island Spiral Settings")]
+    [Header("Active User Spiral Settings")]
+    // These parameters control the spiral (helix) for the active user's islands.
     public float userIslandHelixRadius = 20f;
-
     public float userIslandHeightIncrement = 15f;
-    public float userIslandAngleIncrement = 45f;
+    public float userIslandAngleIncrement = 45f; // in degrees
+    // Counter for the active user's islands (used in the spiral calculation).
+    private int activeUserIslandCount = 0;
+    
+    private float activeUserAdditionalYOffset = 500f;
 
-    private int userIslandCount = 0;
+    [Header("Other Player Circle Settings")]
+    // For non-active players, their island circles are placed far from the spawn.
+    public float otherPlayerCircleSpacing = 500f;
+    // The radius of each player’s island circle (the area in which that player's islands will be placed).
+    public float playerCircleRadius = 200f;
+    // Angle increment to arrange circles around the spawn.
+    public float circleAngleIncrement = 45f;
+    // Counter for non-active players.
+    private int otherPlayerCount = 0;
 
+    // Maps each username to a circle center position.
+    private Dictionary<string, Vector3> playerCircleCenters = new Dictionary<string, Vector3>();
+    // Tracks island positions per player to ensure islands don’t overlap within a given circle.
+    private Dictionary<string, List<Vector3>> playerIslandPositions = new Dictionary<string, List<Vector3>>();
+
+    // Dictionary to keep track of island positions with a composite key.
     public Dictionary<string, Vector3> IslandNameDictionary = new Dictionary<string, Vector3>();
 
     void Start()
     {
         mainScene = SceneManager.GetActiveScene();
-        islandPositions.Add(new Vector3(0, 120, 0)); // Main island position
+        // The spawn (or main island) position.
+        islandPositions.Add(new Vector3(0, 120, 0));
         StartCoroutine(GenerateIslandsAsync());
     }
 
@@ -58,7 +78,6 @@ public class IslandManager : MonoBehaviour
         {
             yield return LoadAndCheckIsland(sceneName);
         }
-
         Debug.Log("Finished generating islands.");
     }
 
@@ -74,16 +93,14 @@ public class IslandManager : MonoBehaviour
                 names.Add(sceneName);
             }
         }
-
         return names;
     }
 
     IEnumerator LoadAndCheckIsland(string sceneName)
     {
-        //Debug.Log($"Loading scene {sceneName} to check for userIsland tag...");
+        // Load the island scene additively.
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
         yield return asyncLoad;
-
         while (!asyncLoad.isDone)
         {
             yield return null;
@@ -92,17 +109,16 @@ public class IslandManager : MonoBehaviour
         Scene islandScene = SceneManager.GetSceneByName(sceneName);
         if (!islandScene.IsValid())
         {
-            //Debug.LogError($"Failed to load scene: {sceneName}");
             yield break;
         }
 
-        // Extract username and levelname from scene path
+        // Extract username and levelname from the scene path.
         string scenePath = islandScene.path;
         string[] pathParts = scenePath.Split('/');
         int userContentIndex = Array.IndexOf(pathParts, "UserContent");
         if (userContentIndex == -1 || userContentIndex + 2 >= pathParts.Length)
         {
-            Debug.Log($"Scene {sceneName} is not under Usercontent directory.");
+            Debug.Log($"Scene {sceneName} is not under UserContent directory.");
             yield return SceneManager.UnloadSceneAsync(islandScene);
             yield break;
         }
@@ -110,7 +126,7 @@ public class IslandManager : MonoBehaviour
         string username = pathParts[userContentIndex + 1];
         string levelname = pathParts[userContentIndex + 2];
 
-        // Check if any root object has the "userIsland" tag
+        // Check for the presence of a "userIsland" tag.
         bool hasUserIsland = false;
         GameObject[] roots = islandScene.GetRootGameObjects();
         foreach (GameObject root in roots)
@@ -121,15 +137,13 @@ public class IslandManager : MonoBehaviour
                 break;
             }
         }
-
         if (!hasUserIsland)
         {
-            //Debug.Log($"Scene {sceneName} does not contain userIsland tag. Unloading.");
             yield return SceneManager.UnloadSceneAsync(islandScene);
             yield break;
         }
 
-        // Find the Island parent object
+        // Find the island parent object (tagged "userIsland").
         GameObject islandParent = null;
         foreach (GameObject root in roots)
         {
@@ -139,64 +153,212 @@ public class IslandManager : MonoBehaviour
                 break;
             }
         }
-
         if (islandParent == null)
         {
-            //Debug.Log($"Island scene {sceneName} has no root object with 'Island' tag!");
             yield return SceneManager.UnloadSceneAsync(islandScene);
             yield break;
         }
 
-        // Move island to main scene and unload additive scene
+        // Move island to the main scene and unload the additive scene.
         SceneManager.MoveGameObjectToScene(islandParent, mainScene);
         yield return SceneManager.UnloadSceneAsync(islandScene);
 
-        // Position as user island
-        Vector3 position = CalculateUserIslandPosition();
+        // Get the active user from the function.
+        string activeUser = GetActiveUser();
+
+        // Set up the player's circle center if it doesn't already exist.
+        if (!playerCircleCenters.ContainsKey(username))
+        {
+            Vector3 center;
+            if (username == activeUser)
+            {
+                // For the active user, the circle center is the spawn (optionally with a small offset).
+                center = islandPositions[0];
+            }
+            else
+            {
+                // For non-active users, determine a circle center that does not overlap with existing ones.
+                float angle = otherPlayerCount * circleAngleIncrement * Mathf.Deg2Rad;
+                float spacing = otherPlayerCircleSpacing;
+                Vector3 candidateCenter;
+                bool collides;
+                do
+                {
+                    candidateCenter = new Vector3(
+                        Mathf.Cos(angle) * spacing,
+                        islandPositions[0].y,
+                        Mathf.Sin(angle) * spacing
+                    );
+                    collides = false;
+                    foreach (var existingCenter in playerCircleCenters.Values)
+                    {
+                        // Ensure a minimum separation (twice the circle radius).
+                        if (Vector3.Distance(candidateCenter, existingCenter) < playerCircleRadius * 2)
+                        {
+                            collides = true;
+                            break;
+                        }
+                    }
+
+                    if (collides)
+                    {
+                        spacing += playerCircleRadius; // Increase spacing if candidate collides.
+                    }
+                } while (collides);
+
+                center = candidateCenter;
+                otherPlayerCount++;
+
+                // Create a visual circle to show the area.
+                CreateCircleVisualization(center, playerCircleRadius, username);
+            }
+
+            playerCircleCenters.Add(username, center);
+            playerIslandPositions.Add(username, new List<Vector3>());
+        }
+        Vector3 playerCenter = playerCircleCenters[username];
+
+        // Calculate the island's position.
+        Vector3 position = CalculatePlayerIslandPosition(username, playerCenter);
         islandParent.transform.position = position;
         islandParent.transform.rotation = Quaternion.identity;
 
-        // Add to dictionary with composite key
+        // Save the island position using a composite key.
         string compositeKey = $"{username}_{levelname}";
         IslandNameDictionary.Add(compositeKey, position);
-        Debug.Log(compositeKey + " + " + position + "Added to dictionary");
+        Debug.Log(compositeKey + " added at " + position);
 
         CreatePortalText(islandParent.transform, username, levelname);
     }
 
-
-
-    Vector3 CalculateUserIslandPosition()
+    // Returns the active user's username.
+    private string GetActiveUser()
     {
-        Vector3 position;
-        float curentRadius = radius;
-        do
+        // Check if the config file exists
+        if (!File.Exists(ConfigPath))
         {
-            float angle = Random.Range(0f, Mathf.PI * 2f);
-            float distance = Random.Range(0f, curentRadius);
-            position = new Vector3(
-                Mathf.Cos(angle) * distance,
-                Random.Range(minHeight, maxHeight),
-                Mathf.Sin(angle) * distance
-            );
-            if (!IsPositionValid(position))
-                curentRadius += minDistanceBetweenIslands;
-        } while (!IsPositionValid(position));
+            Debug.LogError($"Config file not found at: {ConfigPath}");
+            return null; // Return null if the config file does not exist
+        }
 
-        userIslandCount++;
-        return position;
+        try
+        {
+            // Read the config file
+            string jsonContent = File.ReadAllText(ConfigPath);
+
+            // Deserialize the JSON into a ConfigData object
+            ActiveUser user = JsonUtility.FromJson<ActiveUser>(jsonContent);
+
+            // Check if the deserialized data is valid
+            if (user != null)
+            {
+                // Return the current player name
+                return user.username;
+            }
+
+            Debug.LogError("Invalid JSON data or no current player found.");
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogError($"Failed to parse JSON file: {ex.Message}");
+        }
+
+        // Return null if the current player could not be extracted
+        return null;
     }
 
-    bool IsPositionValid(Vector3 position)
+    // Calculates the island position.
+    // For the active user, islands are arranged in a spiral (helix) above the spawn.
+    // For other users, islands are placed randomly within their circle.
+    Vector3 CalculatePlayerIslandPosition(string username, Vector3 circleCenter)
     {
-        foreach (Vector3 islandPos in islandPositions)
+        if (username == GetActiveUser())
         {
-            if (Vector3.Distance(islandPos, position) < minDistanceBetweenIslands)
+            // Calculate spiral offset.
+            float angle = activeUserIslandCount * userIslandAngleIncrement * Mathf.Deg2Rad;
+            float xOffset = Mathf.Cos(angle) * userIslandHelixRadius;
+            float zOffset = Mathf.Sin(angle) * userIslandHelixRadius;
+            float yOffset = activeUserIslandCount * userIslandHeightIncrement;
+            activeUserIslandCount++;
+            return islandPositions[0] + new Vector3(xOffset, yOffset + activeUserAdditionalYOffset, zOffset);
+        }
+        else
+        {
+            Vector3 position;
+            int attempts = 0;
+            List<Vector3> existingPositions = playerIslandPositions[username];
+            do
+            {
+                float angle = Random.Range(0f, Mathf.PI * 2f);
+                float distance = Random.Range(0f, playerCircleRadius);
+                // Optionally, add a small vertical variation.
+                float y = circleCenter.y + Random.Range(-5f, 5f);
+                position = new Vector3(
+                    circleCenter.x + Mathf.Cos(angle) * distance,
+                    y,
+                    circleCenter.z + Mathf.Sin(angle) * distance
+                );
+                attempts++;
+                if (attempts > 100)
+                    break;
+            } while (!IsPositionValidForPlayer(position, existingPositions));
+            existingPositions.Add(position);
+            return position;
+        }
+    }
+
+    // Ensure the new position is far enough from existing islands in the same player's circle.
+    bool IsPositionValidForPlayer(Vector3 position, List<Vector3> existingPositions)
+    {
+        foreach (Vector3 pos in existingPositions)
+        {
+            if (Vector3.Distance(pos, position) < minDistanceBetweenIslands)
             {
                 return false;
             }
         }
         return true;
+    }
+
+    // Creates a circle visualization using a LineRenderer.
+    private void CreateCircleVisualization(Vector3 center, float radius, string username)
+    {
+        int segments = 64;
+        GameObject circleObj = new GameObject("PlayerCircle");
+        circleObj.transform.position = center;
+
+        LineRenderer lineRenderer = circleObj.AddComponent<LineRenderer>();
+        lineRenderer.positionCount = segments + 1;
+        lineRenderer.loop = true;
+        lineRenderer.widthMultiplier = 2f;
+        // Optionally set a material and color.
+        lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
+        lineRenderer.startColor = Color.cyan;
+        lineRenderer.endColor = Color.cyan;
+
+        Vector3[] points = new Vector3[segments + 1];
+        for (int i = 0; i <= segments; i++)
+        {
+            float angle = (float)i / segments * 2 * Mathf.PI;
+            points[i] = center + new Vector3(Mathf.Cos(angle) * radius, 0, Mathf.Sin(angle) * radius);
+        }
+        lineRenderer.SetPositions(points);
+        
+        // Create a text label above the circle for the player name.
+        GameObject circleText = GameObject.Instantiate(textPrefab, circleObj.transform);
+        TextMeshPro textMesh = circleText.GetComponent<TextMeshPro>();
+        if (textMesh != null)
+        {
+            textMesh.text = $"{username}";
+        }
+        else
+        {
+            Debug.LogError("Text prefab missing TextMeshPro component!");
+        }
+        // scale the circle text game object up
+        circleText.transform.localScale = new Vector3(10, 10, 10);
+        circleText.transform.position = center + Vector3.up * 50;
+        circleText.AddComponent<FacePlayer>();
     }
 
     void CreatePortalText(Transform parent, string username, string levelname)
