@@ -587,6 +587,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tooltips
       objectReference: {fileID: 0}
+    - target: {fileID: 1865034759142032668, guid: d7936c367c13d9c46953130202b622b4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2807527321694968163, guid: d7936c367c13d9c46953130202b622b4, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -665,6 +669,38 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2807527321694968163, guid: d7936c367c13d9c46953130202b622b4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4999157457575140041, guid: d7936c367c13d9c46953130202b622b4, type: 3}
+      propertyPath: m_Color.a
+      value: 0.6313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 4999157457575140041, guid: d7936c367c13d9c46953130202b622b4, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4999157457575140041, guid: d7936c367c13d9c46953130202b622b4, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4999157457575140041, guid: d7936c367c13d9c46953130202b622b4, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8715581980606543632, guid: d7936c367c13d9c46953130202b622b4, type: 3}
+      propertyPath: m_Color.a
+      value: 0.6313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 8715581980606543632, guid: d7936c367c13d9c46953130202b622b4, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8715581980606543632, guid: d7936c367c13d9c46953130202b622b4, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8715581980606543632, guid: d7936c367c13d9c46953130202b622b4, type: 3}
+      propertyPath: m_Color.r
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -2307,8 +2343,12 @@ PrefabInstance:
       value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 3699899338915584270, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1960
+      objectReference: {fileID: 0}
+    - target: {fileID: 3699899338915584270, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 530
+      value: 544
       objectReference: {fileID: 0}
     - target: {fileID: 3699899338915584270, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_AnchoredPosition.y
