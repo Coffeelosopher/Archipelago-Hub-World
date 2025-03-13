@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 
@@ -6,42 +5,45 @@ namespace Scenes.MainHub.Scripts
 {
     public class Quicktravle : MonoBehaviour
     {
-        public float xCoordinate = 0;
-        public float yCoordinate = 0;
-        public float zCoordinate = 10;
         public float spawnAboveGround = 30;
-        public GameObject island = null;
         public GameObject player;
         public PlayerFlightSwapper flightSwapper;
-        public PlayerController PlayerController;
+        public PlayerController playerController;
         
     
     
-        public delegate void QuicktravleEventHandler();
-        public event QuicktravleEventHandler OnQuicktravle;
+        
 
         public void Update()
         {
             if (Input.GetKeyDown(KeyCode.T))
             {
                 Debug.Log("T key pressed");
-                QuicktravleToIsland(island);
+                QuicktravleToCoordinate(10, 10, 10);
             }
         }
 
         public void QuicktravleToIsland(GameObject island)
         {
             // teleport the player to the island
-            if (PlayerController.enabled)
+            if (playerController.enabled)
             {
                 flightSwapper.SwapFlightMode();
             }
             Vector3 playerPos = island.transform.position;
-            playerPos.y += yCoordinate + spawnAboveGround;
+            playerPos.y += spawnAboveGround;
             player.transform.position = playerPos;
             Debug.Log("Player teleported to island");
-            OnQuicktravle?.Invoke();
-            
+        }
+
+        public void QuicktravleToCoordinate(float xCoordinate, float yCoordinate, float zCoordinate)
+        {
+            if (playerController.enabled)
+            {
+                flightSwapper.SwapFlightMode();
+            }
+            player.transform.position = new Vector3(xCoordinate, yCoordinate, zCoordinate);
+            Debug.Log("Player teleported to coordinates");
         }
     }
 }
