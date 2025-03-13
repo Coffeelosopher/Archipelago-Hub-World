@@ -46,9 +46,11 @@ public class MagnifyingGlass : MonoBehaviour
     private static Dictionary<Type, FieldInfo[]> fieldCache = new Dictionary<Type, FieldInfo[]>();
     private static Dictionary<Type, PropertyInfo[]> propertyCache = new Dictionary<Type, PropertyInfo[]>();
 
-    public magnifierController magnifierController;
     private bool isNavigating;
 
+    [Header("Script References")]
+    public magnifierController magnifierController;
+    public ToolSwitcher toolSwitcher;
     void Start()
     {
         playerCamera = Camera.main;
@@ -108,6 +110,7 @@ public class MagnifyingGlass : MonoBehaviour
         isInspecting = true;
         inspectionPanel.SetActive(true);
         tooltipPanel.SetActive(true);
+        toolSwitcher.enabled = false;
     }
 
     private void StopInspection()
@@ -116,7 +119,7 @@ public class MagnifyingGlass : MonoBehaviour
         inspectionPanel.SetActive(false);
         lastInspectedObject = null;
         tooltipPanel.SetActive(false);
-        
+        toolSwitcher.enabled = true;
     }
 
     private void UpdateInspection()
