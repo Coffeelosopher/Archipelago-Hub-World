@@ -6,6 +6,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Unity.Mathematics;
 using UnityEditor;
 using UnityEngine.EventSystems;
 
@@ -111,7 +112,10 @@ public class ComponentInspector : MonoBehaviour
         Type compType = component.GetType();
 
         foreach (FieldInfo field in GetCachedFields(compType))
+        {
+            Debug.Log(field.Name);   
             CreateFieldUI(component, field);
+        }
 
         foreach (PropertyInfo property in GetCachedProperties(compType))
             CreatePropertyUI(component, property);
@@ -199,7 +203,7 @@ public class ComponentInspector : MonoBehaviour
         }
         catch (TargetInvocationException tie)
         {
-            Debug.Log($"Error processing property {property.Name}: {tie.InnerException?.Message ?? tie.Message}");
+            // Debug.Log($"Error processing property {property.Name}: {tie.InnerException?.Message ?? tie.Message}");
         }
         catch (Exception e)
         {
@@ -216,7 +220,7 @@ public class ComponentInspector : MonoBehaviour
         header.fontStyle = FontStyles.Bold;
         LayoutElement layout = header.gameObject.AddComponent<LayoutElement>();
         layout.minHeight = 30;
-        layout.preferredWidth = 600;
+        layout.preferredWidth = 830;
     }
 
     private void CreateUIElement(string label, object value, Type type, bool isWritable, Action<object> onValueChanged)
@@ -231,11 +235,11 @@ public class ComponentInspector : MonoBehaviour
         hlg.childAlignment = TextAnchor.MiddleLeft;
         hlg.padding = new RectOffset(5, 5, 2, 2);
         hlg.childControlHeight = false;
-        hlg.childControlWidth = false;
+        hlg.childControlWidth = true;
         hlg.childForceExpandHeight = false;
         hlg.childForceExpandWidth = false;
         row.AddComponent<LayoutElement>().minHeight = 30;
-        row.GetComponent<LayoutElement>().preferredWidth = 600;
+        row.GetComponent<LayoutElement>().preferredWidth = 830;
 
         CreateLabel(row.transform, label);
         CreateControl(row.transform, value, type, isWritable, onValueChanged);
@@ -276,10 +280,11 @@ public class ComponentInspector : MonoBehaviour
         }
         else if (type == typeof(int))
         {
+            int altValue = (int)value < 1 && (int)value > -1 ? 1 : Math.Abs((int)value);
             Slider intSlider = Instantiate(sliderPrefab, parent);
             intSlider.wholeNumbers = true;
-            intSlider.minValue = -100f;
-            intSlider.maxValue = 100f;
+            intSlider.minValue = altValue * -2;
+            intSlider.maxValue = altValue * 2;
             intSlider.value = Convert.ToSingle(value);
             intSlider.onValueChanged.AddListener(v => onValueChanged((int)v));
             LayoutElement intLayout = intSlider.gameObject.AddComponent<LayoutElement>();
@@ -287,9 +292,10 @@ public class ComponentInspector : MonoBehaviour
         }
         else if (type == typeof(float))
         {
+            float altValue = (float)value < 1 && (float)value > -1 ? 1.0f : Math.Abs((float)value);
             Slider floatSlider = Instantiate(sliderPrefab, parent);
-            floatSlider.minValue = -100f;
-            floatSlider.maxValue = 100f;
+            floatSlider.minValue = altValue * -2;
+            floatSlider.maxValue = altValue * 2;
             floatSlider.value = (float)value;
             floatSlider.onValueChanged.AddListener(v => onValueChanged(v));
             LayoutElement floatLayout = floatSlider.gameObject.AddComponent<LayoutElement>();
@@ -380,8 +386,9 @@ public class ComponentInspector : MonoBehaviour
         labelLayout.minWidth = 30;
 
         Slider slider = Instantiate(sliderPrefab, row.transform);
-        slider.minValue = -100f;
-        slider.maxValue = 100f;
+        float altValue = value < 1 && value > -1 ? 1.0f : Math.Abs(value);
+        slider.minValue = altValue * -2;
+        slider.maxValue = altValue * 2;
         slider.value = value;
         slider.onValueChanged.AddListener(new UnityEngine.Events.UnityAction<float>(onValueChanged));
         LayoutElement sliderLayout = slider.gameObject.AddComponent<LayoutElement>();
