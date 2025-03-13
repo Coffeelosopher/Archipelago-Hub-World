@@ -50,6 +50,15 @@ public class PlayerFlightSwapper : MonoBehaviour
         }
         
         audioSource = GetComponent<AudioSource>();
+        
+        //janky solution to a janky problem (jetpack being weird on startup)
+        RocketCam.SetActive(false);
+        RocketBoots.enabled = false;
+        CharacterController.enabled = true;
+        rb.freezeRotation = true;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        fireAnimation.SetActive(false);
     }
     
     /// <summary>
