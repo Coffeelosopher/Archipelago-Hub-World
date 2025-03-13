@@ -80,7 +80,7 @@ public class IslandManager : MonoBehaviour
 
     IEnumerator LoadAndCheckIsland(string sceneName)
     {
-        Debug.Log($"Loading scene {sceneName} to check for userIsland tag...");
+        //Debug.Log($"Loading scene {sceneName} to check for userIsland tag...");
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
         yield return asyncLoad;
 
@@ -92,7 +92,7 @@ public class IslandManager : MonoBehaviour
         Scene islandScene = SceneManager.GetSceneByName(sceneName);
         if (!islandScene.IsValid())
         {
-            Debug.LogError($"Failed to load scene: {sceneName}");
+            //Debug.LogError($"Failed to load scene: {sceneName}");
             yield break;
         }
 
@@ -102,7 +102,7 @@ public class IslandManager : MonoBehaviour
         int userContentIndex = Array.IndexOf(pathParts, "UserContent");
         if (userContentIndex == -1 || userContentIndex + 2 >= pathParts.Length)
         {
-            Debug.LogError($"Scene {sceneName} is not under Usercontent directory.");
+            Debug.Log($"Scene {sceneName} is not under Usercontent directory.");
             yield return SceneManager.UnloadSceneAsync(islandScene);
             yield break;
         }
@@ -115,7 +115,7 @@ public class IslandManager : MonoBehaviour
         GameObject[] roots = islandScene.GetRootGameObjects();
         foreach (GameObject root in roots)
         {
-            if (root.CompareTag("userIsland"))
+            if (root != null && root.CompareTag("userIsland"))
             {
                 hasUserIsland = true;
                 break;
@@ -124,7 +124,7 @@ public class IslandManager : MonoBehaviour
 
         if (!hasUserIsland)
         {
-            Debug.Log($"Scene {sceneName} does not contain userIsland tag. Unloading.");
+            //Debug.Log($"Scene {sceneName} does not contain userIsland tag. Unloading.");
             yield return SceneManager.UnloadSceneAsync(islandScene);
             yield break;
         }
@@ -142,7 +142,7 @@ public class IslandManager : MonoBehaviour
 
         if (islandParent == null)
         {
-            Debug.Log($"Island scene {sceneName} has no root object with 'Island' tag!");
+            //Debug.Log($"Island scene {sceneName} has no root object with 'Island' tag!");
             yield return SceneManager.UnloadSceneAsync(islandScene);
             yield break;
         }
@@ -206,11 +206,16 @@ public class IslandManager : MonoBehaviour
         GameObject textObj = Instantiate(textPrefab, parent.position + Vector3.up * 40, Quaternion.identity);
         textObj.name = $"{username}_{levelname}_Text";
 
-        if (textObj.TryGetComponent(out TextMeshPro textMesh))
+        TextMeshPro textMesh = textObj.GetComponent<TextMeshPro>();
+        if (textMesh != null)
+        {
             textMesh.text = $"{username}\n{levelname}";
+        }
         else
+        {
             Debug.LogError("Text prefab missing TextMeshPro component!");
-
+        }
+        
         textObj.AddComponent<FacePlayer>();
     }
 }

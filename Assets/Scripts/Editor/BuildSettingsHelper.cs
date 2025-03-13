@@ -33,7 +33,7 @@ public class BuildSettingsHelper
         {
             string path = AssetDatabase.GUIDToAssetPath(guids[i]);
             scenes[i] = new EditorBuildSettingsScene(path, true);
-            Debug.Log("Found scene: " + path);
+            //Debug.Log("Found scene: " + path);
         }
 
         // Assign the scenes array to the build settings
