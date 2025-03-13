@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class HardcodedtoolSwitcher : MonoBehaviour
+public class ToolSwitcher : MonoBehaviour
 {
     // Assign these in the Inspector
     public GameObject magnifier;
