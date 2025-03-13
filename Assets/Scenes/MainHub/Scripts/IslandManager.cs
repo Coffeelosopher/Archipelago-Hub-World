@@ -17,8 +17,7 @@ public class ActiveUser
 
 public class IslandManager : MonoBehaviour
 {
-    [Header("Configuration")]
-    public float radius = 1000f;
+    [Header("Configuration")] public float radius = 1000f;
     public float minHeight = 10f;
     public float maxHeight = 50f;
     public float minDistanceBetweenIslands = 50f;
@@ -28,16 +27,20 @@ public class IslandManager : MonoBehaviour
     private List<Vector3> islandPositions = new List<Vector3>();
     private Scene mainScene;
 
-    private static readonly string AppDataPath = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "Archipelago");
+    private static readonly string AppDataPath =
+        Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData),
+            "Archipelago");
+
     private static readonly string ConfigPath = Path.Combine(AppDataPath, "settings", "config.json");
 
     [Header("User Island Spiral Settings")]
     public float userIslandHelixRadius = 20f;
+
     public float userIslandHeightIncrement = 15f;
     public float userIslandAngleIncrement = 45f;
 
     private int userIslandCount = 0;
-    
+
     public Dictionary<string, Vector3> IslandNameDictionary = new Dictionary<string, Vector3>();
 
     void Start()
@@ -55,6 +58,7 @@ public class IslandManager : MonoBehaviour
         {
             yield return LoadAndCheckIsland(sceneName);
         }
+
         Debug.Log("Finished generating islands.");
     }
 
@@ -70,6 +74,7 @@ public class IslandManager : MonoBehaviour
                 names.Add(sceneName);
             }
         }
+
         return names;
     }
 
@@ -90,6 +95,20 @@ public class IslandManager : MonoBehaviour
             Debug.LogError($"Failed to load scene: {sceneName}");
             yield break;
         }
+
+        // Extract username and levelname from scene path
+        string scenePath = islandScene.path;
+        string[] pathParts = scenePath.Split('/');
+        int userContentIndex = Array.IndexOf(pathParts, "UserContent");
+        if (userContentIndex == -1 || userContentIndex + 2 >= pathParts.Length)
+        {
+            Debug.LogError($"Scene {sceneName} is not under Usercontent directory.");
+            yield return SceneManager.UnloadSceneAsync(islandScene);
+            yield break;
+        }
+
+        string username = pathParts[userContentIndex + 1];
+        string levelname = pathParts[userContentIndex + 2];
 
         // Check if any root object has the "userIsland" tag
         bool hasUserIsland = false;
@@ -136,16 +155,16 @@ public class IslandManager : MonoBehaviour
         Vector3 position = CalculateUserIslandPosition();
         islandParent.transform.position = position;
         islandParent.transform.rotation = Quaternion.identity;
-        
-        // Add to dictionary
-        Debug.Log($"Island scene {sceneName} has ben placed at {position}");
-        string levelname = sceneName.Split('_')[0];
-        IslandNameDictionary.Add(levelname, position);
 
-        CreatePortalText(islandParent.transform, sceneName);
+        // Add to dictionary with composite key
+        string compositeKey = $"{username}_{levelname}";
+        IslandNameDictionary.Add(compositeKey, position);
+        Debug.Log(compositeKey + " + " + position + "Added to dictionary");
+
+        CreatePortalText(islandParent.transform, username, levelname);
     }
-    
-    
+
+
 
     Vector3 CalculateUserIslandPosition()
     {
@@ -160,14 +179,14 @@ public class IslandManager : MonoBehaviour
                 Random.Range(minHeight, maxHeight),
                 Mathf.Sin(angle) * distance
             );
-            if(!IsPositionValid(position))
+            if (!IsPositionValid(position))
                 curentRadius += minDistanceBetweenIslands;
         } while (!IsPositionValid(position));
-        
+
         userIslandCount++;
         return position;
     }
-    
+
     bool IsPositionValid(Vector3 position)
     {
         foreach (Vector3 islandPos in islandPositions)
@@ -180,15 +199,15 @@ public class IslandManager : MonoBehaviour
         return true;
     }
 
-    void CreatePortalText(Transform parent, string sceneName)
+    void CreatePortalText(Transform parent, string username, string levelname)
     {
         if (!textPrefab) return;
 
         GameObject textObj = Instantiate(textPrefab, parent.position + Vector3.up * 40, Quaternion.identity);
-        textObj.name = $"{sceneName}_Text";
+        textObj.name = $"{username}_{levelname}_Text";
 
         if (textObj.TryGetComponent(out TextMeshPro textMesh))
-            textMesh.text = sceneName;
+            textMesh.text = $"{username}\n{levelname}";
         else
             Debug.LogError("Text prefab missing TextMeshPro component!");
 
