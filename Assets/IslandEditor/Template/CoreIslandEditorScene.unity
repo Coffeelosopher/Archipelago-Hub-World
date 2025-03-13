@@ -11211,7 +11211,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerController: {fileID: 2088569908124623297}
-  RocketBootsBoost: {fileID: 1795873764999925552}
+  RocketBoots: {fileID: 0}
   CharacterController: {fileID: 7887265580242163498}
   RocketCam: {fileID: 4422334543078173163}
   PlayerCamThird: {fileID: 6093426500806605339}
@@ -11219,6 +11219,8 @@ MonoBehaviour:
   CameraManager: {fileID: 5371112258190503149}
   fireAnimation: {fileID: 1326258972757859933}
   groundCheck: {fileID: 5917104272632627194}
+  robot: {fileID: 0}
+  player: {fileID: 0}
   groundMask:
     serializedVersion: 2
     m_Bits: 8
@@ -11797,6 +11799,7 @@ MonoBehaviour:
   bobbingAmount: 0.35
   baseBobbingSpeed: 14
   rotationResetSpeed: 5
+  lockCamera: 0
 --- !u!1 &5371112258190503149
 GameObject:
   m_ObjectHideFlags: 0
@@ -12194,6 +12197,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Island
       objectReference: {fileID: 0}
+    - target: {fileID: 8225889557597486673, guid: 617d808fa5592134098a06f61f7b164a, type: 3}
+      propertyPath: m_TagString
+      value: userIsland
+      objectReference: {fileID: 0}
     - target: {fileID: 8557215166869765796, guid: 617d808fa5592134098a06f61f7b164a, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -12255,19 +12262,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40e3e768fe5c630488b7f4baf4dd0901, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 158458336266892506}
+  player: {fileID: 158458336266892506}
   playerMesh: {fileID: 4162657464813477133}
   maxDistance: 6
   minDistance: 2
   height: 5
   fieldOfView: 70
-  rotationSpeed: 5
+  mouseSensitivity: 250
   minVerticalAngle: -70
   maxVerticalAngle: 70
   collisionLayers:
     serializedVersion: 2
     m_Bits: 0
   collisionOffset: 0.3
+  rotationResetSpeed: 5
 --- !u!1 &6847539376632194719
 GameObject:
   m_ObjectHideFlags: 0
@@ -12743,12 +12751,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee40deb9aacb70744ba3567eca62ce12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 158458336266892506}
+  player: {fileID: 158458336266892506}
   thirdPersonOffset: {x: 0, y: 2, z: -5}
   firstPersonOffset: {x: 0, y: 1.5, z: 0}
   minVerticalAngle: -180
   maxVerticalAngle: 180
   mouseSensitivity: 5
+  rotationResetSpeed: 5
 --- !u!114 &7986862774664168751
 MonoBehaviour:
   m_ObjectHideFlags: 0
