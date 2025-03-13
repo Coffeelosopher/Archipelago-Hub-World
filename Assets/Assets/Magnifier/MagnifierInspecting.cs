@@ -28,9 +28,9 @@ public class MagnifyingGlass : MonoBehaviour
 
     [Header("UI References")] public GameObject inspectionPanel;
     public GameObject tooltipPanel;
-
     public GameObject scrollAreaContent;
 
+    
     //public GameObject pathPanel;
     //public Text objectNameText;
     //public Text componentDataText;
@@ -38,7 +38,6 @@ public class MagnifyingGlass : MonoBehaviour
     public Text prefabBrowserPathText;
     public GameObject collapsiblePrefab;
     
-
 
     private Camera playerCamera;
     private CameraFirstPerson firstPersonCam;
@@ -52,9 +51,11 @@ public class MagnifyingGlass : MonoBehaviour
     private static Dictionary<Type, FieldInfo[]> fieldCache = new Dictionary<Type, FieldInfo[]>();
     private static Dictionary<Type, PropertyInfo[]> propertyCache = new Dictionary<Type, PropertyInfo[]>();
 
-    public magnifierController magnifierController;
     private bool isNavigating;
 
+    [Header("Script References")]
+    public magnifierController magnifierController;
+    public ToolSwitcher toolSwitcher;
     void Start()
     {
         playerCamera = Camera.main;
@@ -114,14 +115,16 @@ public class MagnifyingGlass : MonoBehaviour
         isInspecting = true;
         inspectionPanel.SetActive(true);
         tooltipPanel.SetActive(true);
+        toolSwitcher.enabled = false;
     }
 
     private void StopInspection()
     {
         isInspecting = false;
         inspectionPanel.SetActive(false);
-        lastInspectedObject = null;
         tooltipPanel.SetActive(false);
+        lastInspectedObject = null;
+        toolSwitcher.enabled = true; 
     }
 
     private void UpdateInspection()
