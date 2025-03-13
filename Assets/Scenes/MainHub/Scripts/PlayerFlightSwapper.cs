@@ -50,6 +50,19 @@ public class PlayerFlightSwapper : MonoBehaviour
         }
         
         audioSource = GetComponent<AudioSource>();
+        
+        //janky solution to a janky problem (jetpack being weird on startup)
+        RocketCam.SetActive(false);
+        RocketBoots.enabled = false;
+        CharacterController.enabled = true;
+        rb.freezeRotation = true;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        fireAnimation.SetActive(false);
+        if (audioSource != null) 
+        {
+            audioSource.Stop();
+        }
     }
     
     /// <summary>
@@ -94,7 +107,7 @@ public class PlayerFlightSwapper : MonoBehaviour
     /// <summary>
     /// Swaps between flight mode and ground movement mode.
     /// </summary>
-    private void SwapFlightMode()
+    public void SwapFlightMode()
     {
         if (PlayerController.enabled)
         {

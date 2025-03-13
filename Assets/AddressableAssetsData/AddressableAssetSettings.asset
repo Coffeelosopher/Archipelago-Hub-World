@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 468a46d0ae32c3544b7d98094e6448a9, type: 3}
   m_Name: AddressableAssetSettings
   m_EditorClassIdentifier: 
-  m_DefaultGroup: 25378373cdd6c154bbd5ed9c31497878
+  m_DefaultGroup: 93259ace2a3128f4f91ef28b4053669d
   m_currentHash:
     serializedVersion: 2
-    Hash: 8a10a950088e2b389c923308a256e6e7
+    Hash: 39de1c8ced962ccde4c6df5db6040786
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -60,6 +60,7 @@ MonoBehaviour:
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
   - {fileID: 11400000, guid: c0182faffc60bdd458d78b6bd325f6fe, type: 2}
+  - {fileID: 11400000, guid: dd2c962858abedc4b94f3603d0a7a86c, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles

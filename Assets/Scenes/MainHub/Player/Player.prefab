@@ -1625,6 +1625,7 @@ MonoBehaviour:
   tooltipPanel: {fileID: 0}
   scrollAreaContent: {fileID: 1300667190519509718}
   prefabBrowserPathText: {fileID: 6703807793527403899}
+  collapsiblePrefab: {fileID: 4833284888860755926, guid: 6b9903c03f0fa7c4eb41d6ab6ab54495, type: 3}
   magnifierController: {fileID: 8459635595788586967}
 --- !u!1 &8630460610733598277
 GameObject:
