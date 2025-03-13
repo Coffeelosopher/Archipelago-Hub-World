@@ -14,14 +14,7 @@ public class MagnifyingGlass : MonoBehaviour
     public LayerMask inspectionLayer;
     public KeyCode inspectKey = KeyCode.Mouse1;
 
-    public List<string> excludedComponents = new List<string>
-    {
-        "Transform",
-        "MeshRenderer",
-        "Player",
-        "Collider",
-        "AudioSource",
-    };
+    public List<string> excludedComponents;
 
     [Header("Scale Manipulation")] public KeyCode scaleManipulationKey = KeyCode.O;
     public float scaleMultiplier = 1.1f;
@@ -30,6 +23,7 @@ public class MagnifyingGlass : MonoBehaviour
     public GameObject tooltipPanel;
 
     public GameObject scrollAreaContent;
+    public ComponentInspector componentInspector;
 
     //public GameObject pathPanel;
     //public Text objectNameText;
@@ -182,7 +176,12 @@ public class MagnifyingGlass : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
-        
+
+        Debug.Log("Components:");
+        foreach (var component in components)
+        {
+            Debug.Log(component.GetType().Name);
+        }
         //new method which fills the scrollContentArea with collabsiple prefabs and append the data to them
 
         foreach (Component component in components)
@@ -206,8 +205,8 @@ public class MagnifyingGlass : MonoBehaviour
             {
                 Debug.LogError("HeaderText not found. Check the hierarchy path.");
             }
-
-            
+            componentInspector.collapsible = collapsible;
+            componentInspector.AddComponentUI(component);
         }
     }
 

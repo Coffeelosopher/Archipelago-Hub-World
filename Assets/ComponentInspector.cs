@@ -14,6 +14,8 @@ public class ComponentInspector : MonoBehaviour
     [Header("UI References")]
     public GameObject inspectionPanel;
     public RectTransform componentContentPanel;
+    [System.NonSerialized]public GameObject collapsible;
+    
     public TextMeshProUGUI objectNameText;
     public TextMeshProUGUI prefabHierarchyPathText;
     public TextMeshProUGUI prefabBrowserPathText;
@@ -43,7 +45,7 @@ public class ComponentInspector : MonoBehaviour
         // Set a fixed width for the content panel to help with layout.
         componentContentPanel.sizeDelta = new Vector2(600, componentContentPanel.sizeDelta.y);
         // Start with the UI hidden.
-        inspectionPanel.SetActive(false);
+        // inspectionPanel.SetActive(false);
         tooltipPanel.SetActive(false);
     }
 
@@ -103,9 +105,9 @@ public class ComponentInspector : MonoBehaviour
         pathPanel.SetActive(false);
     }
 
-    private void AddComponentUI(Component component)
+    public void AddComponentUI(Component component)
     {
-        CreateComponentHeader(component.GetType().Name);
+        // CreateComponentHeader(component.GetType().Name);
         Type compType = component.GetType();
 
         foreach (FieldInfo field in GetCachedFields(compType))
@@ -221,20 +223,23 @@ public class ComponentInspector : MonoBehaviour
     {
         GameObject row = new GameObject("Row");
         row.AddComponent<CanvasRenderer>();
-        row.transform.SetParent(componentContentPanel, false);
+        row.transform.SetParent(collapsible.transform, false);
+        
 
         HorizontalLayoutGroup hlg = row.AddComponent<HorizontalLayoutGroup>();
         hlg.spacing = 10;
         hlg.childAlignment = TextAnchor.MiddleLeft;
         hlg.padding = new RectOffset(5, 5, 2, 2);
         hlg.childControlHeight = false;
-        hlg.childControlWidth = true;
-        hlg.childForceExpandHeight = true;
+        hlg.childControlWidth = false;
+        hlg.childForceExpandHeight = false;
         hlg.childForceExpandWidth = false;
         row.AddComponent<LayoutElement>().minHeight = 30;
+        row.GetComponent<LayoutElement>().preferredWidth = 600;
 
         CreateLabel(row.transform, label);
         CreateControl(row.transform, value, type, isWritable, onValueChanged);
+        row.SetActive(false);
     }
 
     private void CreateLabel(Transform parent, string text)
@@ -242,7 +247,7 @@ public class ComponentInspector : MonoBehaviour
         TMP_Text labelText = Instantiate(readOnlyTextPrefab, parent);
         labelText.text = text;
         labelText.fontSize = 25;
-        labelText.color = Color.black;
+        labelText.color = Color.white;
         labelText.fontStyle = defaultFontStyle;
         labelText.enableWordWrapping = false;
         labelText.overflowMode = TextOverflowModes.Ellipsis;
