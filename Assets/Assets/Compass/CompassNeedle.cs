@@ -3,7 +3,8 @@ using UnityEngine;
 
 public class CompassNeedle : MonoBehaviour
 {
-	public GameObject targetObject;
+	public Vector3 targetPos;
+    public string targetName;
     //public TextMeshProUGUI textOutput;
     private GameObject up_arrow;
     private GameObject down_arrow;
@@ -12,22 +13,12 @@ public class CompassNeedle : MonoBehaviour
     {
         up_arrow = GameObject.Find("compass_up_arrow");
         down_arrow = GameObject.Find("compass_down_arrow");
+        targetPos = GameObject.Find("spawn_island_V2_3").transform.position; //point to spawn island by default
     }
     
     void Update()
     {
-        Vector3 target;
-        if (targetObject != null)
-        {
-            target = targetObject.transform.position; //point to selected target object
-        }
-        else
-        {
-            target = GameObject.Find("spawn_island_V2_3").transform.position; //point to spawn island by default
-        }
-        //textOutput.text = "Target: " + targetObject.name;
-        
-        Vector3 relativeTarget = transform.parent.InverseTransformPoint(target);
+        Vector3 relativeTarget = transform.parent.InverseTransformPoint(targetPos);
         
         float needleRotation = Mathf.Atan2(relativeTarget.x, relativeTarget.z) * Mathf.Rad2Deg;
         
@@ -35,12 +26,12 @@ public class CompassNeedle : MonoBehaviour
 
         float playerPosY = GameObject.FindGameObjectWithTag("Player").transform.position.y;
         
-        if (target.y > playerPosY + 10)
+        if (targetPos.y > playerPosY + 10)
         {
             up_arrow.SetActive(true);
             down_arrow.SetActive(false);
         }
-        else if (target.y < playerPosY - 10)
+        else if (targetPos.y < playerPosY - 10)
         {
             up_arrow.SetActive(false);
             down_arrow.SetActive(true);
