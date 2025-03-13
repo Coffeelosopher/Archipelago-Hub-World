@@ -7,8 +7,8 @@ public class ToolSwitcher : MonoBehaviour
     public GameObject compass;
     
     [Header("Script References")]
-    public GameObject inspectionManager; 
-    public MagnifyingGlass
+    //public GameObject inspectionManager; 
+    public MagnifyingGlass inspectionScript;
     
     private int currenttoolIndex = 0;
     private readonly int totaltools = 2;
@@ -32,9 +32,6 @@ public class ToolSwitcher : MonoBehaviour
                 case '2':
                     SetActivetool(1);
                     break;
-                // case '3':
-                //     SetActivetool(2); // camera
-                //     break;
             }
         }
 
@@ -64,18 +61,15 @@ public class ToolSwitcher : MonoBehaviour
         switch (toolIndex)
         {
             case 0:
-                magnifier.SetActive(true);
-                inspectionManager.SetActive(true);
                 compass.SetActive(false);
+                magnifier.SetActive(true);
+                inspectionScript.enabled = true;
                 break;
             case 1:
                 compass.SetActive(true);
                 magnifier.SetActive(false);
-                inspectionManager.SetActive(false);
+                inspectionScript.enabled = false;
                 break;
-            //case 2:
-            // activate Camera
-            //    break;
             default:
                 Debug.LogError("Invalid tool index");
                 break;
