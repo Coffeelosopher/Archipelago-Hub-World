@@ -73,6 +73,11 @@ public class MagnifyingGlass : MonoBehaviour
             CopyToClipboard(prefabBrowserPathText.text);
         }
 
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            StopInspection();
+        }
+        
         if (Input.GetKeyDown(KeyCode.Mouse0) && isInspecting && !isNavigating)
         {
             isNavigating = true;
