@@ -39,12 +39,14 @@ public class CameraManager : MonoBehaviour
         {
             ShowSecondView();
             RocketCam.FirstPerson = true;
+            // Hides player model in first person rocket cam by removing it from the culling mask
             RocketCam.GetComponent<Camera>().cullingMask &= ~(1 << LayerMask.NameToLayer("Player Model"));
         }
         else
         {
             ShowMainView();
             RocketCam.FirstPerson = false;
+            // Shows player model in first person rocket cam by adding it back to the culling mask
             RocketCam.GetComponent<Camera>().cullingMask |= (1 << LayerMask.NameToLayer("Player Model"));
         }
     }
