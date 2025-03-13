@@ -59,6 +59,10 @@ public class PlayerFlightSwapper : MonoBehaviour
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         fireAnimation.SetActive(false);
+        if (audioSource != null) 
+        {
+            audioSource.Stop();
+        }
     }
     
     /// <summary>
