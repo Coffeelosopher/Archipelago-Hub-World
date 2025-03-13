@@ -2,6 +2,7 @@ using System.IO;
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine.UI;
 
 public class IslandSelector : MonoBehaviour
@@ -19,11 +20,12 @@ public class IslandSelector : MonoBehaviour
     [SerializeField] private GameObject scrollViewContentPlayers;
     [SerializeField] private GameObject scrollViewContentIslands;
 
-    private GameObject compassNeedle;
+    private GameObject playerObject;
     
     private static Dictionary<string, List<string>> _playersAndWorlds;
     private static string _activeUser;
     private static string _selectedPlayerName;
+    private static string _selectedWorldName;
     private string suffix = "";
     
     void Start()
@@ -38,12 +40,10 @@ public class IslandSelector : MonoBehaviour
             Instance = this;
         }
 
-        islandSelectorCanvas.SetActive(true); // Hide menu at start
+        islandSelectorCanvas.SetActive(false); // Hide menu at start
 
         _playersAndWorlds = ExtractPlayersAndWorlds();  // Extract players and their worlds from the JSON file
         _activeUser = ExtractCurrentUser(); // Extract the current user from the config file
-
-        compassNeedle = GameObject.Find("Compass_Needle");
         
         // Add player buttons to the scroll view
         foreach (string player in _playersAndWorlds.Keys)
@@ -58,6 +58,11 @@ public class IslandSelector : MonoBehaviour
         // Listen for M key in any scene
         if (Input.GetKeyDown(KeyCode.M))
         {
+            GameObject menuCanvas = GameObject.Find("MenuCanvas");
+            
+            if (menuCanvas != null) { return; }
+            
+            // Lock mouse and toggle canvas visibility
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             ToggleIslandSelector();
@@ -135,10 +140,28 @@ public class IslandSelector : MonoBehaviour
     
     private void OnIslandButtonClicked(string worldName)
     {
-        //TODO: Logic to quicktravel to the selected island
-        return;
+        _selectedWorldName = worldName; // Set the selected world name
+    }
+
+    public void OnCompassButtonClicked()
+    {
+        // Get the compass needle script from the player object
+        playerObject = GameObject.Find("Player");
+        CompassNeedle needleScript = playerObject.GetComponentInChildren<CompassNeedle>();
+
+        if (needleScript == null) { return; }
+        
+        // Set new target object for the compass needle
+        GameObject newTargetObject = new GameObject();
+        newTargetObject.transform.position = new Vector3(500, 100, 0);
+        needleScript.targetObject = newTargetObject;
     }
     
+    public void OnFastTravelButtonClicked()
+    {
+        // Fast travel logic here
+    }
+
     private Dictionary<string, List<string>> ExtractPlayersAndWorlds()
     {
         // Initialize the dictionary to store players and their worlds
