@@ -40,7 +40,7 @@ public class MagnifyingGlass : MonoBehaviour
     
 
     private Camera playerCamera;
-    public CameraFirstPerson firstPersonCam;
+    private CameraFirstPerson firstPersonCam;
     private bool isInspecting;
     private GameObject lastInspectedObject;
     
