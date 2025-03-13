@@ -14,6 +14,7 @@ TagManager:
   - PineTree
   - Rock
   - Mountain
+  - userIsland
   layers:
   - Default
   - TransparentFX

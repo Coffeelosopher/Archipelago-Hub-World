@@ -327,7 +327,6 @@ public class MagnifyingGlass : MonoBehaviour
         layout.flexibleWidth = 0;
     }
 
-    // Modified to force slider for int, float, Vector2, and Vector3 regardless of isWritable.
     private void CreateControl(Transform parent, object value, Type type, bool isWritable, Action<object> onValueChanged)
     {
         if (!isWritable && (type != typeof(int) && type != typeof(float) && type != typeof(Vector2) && type != typeof(Vector3)))
@@ -337,7 +336,6 @@ public class MagnifyingGlass : MonoBehaviour
             return;
         }
 
-        // Boolean: use the toggle prefab.
         if (type == typeof(bool))
         {
             Toggle toggle = Instantiate(togglePrefab, parent);
@@ -346,7 +344,6 @@ public class MagnifyingGlass : MonoBehaviour
             LayoutElement toggleLayout = toggle.gameObject.AddComponent<LayoutElement>();
             toggleLayout.preferredWidth = 100;
         }
-        // Integer slider setup
         else if (type == typeof(int))
         {
             Slider intSlider = Instantiate(sliderPrefab, parent);
@@ -358,7 +355,6 @@ public class MagnifyingGlass : MonoBehaviour
             LayoutElement intLayout = intSlider.gameObject.AddComponent<LayoutElement>();
             intLayout.preferredWidth = 200;
         }
-        // Float slider setup
         else if (type == typeof(float))
         {
             Slider floatSlider = Instantiate(sliderPrefab, parent);
@@ -369,7 +365,6 @@ public class MagnifyingGlass : MonoBehaviour
             LayoutElement floatLayout = floatSlider.gameObject.AddComponent<LayoutElement>();
             floatLayout.preferredWidth = 200;
         }
-        // String: use an input field.
         else if (type == typeof(string))
         {
             TMP_InputField stringInput = Instantiate(inputFieldPrefab, parent);
@@ -379,7 +374,6 @@ public class MagnifyingGlass : MonoBehaviour
             LayoutElement stringLayout = stringInput.gameObject.AddComponent<LayoutElement>();
             stringLayout.preferredWidth = 200;
         }
-        // Enum: use the dropdown prefab.
         else if (type.IsEnum)
         {
             TMP_Dropdown dropdown = Instantiate(dropdownPrefab, parent);
@@ -395,7 +389,6 @@ public class MagnifyingGlass : MonoBehaviour
             LayoutElement dropdownLayout = dropdown.gameObject.AddComponent<LayoutElement>();
             dropdownLayout.preferredWidth = 200;
         }
-        // Vector3: create three sliders.
         else if (type == typeof(Vector3))
         {
             Vector3 vec = (Vector3)value;
@@ -403,14 +396,12 @@ public class MagnifyingGlass : MonoBehaviour
             CreateVectorSlider(parent, "Y", vec.y, v => { vec.y = v; onValueChanged(vec); });
             CreateVectorSlider(parent, "Z", vec.z, v => { vec.z = v; onValueChanged(vec); });
         }
-        // Vector2: create two sliders.
         else if (type == typeof(Vector2))
         {
             Vector2 vec = (Vector2)value;
             CreateVectorSlider(parent, "X", vec.x, v => { vec.x = v; onValueChanged(vec); });
             CreateVectorSlider(parent, "Y", vec.y, v => { vec.y = v; onValueChanged(vec); });
         }
-        // Fallback: use an input field.
         else
         {
             TMP_InputField input = Instantiate(inputFieldPrefab, parent);
@@ -435,7 +426,6 @@ public class MagnifyingGlass : MonoBehaviour
 
     private void CreateVectorSlider(Transform parent, string label, float value, Action<float> onValueChanged)
     {
-        // Create a container row.
         GameObject row = new GameObject($"{label} Row");
         row.AddComponent<CanvasRenderer>();
         row.transform.SetParent(parent, false);
@@ -449,7 +439,6 @@ public class MagnifyingGlass : MonoBehaviour
         hlg.childForceExpandWidth = false;
         row.AddComponent<LayoutElement>().preferredWidth = 200;
 
-        // Create label for the slider.
         TMP_Text sliderLabel = Instantiate(readOnlyTextPrefab, row.transform);
         sliderLabel.text = label;
         sliderLabel.fontSize = 14;
@@ -460,7 +449,6 @@ public class MagnifyingGlass : MonoBehaviour
         labelLayout.preferredWidth = 30;
         labelLayout.minWidth = 30;
 
-        // Create the slider.
         Slider slider = Instantiate(sliderPrefab, row.transform);
         slider.minValue = -100f;
         slider.maxValue = 100f;
@@ -482,9 +470,23 @@ public class MagnifyingGlass : MonoBehaviour
         return path.ToString();
     }
 
+    // Modified to look only for prefabs inside an "Island" folder.
     private string GetProjectLocation(GameObject target)
     {
-        // Implement actual prefab/path detection if needed.
-        return "Project location not implemented";
+#if UNITY_EDITOR
+        // Try to get the prefab asset path for the nearest instance root.
+        string assetPath = UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(target);
+        if (!string.IsNullOrEmpty(assetPath))
+        {
+            // Check if the path contains an Island folder.
+            if (assetPath.IndexOf("/Island/", StringComparison.OrdinalIgnoreCase) >= 0)
+                return assetPath;
+            else
+                return "Prefab not in an Island folder: " + assetPath;
+        }
+        return "Prefab asset path not found";
+#else
+        return "Project location available in Editor only";
+#endif
     }
 }
