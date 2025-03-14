@@ -2,7 +2,9 @@ using System.IO;
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using Scenes.MainHub.Scripts;
 using Unity.VisualScripting;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class IslandSelector : MonoBehaviour
@@ -26,7 +28,11 @@ public class IslandSelector : MonoBehaviour
     private static string _activeUser;
     private static string _selectedPlayerName;
     private static string _selectedIslandName;
+    private static string _selectedIslandFullName;
+    private static string _outlinedIslandName;
+    private static string _outlinedIslandFullName;
     private string suffix = "";
+    private float distanceToIsland;
     
     void Start()
     {
@@ -56,7 +62,7 @@ public class IslandSelector : MonoBehaviour
     void Update()
     {
         // Listen for M key in any scene
-        if (Input.GetKeyDown(KeyCode.M))
+        if (Input.GetKeyDown(KeyCode.M) && SceneManager.GetActiveScene().name == "MainHub")
         {
             GameObject menuCanvas = GameObject.Find("MenuCanvas");
             
@@ -66,6 +72,13 @@ public class IslandSelector : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             ToggleIslandSelector();
+        }
+
+        CalculateDistanceToOutlinedIsland();
+        if (distanceToIsland < 10 && _outlinedIslandFullName != "")
+        {
+            IslandManager.DeactivateOutlineOfIsland(_outlinedIslandFullName);
+            _outlinedIslandFullName = "";
         }
     }
 
@@ -78,6 +91,18 @@ public class IslandSelector : MonoBehaviour
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
+    }
+
+    private void CalculateDistanceToOutlinedIsland()
+    {
+        // Get the player's position
+        Vector3 playerPos = playerObject.transform.position;
+        
+        // Get the position of the outlined island
+        // TODO: use island manager dictionary to get the position of island
+        
+        // Calculate the distance between the player and the island
+        distanceToIsland = Vector3.Distance(playerPos, islandPos);
     }
     
     private void AddPlayerButton(string playerName)
@@ -143,9 +168,9 @@ public class IslandSelector : MonoBehaviour
     {
         GameObject gameManager = GameObject.Find("GameManager");
         IslandManager islandManagerScript = gameManager.GetComponent<IslandManager>();
-        // islandManagerScript.
         
         _selectedIslandName = islandName; // Set the selected island name
+        _selectedIslandFullName = _selectedPlayerName + "_" + _selectedIslandName;
     }
 
     public void OnCompassButtonClicked()
@@ -156,13 +181,28 @@ public class IslandSelector : MonoBehaviour
 
         if (needleScript == null) { return; }
         
-        // TODO: Set new target object for the compass needle
-        //needleScript.targetPosition = Vector3(0, 0, 0);
+        // TODO: Extract Island position from IslandManager dictionary
+        needleScript.targetPos = new Vector3(500, 0, 0);
+        
+        // Outline the selected island
+        if (_selectedIslandFullName != _outlinedIslandFullName)
+        {
+            if (_outlinedIslandFullName != "")
+            {
+                IslandManager.DeactivateOutlineOfIsland(_outlinedIslandFullName);
+            }
+            
+            IslandManager.ActivateOutlineOfIsland(_selectedIslandFullName);
+        }
+
+        _outlinedIslandFullName = _selectedPlayerName + "_" + _selectedIslandName;
     }
     
     public void OnFastTravelButtonClicked()
     {
-        // TODO: Fast travel logic here
+        // TODO: Get island coordinates from island manager dictionary
+        Quicktravle quickTravelScript = playerObject.GetComponentInChildren<Quicktravle>();
+        //quickTravelScript.QuicktravleToCoordinate();
     }
 
     private Dictionary<string, List<string>> ExtractPlayersAndWorlds()
