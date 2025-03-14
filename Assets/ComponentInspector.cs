@@ -253,11 +253,11 @@ public class ComponentInspector : MonoBehaviour
         labelText.fontSize = 25;
         labelText.color = Color.white;
         labelText.fontStyle = defaultFontStyle;
-        labelText.enableWordWrapping = true;
+        labelText.enableWordWrapping = false;
         labelText.overflowMode = TextOverflowModes.Ellipsis;
         labelText.verticalAlignment = VerticalAlignmentOptions.Middle;
         LayoutElement layout = labelText.gameObject.AddComponent<LayoutElement>();
-        layout.preferredWidth = 150;
+        // layout.preferredWidth = 150;
         layout.minWidth = 100;
         layout.flexibleWidth = 0;
     }

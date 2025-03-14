@@ -31,6 +31,8 @@ public class MagnifyingGlass : MonoBehaviour
     public GameObject scrollAreaContent;
     public ComponentInspector componentInspector;
     public Text prefabBrowserPathText;
+    public Text prefabHierarchyPathText;
+    public GameObject pathPanel;
     public GameObject collapsiblePrefab;
 
     private Camera playerCamera;
@@ -149,6 +151,9 @@ public class MagnifyingGlass : MonoBehaviour
         #if UNITY_EDITOR
         prefabBrowserPathText.text = GetProjectLocation(target);
         #endif
+        prefabHierarchyPathText.text = GetHierarchyPath(target);
+        if(prefabHierarchyPathText.text != "" || prefabHierarchyPathText.text != "") pathPanel.SetActive(true);
+        
         // Clear previous UI elements
         foreach (Transform child in scrollAreaContent.transform)
         {
