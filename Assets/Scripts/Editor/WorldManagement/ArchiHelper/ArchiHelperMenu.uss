@@ -111,7 +111,19 @@
     border-bottom-color: rgb(120, 120, 120);
 }
 
-.refreshButton {
+.backToHubContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    cursor: link;
+}
+
+.backToHubText{
+    cursor: link;
+}
+
+.backToHubButton {
     background-color: rgb(24, 109, 116);
     color: white;
     border-radius: 5px;
@@ -119,17 +131,37 @@
     padding: 5px 10px;
     font-size: 16px;
     cursor: link;
-    width: 30%;
-    transition: width 0.5s ease-out;
+    width: 60%;
+    height: 40px;
+    transition: background-color 0.3s ease-out, width 0.5s ease-out;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
 }
-.refreshButton:hover {
+.backToHubButton:hover {
     background-color: rgb(31, 151, 161);
     transition: background-color 0.3s ease-out, width 0.5s ease-out;
+    
 }
-.refreshButton:active {
+.backToHubButton:active {
     transition: background-color 0.05s ease-out, width 0.5s ease-out;
     background-color: rgb(18, 84, 89);
 }
+
+
+.backToHubImage {
+    height: 30px;
+    margin-left: 10px;
+    cursor: link;
+    transition: height 0.3s ease-out;
+}
+
+.backToHubButton:hover .backToHubImage {
+    height: 35px;
+    transition: height 0.3s ease-out;
+}
+
 
 .worldEntry {
     display: flex;
@@ -152,6 +184,8 @@
     margin-left: auto;
     transition: background-color 0.2s ease-in-out;
     cursor: link;
+    height: 30px;
+    width: 30px;
 }
 
 .uploadButton:hover {
@@ -166,6 +200,8 @@
     -unity-font-style: bold;
     transition: background-color 0.2s ease-in-out;
     cursor: link;
+    height: 30px;
+    width: 30px;
 }
 
 .downloadButton:hover {
@@ -177,13 +213,66 @@
     color: white;
     font-size: 16px;
     -unity-font-style: bold;
-    transition: background-color 0.2s ease-in-out;
-    cursor: link;
+    height: 30px;
+    width: 30px;
 }
 
 .deleteButton:hover {
     background-color: rgb(131, 0, 0);
 }
+
+.editIslandButton {
+    background-color: rgb(147, 50, 35);
+    color: white;
+    font-size: 16px;
+    -unity-font-style: bold;
+    margin-left: auto;
+    transition: background-color 0.2s ease-in-out;
+    cursor: link;
+    height: 30px;
+    width: 30px;
+}
+
+.editIslandButton:hover {
+    background-color: rgb(255, 101, 66);
+}
+
+.editIslandButtonExisting {
+    background-color: rgb(9, 92, 2);
+    color: white;
+    font-size: 16px;
+    -unity-font-style: bold;
+    margin-left: auto;
+    transition: background-color 0.2s ease-in-out;
+    cursor: link;
+    height: 30px;
+    width: 30px;
+}
+
+.editIslandButtonExisting:hover {
+    background-color: rgb(68, 170, 15);
+}
+
+.editIslandImage{
+    cursor:link;
+}
+
+
+.openButton {
+    background-color: rgb(68, 138, 180);
+    color: white;
+    font-size: 16px;
+    -unity-font-style: bold;
+    transition: background-color 0.2s ease-in-out;
+    cursor: link;
+    height: 30px;
+    width: 30px;
+}
+
+.openButton:hover {
+    background-color: rgb(75, 150, 195);
+}
+
 
 
 

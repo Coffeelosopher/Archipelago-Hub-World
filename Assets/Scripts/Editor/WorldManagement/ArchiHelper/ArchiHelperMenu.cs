@@ -6,6 +6,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Global;
+using UnityEditor.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class ArchiHelperMenu : EditorWindow
     {
@@ -278,12 +281,45 @@ public class ArchiHelperMenu : EditorWindow
 
         }
 
-        private async void RefreshButtonClicked(Button button)
+
+
+        private void AddHubButton(VisualElement page)
         {
-            button.style.width = new Length(100, LengthUnit.Percent);
-            button.text = "Refreshing...";
+            var header = new VisualElement();
+            header.AddToClassList("pageHeader");
+            page.Add(header);
+
+
+            var backToHubButton = new Button();
+            backToHubButton.AddToClassList("backToHubButton");
+            backToHubButton.clicked += () => BackToHubButtonClicked(backToHubButton);
+            
+            var container = new VisualElement();
+            container.AddToClassList("backToHubContainer");
+            
+            var text = new Label("Back to Hub");
+            text.AddToClassList("backToHubText");
+            container.Add(text);
+            
+            var image = new Image();
+            image.image = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Scripts/Editor/WorldManagement/ArchiHelper/Assets/islands.png");
+            image.AddToClassList("backToHubImage");
+            container.Add(image);
+            
+            backToHubButton.Add(container);
+            header.Add(backToHubButton);
+        }
+        
+        
+        
+        private async void BackToHubButtonClicked(Button button)
+        {
             await Task.Yield();
-            _ = RefreshAsync(button);
+            await Task.Delay(200);
+            EditorSceneManager.SaveOpenScenes();
+
+            // Load the SampleScene
+            EditorSceneManager.OpenScene(Manager.mainHubPath, OpenSceneMode.Single);
         }
 
         private async Task RefreshAsync(Button button)
@@ -297,16 +333,10 @@ public class ArchiHelperMenu : EditorWindow
 
         private void CreateMyWorldsPage(VisualElement page)
         {
-            var header = new VisualElement();
-            header.AddToClassList("pageHeader");
-            //page.Add(header);
+            
+            
+            AddHubButton(page);
 
-
-            var refreshButton = new Button();
-            refreshButton.text = "\u21BB Refresh";
-            refreshButton.AddToClassList("refreshButton");
-            refreshButton.clicked += () => RefreshButtonClicked(refreshButton);
-            //header.Add(refreshButton);
 
             var localLabel = new Label("Local:");
             localLabel.AddToClassList("onOffTypeLabel");
@@ -336,14 +366,78 @@ public class ArchiHelperMenu : EditorWindow
             {
                 var worldentry = new VisualElement();
                 var label = new Label(worldName);
-                var uploadButton = new Button();
+                
 
                 worldentry.AddToClassList("worldEntry");
-                uploadButton.AddToClassList("uploadButton");
+                
+                var openButton = new Button();
+                openButton.AddToClassList("openButton");
+                openButton.text = "\u25b6";
+                
+                openButton.clicked += () =>
+                {
+                    EditorSceneManager.SaveOpenScenes();
+                    EditorSceneManager.OpenScene($"Assets/UserContent/{AppDataManager.ConfigReader("username")}/{worldName}/{worldName}.unity", OpenSceneMode.Single);
+                };
+                
+                
+                
+                
+                var editIslandButton = new Button();
+                string islandFile = $"Assets/UserContent/{AppDataManager.ConfigReader("username")}/{worldName}/Island/{worldName}_Island.unity";
+                string islandFileF = $"Assets/UserContent/{AppDataManager.ConfigReader("username")}/{worldName}/{worldName}.unity";
+                
 
-                uploadButton.text = "\u2191";
+                if (File.Exists(islandFile))
+                {
+                    editIslandButton.AddToClassList("editIslandButtonExisting");
+                    editIslandButton.clicked += () =>
+                    {
+                        EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
+                        EditorSceneManager.OpenScene(islandFile, OpenSceneMode.Single);
+                        
+                        // IslandPreviewWindow window = new IslandPreviewWindow();
+                        // window.Show();
+                    };
+                    
+                }
+                else
+                { 
+                    editIslandButton.AddToClassList("editIslandButton");
+                    editIslandButton.clicked += () =>
+                    {
+                     
+                        
+                        
+                        EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
+                        
+                        IslandPreviewWindow window = new IslandPreviewWindow();
+                        
+                        window.OnSceneSelectedCallback(islandFileF);
+                        
+                        AssetDatabase.Refresh();
+                        
+                        EditorSceneManager.OpenScene(islandFile, OpenSceneMode.Single);
+                        
+                        window.Show();
+                    };
+                }
+                
+                var image = new Image();
+                image.image = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Scripts/Editor/WorldManagement/ArchiHelper/Assets/island.png");
+                image.AddToClassList("editIslandImage");
+                editIslandButton.Add(image);
+                
+
+                
+                
+                
+                
+                
                 label.text = worldName;
                 worldentry.Add(label);
+                worldentry.Add(editIslandButton);
+                worldentry.Add(openButton);
                 list.Add(worldentry);
             }
         }
@@ -386,6 +480,11 @@ public class ArchiHelperMenu : EditorWindow
         private void CreateCreateWorldPage(VisualElement page)
         {
             LoadSceneTemplates();
+            
+
+            
+            
+            AddHubButton(page);
 
             var createWorldLabel = new Label("Create World from Template");
             createWorldLabel.AddToClassList("pageTitle");
@@ -450,7 +549,7 @@ public class ArchiHelperMenu : EditorWindow
             var refreshButton = new Button();
             refreshButton.text = "\u21BB Refresh";
             refreshButton.AddToClassList("refreshButton");
-            refreshButton.clicked += () => RefreshButtonClicked(refreshButton);
+            refreshButton.clicked += () => BackToHubButtonClicked(refreshButton);
             //header.Add(refreshButton);
 
             var localLabel = new Label("User Worlds");
@@ -551,7 +650,7 @@ public class ArchiHelperMenu : EditorWindow
             var refreshButton = new Button();
             refreshButton.text = "\u21BB Refresh";
             refreshButton.AddToClassList("refreshButton");
-            refreshButton.clicked += () => RefreshButtonClicked(refreshButton);
+            refreshButton.clicked += () => BackToHubButtonClicked(refreshButton);
             //header.Add(refreshButton);
 
             //var localLabel = new Label("Not Uploaded yet:");

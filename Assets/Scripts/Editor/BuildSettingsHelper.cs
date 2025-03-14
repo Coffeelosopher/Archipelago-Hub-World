@@ -21,7 +21,7 @@ public class BuildSettingsHelper
 
         // Find all scene assets in the specified directories
         string[] guids =
-            AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes", "Assets/CoreLevels", "Assets/UI", "Assets/IslandEditor/Islands" });
+            AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes", "Assets/CoreLevels", "Assets/UI", "Assets/IslandEditor/Islands", "Assets/UserContent" });
         Debug.Log("Found " + guids.Length + " scenes in 'Assets/Scenes' and 'Assets/CoreLevels'.");
 
         // Create an array to hold the build settings scenes

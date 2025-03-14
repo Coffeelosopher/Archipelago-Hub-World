@@ -19,7 +19,7 @@ public class LevelCreatorWindow : EditorWindow
     private static List<SceneTemplateAsset> sceneTemplates = new List<SceneTemplateAsset>();
     
     private const string baseSavePath = "Assets/Scenes/";
-    private static string projectName = string.Empty;
+    public string projectName = string.Empty;
 
     /// <summary>
     /// Shows the Level Creator window when 'Level Creator' is selected from the Tools menu.

@@ -37,13 +37,12 @@ public class MagnifyingGlass : MonoBehaviour
     //public Text prefabHierarchyPathText;
     public Text prefabBrowserPathText;
     public GameObject collapsiblePrefab;
-    
 
     private Camera playerCamera;
     private CameraFirstPerson firstPersonCam;
     private bool isInspecting;
     private GameObject lastInspectedObject;
-    
+
 
     private GameObject currentInspectedObject; // Tracks the currently inspected object
 
@@ -184,13 +183,13 @@ public class MagnifyingGlass : MonoBehaviour
         BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
 
         Component[] components = target.GetComponents<Component>();
-        
+
         //clear the scrollAreaContent before adding new collapsibles
         foreach (Transform child in scrollAreaContent.transform)
         {
             Destroy(child.gameObject);
         }
-        
+
         //new method which fills the scrollContentArea with collabsiple prefabs and append the data to them
 
         foreach (Component component in components)
@@ -200,12 +199,12 @@ public class MagnifyingGlass : MonoBehaviour
 
             GameObject collapsible = Instantiate(collapsiblePrefab, scrollAreaContent.transform, false);
 
-            
+
             var headerTextTransform = collapsible.transform.Find("HeaderButton/HeaderText");
-            if(headerTextTransform != null)
+            if (headerTextTransform != null)
             {
                 TMP_Text headerTMP = headerTextTransform.GetComponent<TMP_Text>();
-                if(headerTMP != null)
+                if (headerTMP != null)
                     headerTMP.text = component.GetType().Name;
                 else
                     Debug.LogError("TMP_Text component not found on HeaderText.");
@@ -215,7 +214,6 @@ public class MagnifyingGlass : MonoBehaviour
                 Debug.LogError("HeaderText not found. Check the hierarchy path.");
             }
 
-            
         }
     }
 

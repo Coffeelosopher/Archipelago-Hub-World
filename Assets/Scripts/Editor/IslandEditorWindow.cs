@@ -90,12 +90,12 @@ public class IslandPreviewWindow : EditorWindow
     /// <summary>
     /// Path to the scene template asset.
     /// </summary>
-    private string TemplatePath = "Assets/IslandEditor/Template/CoreIslandEditorSceneTemplate.scenetemplate";
+    public string TemplatePath = "Assets/IslandEditor/Template/CoreIslandEditorSceneTemplate.scenetemplate";
 
     /// <summary>
     /// Cached project name used for scene naming.
     /// </summary>
-    private static string projectName = string.Empty;
+    public string projectName = string.Empty;
 
     #region Island Top Settings
 
@@ -133,7 +133,7 @@ public class IslandPreviewWindow : EditorWindow
     { 
         "Untagged", "Respawn", "Finish", "EditorOnly", "MainCamera",
         "Player", "GameController", "Water", "UI", "PostProcessing",
-        "Island"
+        "userIsland"
     };
 
     #endregion
@@ -377,7 +377,7 @@ public class IslandPreviewWindow : EditorWindow
             return;
         }
 
-        GameObject islandGO = GameObject.FindGameObjectWithTag("Island");
+        GameObject islandGO = GameObject.FindGameObjectWithTag("userIsland");
         currentIsland = islandGO != null ? islandGO.GetComponent<FloatingIslandGen>() : null;
 
         if (currentIsland == null)
@@ -389,7 +389,7 @@ public class IslandPreviewWindow : EditorWindow
     /// <summary>
     /// Updates island parameters and regenerates the island. Also updates island top prefab and applies colors.
     /// </summary>
-    private void UpdateIslandParameters()
+    public void UpdateIslandParameters()
     {
         // If the island reference is missing or destroyed, attempt to find it again.
         if (currentIsland == null || currentIsland.Equals(null))
@@ -400,7 +400,7 @@ public class IslandPreviewWindow : EditorWindow
                 return;
             }
 
-            GameObject islandGO = GameObject.FindGameObjectWithTag("Island");
+            GameObject islandGO = GameObject.FindGameObjectWithTag("userIsland");
             if (islandGO != null)
             {
                 currentIsland = islandGO.GetComponent<FloatingIslandGen>();
@@ -633,7 +633,7 @@ public class IslandPreviewWindow : EditorWindow
     /// Callback invoked by the scene selector window when a scene is selected.
     /// </summary>
     /// <param name="selectedScenePath">The path of the scene that was clicked.</param>
-    private void OnSceneSelectedCallback(string selectedScenePath)
+    public void OnSceneSelectedCallback(string selectedScenePath)
     {
         // Get the folder where the selected scene resides.
         string sceneDirectory = Path.GetDirectoryName(selectedScenePath);
@@ -738,8 +738,9 @@ public class IslandPreviewWindow : EditorWindow
     /// Instantiates a scene from a template and saves it to a uniquely named folder.
     /// </summary>
     /// <param name="template">The scene template asset.</param>
-    private void InstantiateSceneTemplate(SceneTemplateAsset template)
+    public void InstantiateSceneTemplate(SceneTemplateAsset template)
     {
+        //template = AssetDatabase.LoadAssetAtPath<SceneTemplateAsset>(TemplatePath);
         if (template == null)
         {
             Debug.LogError("Scene template is null!");
