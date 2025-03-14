@@ -13,6 +13,8 @@ public class IslandSelector : MonoBehaviour
     
     public GameObject playerButtonPrefab;
     public GameObject islandButtonPrefab;
+
+    private static Vector3 compassTarget = new Vector3(0, 100, 0);
     
     private static readonly string AppDataPath = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "Archipelago");
     private static readonly string JsonAssetDatabasePath = Path.Combine(AppDataPath, "gitmanager", "localRepo.json");
@@ -56,6 +58,8 @@ public class IslandSelector : MonoBehaviour
         {
             AddPlayerButton(player);
         }
+        
+        playerObject = GameObject.Find("Player");
     }
 
     // Update is called once per frame
@@ -100,6 +104,7 @@ public class IslandSelector : MonoBehaviour
         
         // Get the position of the outlined island
         // TODO: use island manager dictionary to get the position of island
+        Vector3 islandPos = new Vector3(500, 0, 0);
         
         // Calculate the distance between the player and the island
         distanceToIsland = Vector3.Distance(playerPos, islandPos);
@@ -175,14 +180,8 @@ public class IslandSelector : MonoBehaviour
 
     public void OnCompassButtonClicked()
     {
-        // Get the compass needle script from the player object
-        playerObject = GameObject.Find("Player");
-        CompassNeedle needleScript = playerObject.GetComponentInChildren<CompassNeedle>();
-
-        if (needleScript == null) { return; }
-        
         // TODO: Extract Island position from IslandManager dictionary
-        needleScript.targetPos = new Vector3(500, 0, 0);
+        compassTarget = new Vector3(500, 0, 0);
         
         // Outline the selected island
         if (_selectedIslandFullName != _outlinedIslandFullName)
@@ -202,7 +201,12 @@ public class IslandSelector : MonoBehaviour
     {
         // TODO: Get island coordinates from island manager dictionary
         Quicktravle quickTravelScript = playerObject.GetComponentInChildren<Quicktravle>();
-        //quickTravelScript.QuicktravleToCoordinate();
+        quickTravelScript.QuicktravleToCoordinate(500f, 0f, 0f);
+    }
+
+    public static Vector3 getCompassTarget()
+    {
+        return compassTarget;
     }
 
     private Dictionary<string, List<string>> ExtractPlayersAndWorlds()
