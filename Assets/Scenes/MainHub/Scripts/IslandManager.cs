@@ -15,7 +15,7 @@ public class IslandManager : MonoBehaviour
     public float radius = 1000f;
     public float minHeight = 10f;
     public float maxHeight = 50f;
-    public float minDistanceBetweenIslands = 50f;
+    public float minDistanceBetweenIslands = 100f;
     public GameObject portalPrefab;
     public GameObject textPrefab;
     
@@ -31,19 +31,19 @@ public class IslandManager : MonoBehaviour
 
     [Header("Active User Spiral Settings")]
     // These parameters control the spiral (helix) for the active user's islands.
-    public float userIslandHelixRadius = 20f;
-    public float userIslandHeightIncrement = 15f;
+    public float userIslandHelixRadius = 100f;
+    public float userIslandHeightIncrement = 0f;
     public float userIslandAngleIncrement = 45f; // in degrees
     // Counter for the active user's islands (used in the spiral calculation).
     private int activeUserIslandCount = 0;
     
-    private float activeUserAdditionalYOffset = 500f;
+    private float activeUserAdditionalYOffset = 300f;
 
     [Header("Other Player Circle Settings")]
     // For non-active players, their island circles are placed far from the spawn.
-    public float otherPlayerCircleSpacing = 500f;
+    public float otherPlayerCircleSpacing = 1000f;
     // The radius of each player’s island circle (the area in which that player's islands will be placed).
-    public float playerCircleRadius = 200f;
+    public float playerCircleRadius = 400f;
     // Angle increment to arrange circles around the spawn.
     public float circleAngleIncrement = 45f;
     // Counter for non-active players.
@@ -291,10 +291,10 @@ public class IslandManager : MonoBehaviour
         if (username == GetActiveUser())
         {
             // Calculate spiral offset.
-            float angle = activeUserIslandCount * userIslandAngleIncrement * Mathf.Deg2Rad;
+            float angle = activeUserIslandCount * userIslandAngleIncrement * Mathf.Deg2Rad * 5;
             float xOffset = Mathf.Cos(angle) * userIslandHelixRadius;
             float zOffset = Mathf.Sin(angle) * userIslandHelixRadius;
-            float yOffset = activeUserIslandCount * userIslandHeightIncrement;
+            float yOffset = activeUserIslandCount * userIslandHeightIncrement * 15;
             activeUserIslandCount++;
             return islandPositions[0] + new Vector3(xOffset, yOffset + activeUserAdditionalYOffset, zOffset);
         }
