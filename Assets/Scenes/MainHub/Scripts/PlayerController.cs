@@ -57,7 +57,15 @@ public class PlayerController : MonoBehaviour
         controller = GetComponent<CharacterController>();
         Cursor.lockState = CursorLockMode.Locked;
         groundMask = LayerMask.GetMask("Island");
-        Animator = robot.GetComponent<Animator>();
+        if (robot != null)
+        {
+            Animator = robot.GetComponent<Animator>();
+        }
+        else
+        {
+            //Debug.LogError("Robot GameObject is not assigned in the PlayerController script.");
+        }
+        
     }
 
     private void OnEnable()
@@ -70,15 +78,20 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     void Update()
     {
-        AnimatorStateInfo currentState = Animator.GetCurrentAnimatorStateInfo(0);
-        if (!currentState.IsName("crashing"))
+        if (Animator != null)
         {
-            HandleMovement();
-        };
-        HandleGravityAndJump();
-        Animator.SetBool("isWalking", isMoving && !isSprinting);
-        Animator.SetBool("isRunning", isMoving && isSprinting);
-        Animator.SetFloat("velocityY", velocity.y);
+            AnimatorStateInfo currentState = Animator.GetCurrentAnimatorStateInfo(0);
+            if (!currentState.IsName("crashing"))
+            {
+                HandleMovement();
+            }
+
+            ;
+            HandleGravityAndJump();
+            Animator.SetBool("isWalking", isMoving && !isSprinting);
+            Animator.SetBool("isRunning", isMoving && isSprinting);
+            Animator.SetFloat("velocityY", velocity.y);
+        }
     }
 
     /// <summary>
