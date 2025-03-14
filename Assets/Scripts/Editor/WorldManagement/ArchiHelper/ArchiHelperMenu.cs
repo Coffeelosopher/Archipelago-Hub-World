@@ -395,8 +395,9 @@ public class ArchiHelperMenu : EditorWindow
                     {
                         EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
                         EditorSceneManager.OpenScene(islandFile, OpenSceneMode.Single);
-                        IslandPreviewWindow window = new IslandPreviewWindow();
-                        window.Show();
+                        
+                        // IslandPreviewWindow window = new IslandPreviewWindow();
+                        // window.Show();
                     };
                     
                 }

@@ -133,7 +133,7 @@ public class IslandPreviewWindow : EditorWindow
     { 
         "Untagged", "Respawn", "Finish", "EditorOnly", "MainCamera",
         "Player", "GameController", "Water", "UI", "PostProcessing",
-        "Island"
+        "userIsland"
     };
 
     #endregion
@@ -377,7 +377,7 @@ public class IslandPreviewWindow : EditorWindow
             return;
         }
 
-        GameObject islandGO = GameObject.FindGameObjectWithTag("Island");
+        GameObject islandGO = GameObject.FindGameObjectWithTag("userIsland");
         currentIsland = islandGO != null ? islandGO.GetComponent<FloatingIslandGen>() : null;
 
         if (currentIsland == null)
@@ -400,7 +400,7 @@ public class IslandPreviewWindow : EditorWindow
                 return;
             }
 
-            GameObject islandGO = GameObject.FindGameObjectWithTag("Island");
+            GameObject islandGO = GameObject.FindGameObjectWithTag("userIsland");
             if (islandGO != null)
             {
                 currentIsland = islandGO.GetComponent<FloatingIslandGen>();
@@ -740,7 +740,7 @@ public class IslandPreviewWindow : EditorWindow
     /// <param name="template">The scene template asset.</param>
     public void InstantiateSceneTemplate(SceneTemplateAsset template)
     {
-        template = AssetDatabase.LoadAssetAtPath<SceneTemplateAsset>(TemplatePath);
+        //template = AssetDatabase.LoadAssetAtPath<SceneTemplateAsset>(TemplatePath);
         if (template == null)
         {
             Debug.LogError("Scene template is null!");
