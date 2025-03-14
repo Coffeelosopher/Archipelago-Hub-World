@@ -133,7 +133,7 @@ public class IslandPreviewWindow : EditorWindow
     { 
         "Untagged", "Respawn", "Finish", "EditorOnly", "MainCamera",
         "Player", "GameController", "Water", "UI", "PostProcessing",
-        "Island"
+        "userIsland"
     };
 
     #endregion
@@ -377,7 +377,7 @@ public class IslandPreviewWindow : EditorWindow
             return;
         }
 
-        GameObject islandGO = GameObject.FindGameObjectWithTag("Island");
+        GameObject islandGO = GameObject.FindGameObjectWithTag("userIsland");
         currentIsland = islandGO != null ? islandGO.GetComponent<FloatingIslandGen>() : null;
 
         if (currentIsland == null)
@@ -400,7 +400,7 @@ public class IslandPreviewWindow : EditorWindow
                 return;
             }
 
-            GameObject islandGO = GameObject.FindGameObjectWithTag("Island");
+            GameObject islandGO = GameObject.FindGameObjectWithTag("userIsland");
             if (islandGO != null)
             {
                 currentIsland = islandGO.GetComponent<FloatingIslandGen>();
