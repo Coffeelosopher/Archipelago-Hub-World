@@ -56,7 +56,7 @@ public class PlayerController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         Cursor.lockState = CursorLockMode.Locked;
-        groundMask = LayerMask.GetMask("Island");
+        groundMask = LayerMask.GetMask(  "Island");
         Animator = robot.GetComponent<Animator>();
     }
 
@@ -70,6 +70,10 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     void Update()
     {
+        if(Animator == null)
+        {
+            return;
+        }
         AnimatorStateInfo currentState = Animator.GetCurrentAnimatorStateInfo(0);
         if (!currentState.IsName("crashing"))
         {

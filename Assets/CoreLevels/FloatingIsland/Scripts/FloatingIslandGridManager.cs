@@ -15,7 +15,7 @@ public class FloatingIslandGridManager : MonoBehaviour
     {
         if (islandPrefab == null)
         {
-            Debug.LogError("islandPrefab is not assigned.");
+            //Debug.LogError("islandPrefab is not assigned.");
             return;
         }
 
