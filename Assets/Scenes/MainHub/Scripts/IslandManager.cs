@@ -85,7 +85,7 @@ public class IslandManager : MonoBehaviour
         {
             string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
             string sceneName = Path.GetFileNameWithoutExtension(scenePath);
-            if (sceneName != mainScene.name && sceneName != "Menu")
+            if (sceneName != mainScene.name && sceneName != "Menu" && sceneName.Contains("Island"))
             {
                 names.Add(sceneName);
             }

@@ -21,53 +21,14 @@ EditorBuildSettings:
     path: Assets/Scenes/TimTest/TimTest.unity
     guid: 338c3d9b3b00b2b469b74365ad6c0c37
   - enabled: 1
-    path: Assets/CoreLevels/FloatingIsland/Scenes/FloatingIsland.unity
+    path: Assets/CoreLevels/FloatingIsland/Scenes/FloatingICore.unity
     guid: 504ba9832b277a54fb249dc4b4801040
   - enabled: 1
-    path: Assets/CoreLevels/testScene/Scenes/testScene.unity
+    path: Assets/CoreLevels/testScene/Scenes/testSceneCore.unity
     guid: 7e7f0f481f5b08742a6af0d93e60ed30
   - enabled: 1
     path: Assets/UI/Menu/Scenes/Menu.unity
     guid: d8a8a3a90d0928740b495bf0cc04ce14
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/2/2.unity
-    guid: 8522e5c1d2728154c9e49cea1d7271d7
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/54/54.unity
-    guid: c03332e9704cbcd46a10faeeec680581
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/100/100.unity
-    guid: bc397b0191195514894abe867b1ed05f
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/autumn/autumn.unity
-    guid: ccd0e35a2b63c7344845d33a7452e391
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/NeuenIslandNamen/NeuenIslandNamen.unity
-    guid: 653ce6373fc2a794f9b85457747053e7
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/NeuenIslandNamen_001/NeuenIslandNamen2.unity
-    guid: 63b65eb703881ab4bb6e6924928e4528
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/new123/new123.unity
-    guid: b7061beb2c4f30946a835c38ace29a9b
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/NewIsland/NewIsland.unity
-    guid: 085e19c2d8f89b740981447fdde74a85
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/newnew/newnew.unity
-    guid: 022a7618acc9822449c1379661d0953c
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/newtopTest/newtopTest.unity
-    guid: 1200891906ad3144f93a02a06be4c504
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/newtopTest2/newtopTest2.unity
-    guid: 477652dcc19a609449ee08ea59aa8ca3
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/noPortalTest/noPortalTest.unity
-    guid: c6e1810321e7d054d9a3e2c581d8aae1
-  - enabled: 1
-    path: Assets/IslandEditor/Islands/tewr/tewr.unity
-    guid: e79b53473f5720744b64d29818c39832
   - enabled: 1
     path: Assets/UserContent/inf4097/group/group.unity
     guid: 30ae0eeda7f98074484b01312e6a9ecc
