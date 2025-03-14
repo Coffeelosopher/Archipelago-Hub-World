@@ -65,8 +65,9 @@ public class GameSceneSelector : EditorWindow
 
             // Check if an Island folder exists next to this scene.
             string sceneDirectory = Path.GetDirectoryName(path);
-            string islandFolder = Path.Combine(sceneDirectory, "Island");
-            if (Directory.Exists(islandFolder))
+            string islandFile = Path.Combine(sceneDirectory, "Island", Path.GetFileNameWithoutExtension(path)+"_Island.unity");
+            Debug.LogError(islandFile);
+            if (File.Exists(islandFile))
             {
                 buttonText += " [Island exists]";
             }
@@ -76,6 +77,7 @@ public class GameSceneSelector : EditorWindow
                 if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
                 {
                     // Invoke the callback instead of directly opening the scene.
+                    Debug.LogWarning("PATH PATH PATH: " + path);
                     OnSceneSelected?.Invoke(path);
                     Close();
                 }
