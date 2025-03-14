@@ -1,66 +1,59 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using System.Reflection;
 using System.Linq;
+using System.Net;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 
 public class MagnifyingGlass : MonoBehaviour
 {
-    [Header("Inspection Settings")] public float maxInspectionDistance = 30f;
+    [Header("Inspection Settings")]
+    public float maxInspectionDistance = 30f;
     public LayerMask inspectionLayer;
     public KeyCode inspectKey = KeyCode.Mouse1;
 
-    public List<string> excludedComponents = new List<string>
-    {
-        "Transform",
-        "MeshRenderer",
-        "Player",
-        "Collider",
-        "AudioSource",
-    };
+    public List<string> excludedComponents;
 
-    [Header("Scale Manipulation")] public KeyCode scaleManipulationKey = KeyCode.O;
+    [Header("Scale Manipulation")]
+    public KeyCode scaleManipulationKey = KeyCode.O;
     public float scaleMultiplier = 1.1f;
 
-    [Header("UI References")] public GameObject inspectionPanel;
+    [Header("UI References")]
+    public GameObject inspectionPanel;
     public GameObject tooltipPanel;
     public GameObject scrollAreaContent;
-
-    
-    //public GameObject pathPanel;
-    //public Text objectNameText;
-    //public Text componentDataText;
-    //public Text prefabHierarchyPathText;
+    public ComponentInspector componentInspector;
     public Text prefabBrowserPathText;
+    public Text prefabHierarchyPathText;
+    public GameObject pathPanel;
     public GameObject collapsiblePrefab;
 
     private Camera playerCamera;
     private CameraFirstPerson firstPersonCam;
     private bool isInspecting;
     private GameObject lastInspectedObject;
-
-
     private GameObject currentInspectedObject; // Tracks the currently inspected object
-
-    // Caches for reflection info (avoid re-reflecting each frame)
-    private static Dictionary<Type, FieldInfo[]> fieldCache = new Dictionary<Type, FieldInfo[]>();
-    private static Dictionary<Type, PropertyInfo[]> propertyCache = new Dictionary<Type, PropertyInfo[]>();
-
-    private bool isNavigating;
-
-    [Header("Script References")]
     public magnifierController magnifierController;
-    public ToolSwitcher toolSwitcher;
+    private bool isNavigating;
+    
+    // private List<GameObject> collapsibles = new List<GameObject>();
+    // private Component[] components;
+    private Dictionary<Component, GameObject> components;
+
     void Start()
     {
         playerCamera = Camera.main;
         inspectionPanel.SetActive(false);
         tooltipPanel.SetActive(false);
         firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
+        components = new Dictionary<Component, GameObject>();
     }
 
     void Update()
@@ -72,11 +65,6 @@ public class MagnifyingGlass : MonoBehaviour
             CopyToClipboard(prefabBrowserPathText.text);
         }
 
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            StopInspection();
-        }
-        
         if (Input.GetKeyDown(KeyCode.Mouse0) && isInspecting && !isNavigating)
         {
             isNavigating = true;
@@ -84,6 +72,7 @@ public class MagnifyingGlass : MonoBehaviour
             firstPersonCam.lockCamera = true;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            AddComponentUI();
             Debug.Log("Navigating");
         }
         else if (Input.GetKeyDown(KeyCode.Mouse1) && isInspecting && isNavigating)
@@ -108,7 +97,7 @@ public class MagnifyingGlass : MonoBehaviour
             StopInspection();
         }
 
-        if (isInspecting)
+        if (isInspecting && !isNavigating)
         {
             UpdateInspection();
         }
@@ -119,87 +108,78 @@ public class MagnifyingGlass : MonoBehaviour
         isInspecting = true;
         inspectionPanel.SetActive(true);
         tooltipPanel.SetActive(true);
-        toolSwitcher.enabled = false;
     }
 
     private void StopInspection()
     {
         isInspecting = false;
         inspectionPanel.SetActive(false);
-        tooltipPanel.SetActive(false);
         lastInspectedObject = null;
-        toolSwitcher.enabled = true; 
+        tooltipPanel.SetActive(false);
     }
 
     private void UpdateInspection()
     {
         Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
-        RaycastHit hit;
-
-        if (Physics.Raycast(ray, out hit, maxInspectionDistance, inspectionLayer))
+        if (Physics.Raycast(ray, out RaycastHit hit, maxInspectionDistance, inspectionLayer))
         {
             GameObject inspectedObject = hit.collider.gameObject;
             currentInspectedObject = inspectedObject; // Update current inspected object
             if (inspectedObject != lastInspectedObject)
             {
-                DisplayObjectInfo(inspectedObject);
+                // Start asynchronous UI update for new inspected object.
+                StopCoroutine("DisplayObjectInfoCoroutine");
+                components.Clear();
+                ClearDisplay();
+                StartCoroutine(DisplayObjectInfoCoroutine(inspectedObject));
                 lastInspectedObject = inspectedObject;
             }
+            Debug.Log("Inspected Object: " + inspectedObject.name);
         }
         else
         {
-            currentInspectedObject = null; // Clear when not inspecting
+            components.Clear();
+            currentInspectedObject = null;
             ClearDisplay();
             lastInspectedObject = null;
         }
     }
 
-    private string GetHierarchyPath(GameObject obj)
+    // Asynchronously load the object info over several frames to avoid lag spikes.
+    private IEnumerator DisplayObjectInfoCoroutine(GameObject target)
     {
-        StringBuilder path = new StringBuilder(obj.name);
-        Transform current = obj.transform.parent;
-
-        while (current != null)
-        {
-            path.Insert(0, current.name + "/");
-            current = current.parent;
-        }
-
-        return path.ToString();
-    }
-
-    private void DisplayObjectInfo(GameObject target)
-    {
-        //objectNameText.text = target.name;
-
-#if UNITY_EDITOR
+        #if UNITY_EDITOR
         prefabBrowserPathText.text = GetProjectLocation(target);
-#endif
-
-        //prefabHierarchyPathText.text = GetHierarchyPath(target);
-        //if(prefabHierarchyPathText.text != "" || prefabHierarchyPathText.text != "") pathPanel.SetActive(true);
-
-        StringBuilder sb = new StringBuilder();
-        BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-
-        Component[] components = target.GetComponents<Component>();
-
-        //clear the scrollAreaContent before adding new collapsibles
+        #endif
+        prefabHierarchyPathText.text = GetHierarchyPath(target);
+        if(prefabHierarchyPathText.text != "" || prefabHierarchyPathText.text != "") pathPanel.SetActive(true);
+        
+        // Clear previous UI elements
         foreach (Transform child in scrollAreaContent.transform)
         {
             Destroy(child.gameObject);
         }
+        // Yield a frame after clearing UI.
+        yield return null;
 
-        //new method which fills the scrollContentArea with collabsiple prefabs and append the data to them
-
-        foreach (Component component in components)
+        Component[] newComponents = target.GetComponents<Component>();
+        
+        foreach (Component component in newComponents)
         {
             if (excludedComponents.Contains(component.GetType().Name))
                 continue;
 
+            // Instantiate a new collapsible UI element (or fetch one from a pool)
             GameObject collapsible = Instantiate(collapsiblePrefab, scrollAreaContent.transform, false);
+            var existingComponent = components.FirstOrDefault(c => c.Key.GetType().Name == component.GetType().Name);
+            if (components.ContainsKey(component) || existingComponent.Key != null)
+            {
+                Destroy(existingComponent.Value);
+                components.Remove(existingComponent.Key);
+            }
 
-
+            components.Add(component, collapsible);
+            
             var headerTextTransform = collapsible.transform.Find("HeaderButton/HeaderText");
             if (headerTextTransform != null)
             {
@@ -214,12 +194,30 @@ public class MagnifyingGlass : MonoBehaviour
                 Debug.LogError("HeaderText not found. Check the hierarchy path.");
             }
 
+            // Yield after processing each component to spread the workload.
+            yield return null;
+        }
+    }
+    
+    private void AddComponentUI()
+    {
+        foreach (KeyValuePair<Component, GameObject> component in components)
+        {
+            componentInspector.collapsible = component.Value;
+            componentInspector.AddComponentUI(component.Key);
         }
     }
 
-    private bool IsFieldSerialized(FieldInfo field)
+    private string GetHierarchyPath(GameObject obj)
     {
-        return field.IsPublic || field.GetCustomAttributes(typeof(SerializeField), false).Length > 0;
+        StringBuilder path = new StringBuilder(obj.name);
+        Transform current = obj.transform.parent;
+        while (current != null)
+        {
+            path.Insert(0, current.name + "/");
+            current = current.parent;
+        }
+        return path.ToString();
     }
 
     private string GetProjectLocation(GameObject target)
