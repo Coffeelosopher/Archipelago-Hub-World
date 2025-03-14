@@ -6,7 +6,6 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using Unity.Mathematics;
 using UnityEditor;
 using UnityEngine.EventSystems;
 
@@ -16,18 +15,9 @@ public class ComponentInspector : MonoBehaviour
     public GameObject inspectionPanel;
     public RectTransform componentContentPanel;
     [System.NonSerialized]public GameObject collapsible;
-    
-    public TextMeshProUGUI objectNameText;
-    public TextMeshProUGUI prefabHierarchyPathText;
-    public TextMeshProUGUI prefabBrowserPathText;
-    public GameObject pathPanel;
     public GameObject tooltipPanel;
 
     [Header("UI Settings")]
-    public Color headerColor = new Color(0.2f, 0.6f, 1f);
-    public Color backgroundColor = new Color(0.9f, 0.9f, 0.9f);
-    public Color controlColor = new Color(0.7f, 0.7f, 0.7f);
-    public Sprite uiBackgroundSprite;
     public FontStyles defaultFontStyle = FontStyles.Normal;
 
     [Header("UI Prefabs")]
@@ -63,47 +53,6 @@ public class ComponentInspector : MonoBehaviour
     {
         inspectionPanel.SetActive(active);
         tooltipPanel.SetActive(active);
-    }
-
-    // Displays the inspected object's info and its components.
-    public void DisplayObjectInfo(GameObject target)
-    {
-        ClearComponentUI();
-        objectNameText.text = target.name;
-        prefabHierarchyPathText.text = GetHierarchyPath(target);
-        prefabBrowserPathText.text = GetProjectLocation(target);
-        pathPanel.SetActive(!string.IsNullOrEmpty(prefabHierarchyPathText.text));
-
-        foreach (Component component in target.GetComponents<Component>())
-        {
-            if (ShouldSkipComponent(component))
-                continue;
-            AddComponentUI(component);
-        }
-        LayoutRebuilder.ForceRebuildLayoutImmediate(componentContentPanel);
-    }
-
-    private bool ShouldSkipComponent(Component component)
-    {
-        string[] skipComponents = { "MeshRenderer", "Player", "Collider", "AudioSource" };
-        return skipComponents.Contains(component.GetType().Name);
-    }
-
-    private void ClearComponentUI()
-    {
-        foreach (Transform child in componentContentPanel)
-        {
-            Destroy(child.gameObject);
-        }
-    }
-
-    // Clears the displayed object info.
-    public void ClearDisplay()
-    {
-        objectNameText.text = "No Object Detected";
-        prefabHierarchyPathText.text = "";
-        prefabBrowserPathText.text = "";
-        pathPanel.SetActive(false);
     }
 
     public void AddComponentUI(Component component)
@@ -209,18 +158,6 @@ public class ComponentInspector : MonoBehaviour
         {
             Debug.LogError($"Error processing property {property.Name}: {e.Message}");
         }
-    }
-
-    private void CreateComponentHeader(string headerText)
-    {
-        TMP_Text header = Instantiate(readOnlyTextPrefab, componentContentPanel);
-        header.text = headerText;
-        header.fontSize = 30;
-        header.color = headerColor;
-        header.fontStyle = FontStyles.Bold;
-        LayoutElement layout = header.gameObject.AddComponent<LayoutElement>();
-        layout.minHeight = 30;
-        layout.preferredWidth = 830;
     }
 
     private void CreateUIElement(string label, object value, Type type, bool isWritable, Action<object> onValueChanged)
