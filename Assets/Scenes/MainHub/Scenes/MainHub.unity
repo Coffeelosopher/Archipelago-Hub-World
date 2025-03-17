@@ -2566,6 +2566,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2137507902}
     - target: {fileID: 3976882919268674523, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: mouseSensitivity
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3976882919268674523, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: collisionLayers.m_Bits
       value: 8
       objectReference: {fileID: 0}
