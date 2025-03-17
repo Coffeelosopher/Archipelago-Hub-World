@@ -34,6 +34,10 @@ public class PlayerController : MonoBehaviour
 
     [Tooltip("LayerMask that defines what is considered ground")]
     public LayerMask groundMask;
+    
+    // After
+    [Tooltip("The rotation speed of the player.")]
+    public float rotationSpeed = 5f;
 
     private CharacterController controller;
     private Vector3 velocity;
@@ -93,18 +97,29 @@ public class PlayerController : MonoBehaviour
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
 
-        // Check if the Shift key is pressed for sprinting
-        float currentSpeed = Input.GetKey(KeyCode.LeftShift) ? sprintSpeed : speed;
+        // Calculate movement direction relative to CAMERA
+        Vector3 moveDirection = new Vector3(x, 0, z);
+        moveDirection = Camera.main.transform.TransformDirection(moveDirection);
+        moveDirection.y = 0;
+        moveDirection.Normalize();
 
-        Vector3 move = transform.right * x + transform.forward * z;
-        controller.Move(move * currentSpeed * Time.deltaTime);
-        
+        // Rotate the player model towards movement direction
+        if (moveDirection != Vector3.zero)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+        }
 
-        // Set animator bools
-        isMoving = x != 0 || z != 0;
+        // Move the player
         isSprinting = Input.GetKey(KeyCode.LeftShift);
-        Animator.SetBool("isFlying", false);
-        Animator.SetBool("isHovering", false);
+        
+        float currentSpeed = isSprinting ? sprintSpeed : speed;
+        controller.Move(moveDirection * currentSpeed * Time.deltaTime);
+        
+        // Update movement state
+        isMoving = moveDirection.magnitude > 0;
+        isSprinting = Input.GetKey(KeyCode.LeftShift);
+        
     }
 
     /// <summary>
