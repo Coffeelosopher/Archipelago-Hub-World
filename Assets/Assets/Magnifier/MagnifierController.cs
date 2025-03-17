@@ -1,41 +1,75 @@
 using UnityEngine;
 
-public class magnifierController: MonoBehaviour
+public class magnifierController : MonoBehaviour
 {
     public Transform activeWeapon;
-
     public Transform defaultPosition;
     public Transform usePosition;
-    public Vector3 magnifierPosition; // set to 0 0 0 in inspector
+    public Vector3 magnifierPosition; // Set to 0 0 0 in inspector
     internal bool lockMagnifierON = false;
     internal bool magnifierON = false;
+    public float aimSpeed = 0.25f; // Time to enter ADS
+    public Camera astroCamFirst; // First person Astronaut camera
 
-    public float aimSpeed = 0.25f; // time to enter ADS
-    //public float defaultFOV = 80f; // FOV in degrees
-    //public float zoomRatio = 0.5f; // 1/zoom times
+    public Renderer magnifierRenderer; // Assign the magnifier's renderer in the Inspector
+    private Material magnifierMaterial;
+    private float totalDistance;
 
-    public Camera astroCamFirst; // first person Astronaut camera
+    void Start()
+    {
+        if (magnifierRenderer == null)
+        {
+            // Attempt to get the renderer from the activeWeapon if not assigned
+            magnifierRenderer = activeWeapon.GetComponent<Renderer>();
+        }
+
+        if (magnifierRenderer != null)
+        {
+            // Create a material instance to avoid affecting other objects
+            magnifierMaterial = magnifierRenderer.material;
+        }
+        else
+        {
+            Debug.LogError("Magnifier Renderer not assigned or found.");
+        }
+
+        // Calculate the total distance between default and use positions
+        totalDistance = Vector3.Distance(defaultPosition.localPosition, usePosition.localPosition);
+
+        // Check for invalid setup
+        if (totalDistance <= Mathf.Epsilon)
+        {
+            Debug.LogError("Default and Use positions are too close or the same. This will cause division by zero.");
+        }
+    }
 
     void Update()
     {
         magnifierON = Input.GetButton("inspect");
         
-        useMagnifier(magnifierON || lockMagnifierON); //Animation
+        useMagnifier(magnifierON || lockMagnifierON); // Handle movement
         
-        //SetFieldOfView(Mathf.Lerp(astroCamFirst.fieldOfView, zoomRatio * defaultFOV, aimSpeed * Time.deltaTime));
-        //SetFieldOfView(Mathf.Lerp(astroCamFirst.fieldOfView, defaultFOV, aimSpeed * Time.deltaTime));
         activeWeapon.localPosition = magnifierPosition;
+
+        // Update transparency if material is available
+        if (magnifierMaterial != null && totalDistance > 0)
+        {
+            float currentDistanceToUse = Vector3.Distance(magnifierPosition, usePosition.localPosition);
+            float alpha = currentDistanceToUse / totalDistance;
+            SetMaterialAlpha(alpha);
+        }
     }
 
-    
     public void useMagnifier(bool use)
     {
-        magnifierPosition = Vector3.Lerp(magnifierPosition, use ? usePosition.localPosition : defaultPosition.localPosition, aimSpeed * Time.deltaTime);
-        activeWeapon.localPosition = magnifierPosition;
+        Vector3 targetPosition = use ? usePosition.localPosition : defaultPosition.localPosition;
+        magnifierPosition = Vector3.Lerp(magnifierPosition, targetPosition, aimSpeed * Time.deltaTime);
     }
-    
-    //void SetFieldOfView(float fov) 
-    //{
-    //    astroCamFirst.fieldOfView = fov;
-    //}
+
+    private void SetMaterialAlpha(float alpha)
+    {
+        Color color = magnifierMaterial.color;
+        color.a = alpha;
+        magnifierMaterial.color = color;
+    }
 }
