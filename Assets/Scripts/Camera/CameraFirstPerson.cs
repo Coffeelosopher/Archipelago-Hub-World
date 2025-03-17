@@ -157,10 +157,6 @@ public class CameraFirstPerson : MonoBehaviour
 
     private void OnEnable()
     {
-        // Lock and hide the cursor
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-        
         initializeRotation();
 
         // Hide the player's mesh if needed
