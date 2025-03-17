@@ -85,7 +85,7 @@ public class IslandManager : MonoBehaviour
         {
             string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
             string sceneName = Path.GetFileNameWithoutExtension(scenePath);
-            if (sceneName != mainScene.name && sceneName != "Menu")
+            if (sceneName != mainScene.name && sceneName != "Menu" && sceneName.Contains("Island"))
             {
                 names.Add(sceneName);
             }
@@ -229,6 +229,9 @@ public class IslandManager : MonoBehaviour
         string compositeKey = $"{username}_{levelname}";
         IslandNameDictionary.Add(compositeKey, position);
         Debug.Log(compositeKey + " added at " + position);
+        
+        // Rename the island object.
+        islandParent.name = $"{username}_{levelname}";
 
         CreatePortalText(islandParent.transform, username, levelname);
     }
