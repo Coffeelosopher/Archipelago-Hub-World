@@ -42,7 +42,7 @@ namespace Scenes.MainHub.Scripts
             {
                 flightSwapper.SwapFlightMode();
             }
-            player.transform.position = new Vector3(xCoordinate, yCoordinate, zCoordinate);
+            player.transform.position = new Vector3(xCoordinate, yCoordinate + spawnAboveGround, zCoordinate);
             Debug.Log("Player teleported to coordinates");
         }
     }
