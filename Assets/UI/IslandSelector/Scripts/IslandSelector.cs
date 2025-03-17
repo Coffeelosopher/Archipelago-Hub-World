@@ -26,6 +26,7 @@ public class IslandSelector : MonoBehaviour
 
     private GameObject playerObject;
     private IslandManager islandManagerScript;
+    private Vector3 playerPos;
     
     private static Dictionary<string, List<string>> _playersAndWorlds;
     private static string _activeUser;
@@ -96,7 +97,14 @@ public class IslandSelector : MonoBehaviour
     private float CalculateDistanceToOutlinedIsland()
     {
         // Get the player's position
-        Vector3 playerPos = playerObject.transform.position;
+        if (playerObject != null)
+        {
+            playerPos = playerObject.transform.position;
+        }
+        else
+        {
+            playerPos = new Vector3(0, 0, 0);
+        }
 
         if (_outlinedIslandFullName == "") { return 0f; }
         
