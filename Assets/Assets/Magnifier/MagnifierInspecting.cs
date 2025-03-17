@@ -24,6 +24,10 @@ public class MagnifyingGlass : MonoBehaviour
     [Header("Scale Manipulation")]
     public KeyCode scaleManipulationKey = KeyCode.O;
     public float scaleMultiplier = 1.1f;
+    
+    [Header("Script References")]
+    public magnifierController magnifierController;
+    public ToolSwitcher toolSwitcher;
 
     [Header("UI References")]
     public GameObject inspectionPanel;
@@ -40,7 +44,7 @@ public class MagnifyingGlass : MonoBehaviour
     private bool isInspecting;
     private GameObject lastInspectedObject;
     private GameObject currentInspectedObject; // Tracks the currently inspected object
-    public magnifierController magnifierController;
+    // public magnifierController magnifierController;
     private bool isNavigating;
     
     // private List<GameObject> collapsibles = new List<GameObject>();
@@ -92,7 +96,7 @@ public class MagnifyingGlass : MonoBehaviour
         {
             StartInspection();
         }
-        else if (Input.GetKeyUp(inspectKey))
+        if (Input.GetKeyUp(inspectKey) && isInspecting && !isNavigating)
         {
             StopInspection();
         }
@@ -108,6 +112,7 @@ public class MagnifyingGlass : MonoBehaviour
         isInspecting = true;
         inspectionPanel.SetActive(true);
         tooltipPanel.SetActive(true);
+        toolSwitcher.enabled = false;
     }
 
     private void StopInspection()
@@ -116,6 +121,7 @@ public class MagnifyingGlass : MonoBehaviour
         inspectionPanel.SetActive(false);
         lastInspectedObject = null;
         tooltipPanel.SetActive(false);
+        toolSwitcher.enabled = true;
     }
 
     private void UpdateInspection()
@@ -134,7 +140,7 @@ public class MagnifyingGlass : MonoBehaviour
                 StartCoroutine(DisplayObjectInfoCoroutine(inspectedObject));
                 lastInspectedObject = inspectedObject;
             }
-            Debug.Log("Inspected Object: " + inspectedObject.name);
+            // Debug.Log("Inspected Object: " + inspectedObject.name);
         }
         else
         {
