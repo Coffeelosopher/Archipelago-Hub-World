@@ -239,7 +239,7 @@ public class IslandManager : MonoBehaviour
         Outline outline = island.AddComponent<Outline>();
         
         // configure Island Outline 
-        outline.OutlineMode = Outline.Mode.OutlineAll;
+        outline.OutlineMode = Outline.Mode.OutlineVisible;
         outline.OutlineColor = Color.white;
         outline.OutlineWidth = 8f;
         
