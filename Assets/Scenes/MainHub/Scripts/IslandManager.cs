@@ -229,6 +229,9 @@ public class IslandManager : MonoBehaviour
         string compositeKey = $"{username}_{levelname}";
         IslandNameDictionary.Add(compositeKey, position);
         Debug.Log(compositeKey + " added at " + position);
+        
+        // Rename the island object.
+        islandParent.name = $"{username}_{levelname}";
 
         CreatePortalText(islandParent.transform, username, levelname);
     }
