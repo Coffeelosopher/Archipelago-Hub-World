@@ -86,15 +86,27 @@ public class RocketBoots : MonoBehaviour
             RocketCam.SetActive(false);
             CameraManager.SetActive(true);
 
-            // Optionally force the rocket to remain upright by resetting pitch & roll.
-            // targetRotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);
-            // transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationResetSpeed);
-            
             Animator.SetBool("isWalking", false);
             Animator.SetBool("isRunning", false);
             Animator.SetBool("isFlying", false);
             Animator.SetBool("isHovering", true);
             Animator.SetBool("isFalling", false);
+        }
+        
+        // Rotate the player to where the mouse looks:
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        // Create a horizontal plane at the player's position.
+        Plane plane = new Plane(Vector3.up, player.transform.position);
+        if (plane.Raycast(ray, out float distance))
+        {
+            Vector3 hitPoint = ray.GetPoint(distance);
+            Vector3 direction = hitPoint - player.transform.position;
+            direction.y = 0; // Lock rotation to the horizontal plane.
+            if (direction != Vector3.zero)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(direction);
+                player.transform.rotation = Quaternion.Slerp(player.transform.rotation, targetRotation, rotationResetSpeed * Time.deltaTime);
+            }
         }
     }
 
