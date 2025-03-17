@@ -29,13 +29,13 @@ public class AppleScript : MonoBehaviour
             }
             else
             {
-                if (GameObject.Find("mjölnir").GetComponent<MjölnirScript>().inGerisMouth)
+                if (GameObject.Find("mjï¿½lnir").GetComponent<MjÃ¶lnirScript>().inGerisMouth)
                 {
                     GameObject.Find("odin").GetComponent<ObjectHandler>().PickUpObject(transform.gameObject, new Vector3(0, -0.00463f, 0.00667f), Quaternion.Euler(-90, 180, -90), 0.2f);
                 }
                 else
                 {
-                    GameObject.Find("mjölnir").GetComponent<AudioSource>().Play(0);
+                    GameObject.Find("mjï¿½lnir").GetComponent<AudioSource>().Play(0);
                 }
             }
         }
