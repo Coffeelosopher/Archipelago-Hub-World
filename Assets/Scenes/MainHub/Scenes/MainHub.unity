@@ -1023,6 +1023,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6715999921077061779, guid: e24313ec2c12bb244877e7485b435906, type: 3}
   m_PrefabInstance: {fileID: 8024580042276565550}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &988643023 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1164473531925167325, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+  m_PrefabInstance: {fileID: 8024580042276565550}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1075160482 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1865034759142032668, guid: d7936c367c13d9c46953130202b622b4, type: 3}
@@ -2643,15 +2648,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5921323141039676789, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.024
+      value: 0.008
       objectReference: {fileID: 0}
     - target: {fileID: 5921323141039676789, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.004
+      value: -0.013
       objectReference: {fileID: 0}
     - target: {fileID: 5921323141039676789, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.391
+      value: 0.354
       objectReference: {fileID: 0}
     - target: {fileID: 6224442031339878959, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: playerMesh
@@ -2681,6 +2686,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8459635595788586967, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: magnifierRenderer
+      value: 
+      objectReference: {fileID: 988643023}
     - target: {fileID: 8659894773038157846, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0.9
