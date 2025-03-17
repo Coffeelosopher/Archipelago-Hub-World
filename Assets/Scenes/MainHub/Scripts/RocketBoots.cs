@@ -33,18 +33,24 @@ public class RocketBoots : MonoBehaviour
     private Quaternion targetRotation;
     
     private AudioSource audioSource;
-    
+
     private void Start()
     {
         rb = player.GetComponent<Rigidbody>();
         rb.linearDamping = 1.2f;
         rb.angularDamping = 1.2f;
+        
+        // Prevent physics from rotating player randomly
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
+        
         targetRotation = transform.rotation;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         Animator = robot.GetComponent<Animator>();
     }
     
+    // Initialize
+
     // Initialize AudioSource
     private void Awake()
     {
@@ -79,7 +85,15 @@ public class RocketBoots : MonoBehaviour
             Animator.SetBool("isFlying", true);
             Animator.SetBool("isHovering", false);
             Animator.SetBool("isFalling", false);
+
+            // ✳️ Rotate player to match RocketCam exactly
+            player.transform.rotation = Quaternion.Slerp(
+                player.transform.rotation,
+                RocketCam.transform.rotation,
+                rotationResetSpeed * Time.deltaTime
+            );
         }
+
         else
         {
             // Switch back to the last active camera when not boosting.
@@ -93,21 +107,37 @@ public class RocketBoots : MonoBehaviour
             Animator.SetBool("isFalling", false);
         }
         
-        // Rotate the player to where the mouse looks:
+        // --- Rotate the player to where the mouse looks ---
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        // Create a horizontal plane at the player's position.
-        Plane plane = new Plane(Vector3.up, player.transform.position);
-        if (plane.Raycast(ray, out float distance))
+
+        if (isBoosting)
         {
-            Vector3 hitPoint = ray.GetPoint(distance);
+            // When boosting, use a point far along the ray so vertical differences are preserved.
+            Vector3 hitPoint = ray.GetPoint(100f);
             Vector3 direction = hitPoint - player.transform.position;
-            direction.y = 0; // Lock rotation to the horizontal plane.
             if (direction != Vector3.zero)
             {
-                Quaternion targetRotation = Quaternion.LookRotation(direction);
-                player.transform.rotation = Quaternion.Slerp(player.transform.rotation, targetRotation, rotationResetSpeed * Time.deltaTime);
+                Quaternion lookRotation = Quaternion.LookRotation(direction);
+                player.transform.rotation = Quaternion.Slerp(player.transform.rotation, lookRotation, rotationResetSpeed * Time.deltaTime);
             }
         }
+        else
+        {
+            // When not boosting, restrict rotation to the horizontal plane.
+            Plane plane = new Plane(Vector3.up, player.transform.position);
+            if (plane.Raycast(ray, out float distance))
+            {
+                Vector3 hitPoint = ray.GetPoint(distance);
+                Vector3 direction = hitPoint - player.transform.position;
+                direction.y = 0; // lock rotation to horizontal
+                if (direction != Vector3.zero)
+                {
+                    Quaternion lookRotation = Quaternion.LookRotation(direction);
+                    player.transform.rotation = Quaternion.Slerp(player.transform.rotation, lookRotation, rotationResetSpeed * Time.deltaTime);
+                }
+            }
+        }
+        // --------------------------------------------------
     }
 
     /// <summary>
@@ -117,7 +147,10 @@ public class RocketBoots : MonoBehaviour
     {
         if (isBoosting)
         {
-            // Only add forward thrust (boost) when Shift is held.
+            //apply a small x rotation to the player when boosting so that the player constantly looks down more
+            player.transform.Rotate(Vector3.right * 0.121f);
+       
+            // Move in the direction the camera is looking, including up/down
             rb.AddForce(RocketCam.transform.forward * boostThrustForce, ForceMode.Acceleration);
         }
         else
