@@ -111,7 +111,10 @@ public class PlayerController : MonoBehaviour
         }
 
         // Move the player
-        controller.Move(moveDirection * speed * Time.deltaTime);
+        isSprinting = Input.GetKey(KeyCode.LeftShift);
+        
+        float currentSpeed = isSprinting ? sprintSpeed : speed;
+        controller.Move(moveDirection * currentSpeed * Time.deltaTime);
         
         // Update movement state
         isMoving = moveDirection.magnitude > 0;
