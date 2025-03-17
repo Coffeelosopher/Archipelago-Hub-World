@@ -13,11 +13,13 @@ public class CompassNeedle : MonoBehaviour
     {
         up_arrow = GameObject.Find("compass_up_arrow");
         down_arrow = GameObject.Find("compass_down_arrow");
-        targetPos = GameObject.Find("spawn_island_V2_3").transform.position; //point to spawn island by default
+        targetPos = IslandSelector.getCompassTarget();
     }
     
     void Update()
     {
+        targetPos = IslandSelector.getCompassTarget();
+        
         Vector3 relativeTarget = transform.parent.InverseTransformPoint(targetPos);
         
         float needleRotation = Mathf.Atan2(relativeTarget.x, relativeTarget.z) * Mathf.Rad2Deg;
