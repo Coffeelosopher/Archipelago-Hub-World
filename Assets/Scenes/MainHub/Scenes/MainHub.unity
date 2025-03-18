@@ -1989,16 +1989,16 @@ MonoBehaviour:
   timeMultiplier: 1
   scriptInteractions: 1
   cpuEvaluateRipples: 0
-  customMaterial: {fileID: 0}
+  customMaterial: {fileID: 2100000, guid: ad987b5f2dd4ba94ebd12c903c814b43, type: 2}
   startSmoothness: 0.95
-  endSmoothness: 0.85
+  endSmoothness: 0.95
   smoothnessFadeStart: 100
   smoothnessFadeDistance: 500
   tessellation: 1
   maxTessellationFactor: 3
   tessellationFactorFadeStart: 150
   tessellationFactorFadeRange: 1850
-  refractionColor: {r: 0.010022826, g: 0.21404114, b: 0.21404114, a: 1}
+  refractionColor: {r: 0.011565781, g: 0.2054129, b: 0.2054129, a: 1}
   maxRefractionDistance: 0.5
   absorptionDistance: 1.5
   scatteringColor: {r: 0, g: 0.13286833, b: 0.13286833, a: 1}
@@ -2017,7 +2017,7 @@ MonoBehaviour:
   causticsTilingFactor: 1
   causticsDirectionalShadow: 0
   causticsDirectionalShadowDimmer: 0.25
-  renderingLayerMask: 1
+  renderingLayerMask: -1
   debugMode: 0
   waterMaskDebugMode: 0
   waterCurrentDebugMode: 0
@@ -2053,8 +2053,8 @@ MonoBehaviour:
   deformationRes: 512
   foam: 1
   foamResolution: 512
-  foamPersistenceMultiplier: 0.5
-  foamCurrentInfluence: 0.6
+  foamPersistenceMultiplier: 0.514
+  foamCurrentInfluence: 0.885
   foamColor: {r: 1, g: 1, b: 1, a: 1}
   foamTextureTiling: 0.15
   foamSmoothness: 1
@@ -2105,10 +2105,10 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  repetitionSize: 645
+  repetitionSize: 2288
   largeOrientationValue: 0
-  largeWindSpeed: 164
-  largeChaos: 0.967
+  largeWindSpeed: 250
+  largeChaos: 1
   largeBand0Multiplier: 1
   largeBand0FadeMode: 1
   largeBand0FadeStart: 1500
@@ -2117,7 +2117,7 @@ MonoBehaviour:
   largeBand1FadeMode: 1
   largeBand1FadeStart: 300
   largeBand1FadeDistance: 800
-  ripples: 1
+  ripples: 0
   ripplesMotionMode: 0
   ripplesOrientationValue: 0
   ripplesWindSpeed: 8

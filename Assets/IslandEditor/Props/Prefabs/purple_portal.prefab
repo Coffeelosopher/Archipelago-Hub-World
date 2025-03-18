@@ -339,6 +339,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: db1e59db34da9c64791b2536ea670d22, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f8d762fceb3dcc44488fa6f75f43a23e, type: 2}
     - target: {fileID: 919132149155446097, guid: db1e59db34da9c64791b2536ea670d22, type: 3}
       propertyPath: m_Name
       value: purple_portal
