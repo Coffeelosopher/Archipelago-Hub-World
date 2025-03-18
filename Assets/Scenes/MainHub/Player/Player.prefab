@@ -321,6 +321,7 @@ MonoBehaviour:
     m_Bits: 0
   collisionOffset: 0.3
   rotationResetSpeed: 5
+  rotationSmoothTime: 0.1
 --- !u!1 &1300498589150437168
 GameObject:
   m_ObjectHideFlags: 0
@@ -571,6 +572,7 @@ Transform:
   - {fileID: 120378716570407003}
   - {fileID: 8659894773038157846}
   - {fileID: 5921323141039676789}
+  - {fileID: 8435094342143732945}
   m_Father: {fileID: 6715999921077061779}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4108622348033749760
@@ -1308,7 +1310,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Player: {fileID: 8174068177505192748}
-  toggleL: 0
 --- !u!114 &675801294927944564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1331,6 +1332,8 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 0
+  rotationSpeed: 5
+  isThirdPerson: 1
   robot: {fileID: 152722976259158554}
 --- !u!54 &1743285094120295421
 Rigidbody:
@@ -1565,68 +1568,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!1 &8222013646429887174
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6478128514397766195}
-  - component: {fileID: 1123400266243255689}
-  m_Layer: 0
-  m_Name: InspectionManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6478128514397766195
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8222013646429887174}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6715999921077061779}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1123400266243255689
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8222013646429887174}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 560b8de9d76fb9144bb0394b242fcde3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxInspectionDistance: 30
-  inspectionLayer:
-    serializedVersion: 2
-    m_Bits: 59
-  inspectKey: 324
-  excludedComponents:
-  - Transform
-  - MeshRenderer
-  - Player
-  - Collider
-  scaleManipulationKey: 111
-  scaleMultiplier: 1.1
-  inspectionPanel: {fileID: 9004422789278180582}
-  tooltipPanel: {fileID: 0}
-  scrollAreaContent: {fileID: 1300667190519509718}
-  prefabBrowserPathText: {fileID: 6703807793527403899}
-  collapsiblePrefab: {fileID: 4833284888860755926, guid: 6b9903c03f0fa7c4eb41d6ab6ab54495, type: 3}
-  magnifierController: {fileID: 8459635595788586967}
 --- !u!1 &8630460610733598277
 GameObject:
   m_ObjectHideFlags: 0
@@ -1639,7 +1580,6 @@ GameObject:
   - component: {fileID: 4374726269136476992}
   - component: {fileID: 8072942510319524338}
   - component: {fileID: 6248612639351189659}
-  - component: {fileID: 8459635595788586967}
   m_Layer: 0
   m_Name: EquipmentCamera
   m_TagString: Untagged
@@ -1661,8 +1601,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7519373888746311773}
-  - {fileID: 6478128514397766195}
-  - {fileID: 8435094342143732945}
   - {fileID: 4908447799026029519}
   m_Father: {fileID: 6919120680969799025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1769,24 +1707,6 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
---- !u!114 &8459635595788586967
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8630460610733598277}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d866147476fea749af827761a2194dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  activeWeapon: {fileID: 120378716570407003}
-  defaultPosition: {fileID: 8659894773038157846}
-  usePosition: {fileID: 5921323141039676789}
-  magnifierPosition: {x: 0, y: 0, z: 0}
-  aimSpeed: 4
-  astroCamFirst: {fileID: 3767908228827674984}
 --- !u!1 &9004422789278180582
 GameObject:
   m_ObjectHideFlags: 0
@@ -1820,7 +1740,7 @@ RectTransform:
   m_Children:
   - {fileID: 3699899338915584270}
   - {fileID: 4434555675798025836}
-  m_Father: {fileID: 6715999921077061779}
+  m_Father: {fileID: 7519373888746311773}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
