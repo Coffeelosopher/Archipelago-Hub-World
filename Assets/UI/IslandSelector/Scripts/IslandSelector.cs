@@ -45,16 +45,16 @@ public class IslandSelector : MonoBehaviour
         _playersAndWorlds = ExtractPlayersAndWorlds();  // Extract players and their worlds from the JSON file
         _activeUser = ExtractCurrentUser(); // Extract the current user from the config file
         
+        playerObject = GameObject.Find("Player");
+        
+        GameObject gameManager = GameObject.Find("GameManager");
+        islandManagerScript = gameManager.GetComponent<IslandManager>();
+        
         // Add player buttons to the scroll view
         foreach (string player in _playersAndWorlds.Keys)
         {
             AddPlayerButton(player);
         }
-        
-        playerObject = GameObject.Find("Player");
-        
-        GameObject gameManager = GameObject.Find("GameManager");
-        islandManagerScript = gameManager.GetComponent<IslandManager>();
     }
 
     // Update is called once per frame
@@ -159,7 +159,10 @@ public class IslandSelector : MonoBehaviour
         // Add island buttons to the scroll view
         foreach (string world in _playersAndWorlds[_selectedPlayerName])
         {
-            AddIslandButton(world);
+            if (islandManagerScript.IslandNameDictionary.ContainsKey(_selectedPlayerName + "_" + world))
+            {
+                AddIslandButton(world);
+            }
         }
     }
     
@@ -185,6 +188,7 @@ public class IslandSelector : MonoBehaviour
     
     private void OnIslandButtonClicked(string islandName)
     {
+        // Update islandManagerScript reference
         GameObject gameManager = GameObject.Find("GameManager");
         islandManagerScript = gameManager.GetComponent<IslandManager>();
         
@@ -196,21 +200,28 @@ public class IslandSelector : MonoBehaviour
     {
         GameObject gameManager = GameObject.Find("GameManager");
         islandManagerScript = gameManager.GetComponent<IslandManager>();
+
+        // Check if the selected island is in the IslandNameDictionary
+        foreach (string key in islandManagerScript.IslandNameDictionary.Keys)
+        {
+            if (key == _selectedIslandFullName)
+            {
+                // Set the compass target to the selected island
+                compassTarget = islandManagerScript.IslandNameDictionary[_selectedIslandFullName];
+                Debug.Log("Compass Target: " + compassTarget);
+            }
+        }
         
-        // Set the compass target to the selected island
-        compassTarget = islandManagerScript.IslandNameDictionary[_selectedIslandFullName];
-        Debug.Log("Compass Target: " + compassTarget);
-        
-        // Outline the selected island
+        // Outline the selected island if it is not already outlined
         if (_selectedIslandFullName != _outlinedIslandFullName)
         {
             // Deactivate the outline of the previously selected island
             IslandManager.DeactivateOutlineOfIsland(_outlinedIslandFullName);
             // Activate the outline of the selected island
-            IslandManager.ActivateOutlineOfIsland(_outlinedIslandFullName);
+            IslandManager.ActivateOutlineOfIsland(_selectedIslandFullName);
         }
-
-        _outlinedIslandFullName = _selectedPlayerName + "_" + _selectedIslandName;
+        
+        _outlinedIslandFullName = _selectedIslandFullName;
     }
     
     public void OnFastTravelButtonClicked()

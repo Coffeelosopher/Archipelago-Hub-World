@@ -42,6 +42,9 @@ public class IslandPortalController : MonoBehaviour
             
             string sceneName = System.IO.Path.GetFileNameWithoutExtension(SceneToLoad);
             
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            
             // Load the new scene in single mode
             SceneManager.LoadSceneAsync(SceneToLoad, LoadSceneMode.Additive).completed +=
                 (op) => { SceneManager.SetActiveScene(SceneManager.GetSceneByName(sceneName)); };

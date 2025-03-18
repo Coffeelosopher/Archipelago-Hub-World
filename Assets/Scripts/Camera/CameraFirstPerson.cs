@@ -102,7 +102,7 @@ public class CameraFirstPerson : MonoBehaviour
                 waveslice = Mathf.Sin(bobbingTimer);
                 float currentSpeed = playerController.speed;
                 if (Input.GetKey(KeyCode.LeftShift))
-                    currentSpeed = playerController.sprintSpeed;
+                    currentSpeed = playerController.sprintSpeed * 0.5f;
 
                 bobbingTimer += baseBobbingSpeed * (currentSpeed / playerController.speed) * Time.deltaTime;
                 if (bobbingTimer > Mathf.PI * 2)
