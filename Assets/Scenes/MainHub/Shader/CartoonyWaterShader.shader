@@ -1,4 +1,4 @@
-Shader "Custom/CartoonyWaterShader" {
+Shader "Custom/CartoonyWaterShader_HDRP" {
     Properties {
         _WaveAmplitude ("Wave Amplitude", Float) = 0.2
         _WaveFrequency ("Wave Frequency", Float) = 1.0
@@ -7,57 +7,61 @@ Shader "Custom/CartoonyWaterShader" {
         _Color ("Tint Color", Color) = (1,1,1,1)
     }
     SubShader {
-        Tags { "RenderType"="Opaque" }
-        LOD 100
-
+        Tags { "RenderPipeline"="HDRenderPipeline" "RenderType"="Opaque" }
         Pass {
-            CGPROGRAM
-            #include "UnityCG.cginc"
-            #pragma vertex vert
-            #pragma fragment frag
-            #pragma target 3.0
-            #pragma multi_compile_fog
+            Name "ForwardUnlit"
+            HLSLPROGRAM
+            #pragma target 4.5
+            #pragma vertex Vert
+            #pragma fragment Frag
 
-            sampler2D _GradientTex;
+            // Include basic Unity functions.
+            #include "UnityCG.cginc"
+
+            // Declare texture and sampler.
+            Texture2D<>(_GradientTex);
+            SAMPLER(sampler_GradientTex);
+
             float4 _Color;
             float _WaveAmplitude;
             float _WaveFrequency;
             float _WaveSpeed;
 
-            struct appdata {
-                float4 vertex : POSITION;
+            struct Attributes {
+                float3 positionOS : POSITION;
             };
 
-            struct v2f {
-                float4 pos : SV_POSITION;
-                nointerpolation float wave : TEXCOORD0;
-                UNITY_FOG_COORDS(1)
+            struct Varyings {
+                float4 positionCS : SV_POSITION;
+                float wave : TEXCOORD0;
             };
 
-            v2f vert (appdata v) {
-                v2f o;
-                float waveX = sin((v.vertex.x + _Time.y * _WaveSpeed) * _WaveFrequency);
-                float waveZ = cos((v.vertex.z + _Time.y * _WaveSpeed) * _WaveFrequency);
+            Varyings Vert (Attributes IN) {
+                Varyings OUT;
+                float time = _Time.y;
+                // Calculate wave displacement.
+                float waveX = sin((IN.positionOS.x + time * _WaveSpeed) * _WaveFrequency);
+                float waveZ = cos((IN.positionOS.z + time * _WaveSpeed) * _WaveFrequency);
                 float wave = (waveX + waveZ) * _WaveAmplitude;
+                float3 displacedPos = IN.positionOS;
+                displacedPos.y += wave;
 
-                float4 displaced = v.vertex;
-                displaced.y += wave;
-
-                o.wave = wave;
-                o.pos = UnityObjectToClipPos(displaced);
-                UNITY_TRANSFER_FOG(o, o.pos);
-                return o;
+                // Transform the displaced vertex from object space to clip space.
+                float4 worldPos = mul(unity_ObjectToWorld, float4(displacedPos, 1.0));
+                OUT.positionCS = mul(UNITY_MATRIX_VP, worldPos);
+                OUT.wave = wave;
+                return OUT;
             }
 
-            fixed4 frag (v2f i) : SV_Target {
-                float t = saturate((i.wave + 2.0 * _WaveAmplitude) / (4.0 * _WaveAmplitude));
-                fixed4 gradientColor = tex2D(_GradientTex, float2(t, 0.0));
-                fixed4 finalColor = gradientColor * _Color;
-                UNITY_APPLY_FOG(i.fogCoord, finalColor);
+            float4 Frag(Varyings IN) : SV_Target {
+                // Remap the wave value to the 0-1 range.
+                float t = saturate((IN.wave + 2.0 * _WaveAmplitude) / (4.0 * _WaveAmplitude));
+                float4 gradientColor = tex2D(sampler_GradientTex, float2(t, 0.0));
+                float4 finalColor = gradientColor * _Color;
                 return finalColor;
             }
-            ENDCG
+            ENDHLSL
         }
     }
-    FallBack "Diffuse"
+    FallBack "HDRenderPipeline/Unlit"
 }

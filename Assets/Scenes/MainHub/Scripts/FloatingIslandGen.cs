@@ -53,13 +53,13 @@ public class FloatingIslandGen : MonoBehaviour
         // Create default materials if none assigned using a shader that supports vertex colors.
         if (grassMaterial == null)
         {
-            grassMaterial = new Material(Shader.Find("Unlit/Color"));
+            grassMaterial = new Material(Shader.Find("HDRP/Lit"));
             grassMaterial.color = new Color(0.24f, 0.75f, 0.32f); // green
         }
 
         if (rockMaterial == null)
         {
-            rockMaterial = new Material(Shader.Find("Unlit/Color"));
+            rockMaterial = new Material(Shader.Find("HDRP/List"));
             rockMaterial.color = new Color(0.5f, 0.5f, 0.5f); // gray
         }
 
