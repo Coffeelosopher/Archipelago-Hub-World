@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Scenes.MainHub.Scripts
 {
-    public class Quicktravle : MonoBehaviour
+    public class Quicktravel : MonoBehaviour
     {
         public float spawnAboveGround = 30;
         public GameObject player;
@@ -16,11 +16,7 @@ namespace Scenes.MainHub.Scripts
 
         public void Update()
         {
-            if (Input.GetKeyDown(KeyCode.T))
-            {
-                Debug.Log("T key pressed");
-                QuicktravleToCoordinate(10, 10, 10);
-            }
+
         }
 
         public void QuicktravleToIsland(GameObject island)

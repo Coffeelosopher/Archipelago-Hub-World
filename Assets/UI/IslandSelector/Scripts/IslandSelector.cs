@@ -232,7 +232,7 @@ public class IslandSelector : MonoBehaviour
         
         // Get the target position of the selected island and quick travel to it
         Vector3 travelTarget = islandManagerScript.IslandNameDictionary[_selectedIslandFullName];
-        Quicktravle quickTravelScript = playerObject.GetComponentInChildren<Quicktravle>();
+        Quicktravel quickTravelScript = playerObject.GetComponentInChildren<Quicktravel>();
         quickTravelScript.QuicktravleToCoordinate(travelTarget.x, travelTarget.y, travelTarget.z);
 
         ToggleIslandSelector();

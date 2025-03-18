@@ -37,7 +37,7 @@ public class ComponentInspector : MonoBehaviour
         componentContentPanel.sizeDelta = new Vector2(600, componentContentPanel.sizeDelta.y);
         // Start with the UI hidden.
         // inspectionPanel.SetActive(false);
-        tooltipPanel.SetActive(false);
+        //tooltipPanel.SetActive(false);
     }
 
     void EnsureEventSystem()
@@ -52,7 +52,7 @@ public class ComponentInspector : MonoBehaviour
     public void SetActive(bool active)
     {
         inspectionPanel.SetActive(active);
-        tooltipPanel.SetActive(active);
+        //tooltipPanel.SetActive(active);
     }
 
     public void AddComponentUI(Component component)
