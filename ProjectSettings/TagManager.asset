@@ -15,6 +15,7 @@ TagManager:
   - Rock
   - Mountain
   - userIsland
+  - ToolTip
   layers:
   - Default
   - TransparentFX
