@@ -1198,7 +1198,7 @@ MonoBehaviour:
     m_Value: -Infinity
   lockSun:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   enableBackplate:
     m_OverrideState: 1
     m_Value: 0
