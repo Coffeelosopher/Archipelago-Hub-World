@@ -551,7 +551,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waterChunkPrefab: {fileID: 7510579096047025491, guid: 863c2ce5f79707a4a8b0969708cc565b, type: 3}
   chunkSize: 100
-  viewDistance: 10
+  viewDistance: 50
   player: {fileID: 7685334693382218385}
 --- !u!4 &551477505
 Transform:
