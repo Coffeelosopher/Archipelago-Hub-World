@@ -259,6 +259,7 @@ public class MagnifyingGlass : MonoBehaviour
     private void ClearDisplay()
     {
         prefabBrowserPathText.text = "";
+        pathPanel.SetActive(false);
         foreach (Transform child in scrollAreaContent.transform)
         {
             Destroy(child.gameObject);
