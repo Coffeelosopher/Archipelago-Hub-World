@@ -2424,6 +2424,10 @@ PrefabInstance:
       propertyPath: field of view
       value: 70
       objectReference: {fileID: 0}
+    - target: {fileID: 675801294927944564, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: speed
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 887594500816308427, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_Pivot.x
       value: 1
