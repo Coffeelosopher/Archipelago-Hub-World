@@ -15,6 +15,7 @@ TagManager:
   - Rock
   - Mountain
   - userIsland
+  - DollyCamTag
   layers:
   - Default
   - TransparentFX
