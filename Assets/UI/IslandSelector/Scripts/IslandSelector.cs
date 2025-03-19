@@ -60,7 +60,7 @@ public class IslandSelector : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Listen for M key in any scene
+        // Listen for tab key in any scene
         if (Input.GetKeyDown(KeyCode.Tab) && SceneManager.GetActiveScene().name == "MainHub")
         {
             GameObject menuCanvas = GameObject.Find("MenuCanvas");
