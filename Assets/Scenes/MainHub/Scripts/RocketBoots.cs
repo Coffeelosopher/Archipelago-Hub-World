@@ -30,7 +30,6 @@ public class RocketBoots : MonoBehaviour
 
     private Rigidbody rb;
     private bool isBoosting = false;
-    private Quaternion targetRotation;
     
     private AudioSource audioSource;
 
@@ -43,21 +42,16 @@ public class RocketBoots : MonoBehaviour
         // Prevent physics from rotating player randomly
         rb.constraints = RigidbodyConstraints.FreezeRotation;
         
-        targetRotation = transform.rotation;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         Animator = robot.GetComponent<Animator>();
     }
     
-    // Initialize
-
-    // Initialize AudioSource
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
     }
     
-    // Play jetpack sound when object becomes active
     private void OnEnable()
     {
         if (audioSource != null)
@@ -66,9 +60,6 @@ public class RocketBoots : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Updates the RocketBoots component every frame.
-    /// </summary>
     private void Update()
     {
         // Determine boosting state (Shift held = boosting)
@@ -86,14 +77,13 @@ public class RocketBoots : MonoBehaviour
             Animator.SetBool("isHovering", false);
             Animator.SetBool("isFalling", false);
 
-            // ✳️ Rotate player to match RocketCam exactly
+            // Rotate player to match RocketCam exactly.
             player.transform.rotation = Quaternion.Slerp(
                 player.transform.rotation,
                 RocketCam.transform.rotation,
                 rotationResetSpeed * Time.deltaTime
             );
         }
-
         else
         {
             // Switch back to the last active camera when not boosting.
@@ -115,10 +105,14 @@ public class RocketBoots : MonoBehaviour
             // When boosting, use a point far along the ray so vertical differences are preserved.
             Vector3 hitPoint = ray.GetPoint(100f);
             Vector3 direction = hitPoint - player.transform.position;
-            if (direction != Vector3.zero)
+            if (direction.sqrMagnitude > 0.0001f)
             {
-                Quaternion lookRotation = Quaternion.LookRotation(direction);
-                player.transform.rotation = Quaternion.Slerp(player.transform.rotation, lookRotation, rotationResetSpeed * Time.deltaTime);
+                Quaternion lookRotation = Quaternion.LookRotation(direction.normalized);
+                player.transform.rotation = Quaternion.Slerp(
+                    player.transform.rotation,
+                    lookRotation,
+                    rotationResetSpeed * Time.deltaTime
+                );
             }
         }
         else
@@ -130,27 +124,44 @@ public class RocketBoots : MonoBehaviour
                 Vector3 hitPoint = ray.GetPoint(distance);
                 Vector3 direction = hitPoint - player.transform.position;
                 direction.y = 0; // lock rotation to horizontal
-                if (direction != Vector3.zero)
+                if (direction.sqrMagnitude > 0.0001f)
                 {
-                    Quaternion lookRotation = Quaternion.LookRotation(direction);
-                    player.transform.rotation = Quaternion.Slerp(player.transform.rotation, lookRotation, rotationResetSpeed * Time.deltaTime);
+                    Quaternion lookRotation = Quaternion.LookRotation(direction.normalized);
+                    player.transform.rotation = Quaternion.Slerp(
+                        player.transform.rotation,
+                        lookRotation,
+                        rotationResetSpeed * Time.deltaTime
+                    );
+                }
+            }
+            else
+            {
+                // Fallback: if the ray doesn't hit the horizontal plane,
+                // use the camera's forward vector projected onto the horizontal plane.
+                Vector3 camForward = Camera.main.transform.forward;
+                camForward.y = 0;
+                if (camForward.sqrMagnitude > 0.0001f)
+                {
+                    Quaternion lookRotation = Quaternion.LookRotation(camForward.normalized);
+                    player.transform.rotation = Quaternion.Slerp(
+                        player.transform.rotation,
+                        lookRotation,
+                        rotationResetSpeed * Time.deltaTime
+                    );
                 }
             }
         }
         // --------------------------------------------------
     }
 
-    /// <summary>
-    /// Updates the RocketBoots component at a fixed time interval.
-    /// </summary>
     private void FixedUpdate()
     {
         if (isBoosting)
         {
-            //apply a small x rotation to the player when boosting so that the player constantly looks down more
+            // Apply a small x rotation to the player when boosting so that the player constantly looks down more.
             player.transform.Rotate(Vector3.right * 0.121f);
        
-            // Move in the direction the camera is looking, including up/down
+            // Move in the direction the camera is looking, including up/down.
             rb.AddForce(RocketCam.transform.forward * boostThrustForce, ForceMode.Acceleration);
         }
         else
@@ -158,7 +169,7 @@ public class RocketBoots : MonoBehaviour
             // WASD (plus vertical keys) control movement.
             Vector3 thrustDirection = Vector3.zero;
             
-            // Get horizontal (flat) directions from the current transform, so the 
+            // Get horizontal (flat) directions from the current transform so that the 
             // player doesn't move up or down when looking up or down.
             Vector3 flatForward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
             Vector3 flatRight = Vector3.ProjectOnPlane(transform.right, Vector3.up).normalized;

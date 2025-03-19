@@ -123,32 +123,48 @@ public class CameraThirdPerson : MonoBehaviour
     {
         if (player == null) return;
 
-        // Calculate camera rotation and position
-        Quaternion verticalRotation = Quaternion.Euler(rotationX, 0, 0);
-        Quaternion finalRotation = Quaternion.Euler(rotationX, rotationY, 0); // Use stored rotations
-
-        // Calculate desired position relative to the player
-        Vector3 desiredPosition = player.position + finalRotation * offset;
-
-        // Handle collision checks and adjust camera position
-        Vector3 sphereCastOrigin = player.position + Vector3.up * height;
-        Vector3 direction = (desiredPosition - sphereCastOrigin).normalized;
-        float distance = Vector3.Distance(desiredPosition, sphereCastOrigin);
-        float adjustedDistance = maxDistance;
-
-        if (Physics.SphereCast(sphereCastOrigin, 0.5f, direction, out RaycastHit hit, distance, collisionLayers))
+        try
         {
-            adjustedDistance = Mathf.Clamp(hit.distance - collisionOffset, minDistance, maxDistance);
+
+            // Calculate camera rotation and position
+            Quaternion verticalRotation = Quaternion.Euler(rotationX, 0, 0);
+            Quaternion finalRotation = Quaternion.Euler(rotationX, rotationY, 0); // Use stored rotations
+
+            // Calculate desired position relative to the player
+            Vector3 desiredPosition = player.position + finalRotation * offset;
+
+            // Handle collision checks and adjust camera position
+            Vector3 sphereCastOrigin = player.position + Vector3.up * height;
+            Vector3 direction = (desiredPosition - sphereCastOrigin).normalized;
+            float distance = Vector3.Distance(desiredPosition, sphereCastOrigin);
+            float adjustedDistance = maxDistance;
+
+            if (Physics.SphereCast(sphereCastOrigin, 0.5f, direction, out RaycastHit hit, distance, collisionLayers))
+            {
+                adjustedDistance = Mathf.Clamp(hit.distance - collisionOffset, minDistance, maxDistance);
+            }
+
+            // Apply final camera position and rotation
+            Vector3 collisionOffsetPosition = new Vector3(0, height, -adjustedDistance);
+            desiredPosition = player.position + finalRotation * collisionOffsetPosition;
+            desiredPosition.y = Mathf.Max(desiredPosition.y, player.position.y + height * 0.1f);
+
+            //transform.position = Vector3.SmoothDamp(transform.position, desiredPosition, ref currentVelocity, 0.1f);
+            try
+            {
+
+                transform.position = desiredPosition;
+                transform.LookAt(player.position + Vector3.up * height);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError("Error in LateUpdate: " + e.Message);
+            }
         }
-
-        // Apply final camera position and rotation
-        Vector3 collisionOffsetPosition = new Vector3(0, height, -adjustedDistance);
-        desiredPosition = player.position + finalRotation * collisionOffsetPosition;
-        desiredPosition.y = Mathf.Max(desiredPosition.y, player.position.y + height * 0.1f);
-
-        //transform.position = Vector3.SmoothDamp(transform.position, desiredPosition, ref currentVelocity, 0.1f);
-        transform.position = desiredPosition;
-        transform.LookAt(player.position + Vector3.up * height);
+        catch (System.Exception e)
+        {
+            Debug.LogError("Error in LateUpdate: " + e.Message);
+        }
     }
     
     public void OnValidate()

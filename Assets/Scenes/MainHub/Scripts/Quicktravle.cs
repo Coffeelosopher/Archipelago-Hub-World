@@ -16,11 +16,7 @@ namespace Scenes.MainHub.Scripts
 
         public void Update()
         {
-            if (Input.GetKeyDown(KeyCode.T))
-            {
-                Debug.Log("T key pressed");
-                QuicktravleToCoordinate(10, 10, 10);
-            }
+            
         }
 
         public void QuicktravleToIsland(GameObject island)

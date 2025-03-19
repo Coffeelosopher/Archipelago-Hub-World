@@ -38,7 +38,9 @@ public class MagnifyingGlass : MonoBehaviour
     public Text prefabHierarchyPathText;
     public GameObject pathPanel;
     public GameObject collapsiblePrefab;
-
+    public GameObject player;
+    
+    private Rigidbody rb;
     private Camera playerCamera;
     private CameraFirstPerson firstPersonCam;
     private bool isInspecting;
@@ -58,6 +60,8 @@ public class MagnifyingGlass : MonoBehaviour
         tooltipPanel.SetActive(false);
         firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
         components = new Dictionary<Component, GameObject>();
+        rb = player.GetComponent<Rigidbody>();
+        
     }
 
     void Update()
@@ -75,6 +79,10 @@ public class MagnifyingGlass : MonoBehaviour
             magnifierController.lockMagnifierON = true;
             firstPersonCam.lockCamera = true;
             Cursor.lockState = CursorLockMode.None;
+            
+            // lock the player rotation
+            
+            
             Cursor.visible = true;
             AddComponentUI();
             Debug.Log("Navigating");
