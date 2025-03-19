@@ -1425,7 +1425,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 0}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 1
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -4128,7 +4128,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3767908228827674984, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: field of view
-      value: 60.000004
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 3767908228827674984, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_CullingMask.m_Bits
@@ -4724,31 +4724,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6919120680969799025, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -23.05135
+      value: -26.218914
       objectReference: {fileID: 0}
     - target: {fileID: 6919120680969799025, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -18.191032
+      value: -18.27076
       objectReference: {fileID: 0}
     - target: {fileID: 6919120680969799025, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 15.805132
+      value: 15.119399
       objectReference: {fileID: 0}
     - target: {fileID: 6919120680969799025, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.709201
+      value: 0.88116866
       objectReference: {fileID: 0}
     - target: {fileID: 6919120680969799025, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.08957145
+      value: 0.11063501
       objectReference: {fileID: 0}
     - target: {fileID: 6919120680969799025, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.6937816
+      value: 0.45609474
       objectReference: {fileID: 0}
     - target: {fileID: 6919120680969799025, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.087624
+      value: -0.057264917
       objectReference: {fileID: 0}
     - target: {fileID: 7017343580967421584, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_LocalPosition.x
