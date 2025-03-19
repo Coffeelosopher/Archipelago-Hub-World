@@ -2285,8 +2285,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1355365539}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.821, y: 105.143, z: 6.142}
+  m_LocalRotation: {x: 0.11217833, y: -0.17317471, z: 0.019857755, w: 0.97828025}
+  m_LocalPosition: {x: -11.134922, y: 104.94435, z: 4.9572444}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2795,35 +2795,35 @@ MonoBehaviour:
       TangentIn:
         x: 0
         y: 0
-        z: -2.0152361
+        z: -0.8810929
       TangentOut:
         x: 0
         y: 0
-        z: 2.0152361
+        z: 0.8810929
       Rotation:
         value:
-          x: -0.00000006387243
-          y: 0.9614884
-          z: 0.000000018258197
-          w: -0.2748454
+          x: -0.000000065263286
+          y: 0.9859722
+          z: 0.000000011048062
+          w: -0.16690972
     - Position:
-        x: -12.984
-        y: 104.81
-        z: 5.303
+        x: -11.866
+        y: 104.793
+        z: 5.048
       TangentIn:
         x: 0
         y: 0
-        z: -1.1363407
+        z: -0.8855303
       TangentOut:
         x: 0
         y: 0
         z: 0.720568
       Rotation:
         value:
-          x: 0.033960063
-          y: -0.43729347
-          z: -0.01894756
-          w: 0.8984776
+          x: 0.02827515
+          y: -0.64206475
+          z: -0.026680132
+          w: 0.76566416
     m_MetaData:
     - Mode: 2
       Tension: 0.5
