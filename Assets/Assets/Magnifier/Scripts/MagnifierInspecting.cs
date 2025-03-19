@@ -20,10 +20,6 @@ public class MagnifyingGlass : MonoBehaviour
     public KeyCode inspectKey = KeyCode.Mouse1;
 
     public List<string> excludedComponents;
-
-    [Header("Scale Manipulation")]
-    public KeyCode scaleManipulationKey = KeyCode.O;
-    public float scaleMultiplier = 1.1f;
     
     [Header("Script References")]
     public magnifierController magnifierController;
@@ -259,6 +255,7 @@ public class MagnifyingGlass : MonoBehaviour
     private void ClearDisplay()
     {
         prefabBrowserPathText.text = "";
+        pathPanel.SetActive(false);
         foreach (Transform child in scrollAreaContent.transform)
         {
             Destroy(child.gameObject);
