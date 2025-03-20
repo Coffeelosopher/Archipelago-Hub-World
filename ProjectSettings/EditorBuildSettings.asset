@@ -57,11 +57,23 @@ EditorBuildSettings:
     path: Assets/UserContent/inf4102/Fred2/Island/Fred2_Island.unity
     guid: f34bbd8b895c44645a2424ea93e640b8
   - enabled: 1
+    path: Assets/UserContent/inf4102/Fred2 1/Fred21.unity
+    guid: c39749d8c49c248409ea8703fb2c603d
+  - enabled: 1
+    path: Assets/UserContent/inf4102/Fred2 1/Island/Fred21_Island.unity
+    guid: 5b1124182835d80448a2e69a0e72a359
+  - enabled: 1
     path: Assets/UserContent/inf4102/grouptest/grouptest.unity
     guid: b243d13356f56394c9c69b8f7b2d96b3
   - enabled: 1
     path: Assets/UserContent/inf4102/grouptest/Island/grouptest_Island.unity
     guid: aaba3fc0e5c02954f880f39f050a3bf9
+  - enabled: 1
+    path: Assets/UserContent/inf4102/grouptest 1/grouptest1.unity
+    guid: 5423dc15015ae0e4a9a09efed30ebfd4
+  - enabled: 1
+    path: Assets/UserContent/inf4102/grouptest 1/Island/grouptest_Island1.unity
+    guid: ef47106889f588843b85b9f3d9247dff
   - enabled: 1
     path: "Assets/UserContent/inf4102/Hall\xF6/Hall\xF6.unity"
     guid: 05c8b826224c59943a862ca65c6b8aa7
@@ -69,11 +81,23 @@ EditorBuildSettings:
     path: "Assets/UserContent/inf4102/Hall\xF6/Island/Hall\xF6_Island.unity"
     guid: 800c03bd8c424d44faf421e62fe08cb8
   - enabled: 1
+    path: "Assets/UserContent/inf4102/Hall\xF6 1/Hall\xF61.unity"
+    guid: eeb4d269e45ccfd42b9a4dcb5db5eb7a
+  - enabled: 1
+    path: "Assets/UserContent/inf4102/Hall\xF6 1/Island/Hall\xF6_Island1.unity"
+    guid: 3e218f98393097f42b0360d191a0c272
+  - enabled: 1
     path: Assets/UserContent/inf4102/TheNewWorld/Island/TheNewWorld_Island.unity
     guid: bce046a912f9a7342a88d1c8abf82289
   - enabled: 1
     path: Assets/UserContent/inf4102/TheNewWorld/TheNewWorld.unity
     guid: 0e5cb6bce2be1f942924d3d60fa444f9
+  - enabled: 1
+    path: Assets/UserContent/inf4102/TheNewWorld 1/Island/TheNewWorld_Island1.unity
+    guid: ea4c13bc2cd7ccb498e67ccf152dffe0
+  - enabled: 1
+    path: Assets/UserContent/inf4102/TheNewWorld 1/TheNewWorld1.unity
+    guid: c20ca9a835a7a4743a0dbf20b1a200ed
   - enabled: 1
     path: Assets/UserContent/inf4103/ABC/ABC.unity
     guid: ac7770f5f52ef7948b25327343ff84b6

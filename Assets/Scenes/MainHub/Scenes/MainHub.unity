@@ -754,8 +754,8 @@ MonoBehaviour:
   minDistanceBetweenIslands: 200
   portalPrefab: {fileID: 5212287679650241267, guid: 7d979a4bb30c8054bb8b6974c9230cb3, type: 3}
   textPrefab: {fileID: 5013085511156293903, guid: ac82b27983414054ba0d6aebfc072e88, type: 3}
-  userIslandHelixRadius: 100
-  userIslandHeightIncrement: 0
+  userIslandHelixRadius: 200
+  userIslandHeightIncrement: 10
   userIslandAngleIncrement: 45
   otherPlayerCircleSpacing: 1000
   playerCircleRadius: 400
@@ -3251,6 +3251,10 @@ PrefabInstance:
     - target: {fileID: 7025588600873634715, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 8054961831319368219, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: isThirdPerson
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8174068177505192748, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_Name
