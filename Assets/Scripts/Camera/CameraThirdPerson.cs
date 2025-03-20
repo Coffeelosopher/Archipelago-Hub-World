@@ -50,6 +50,8 @@ public class CameraThirdPerson : MonoBehaviour
     private Vector2 rotationVelocity;
     private Vector3 offset;
 
+    private bool isThirdPerson = true; // Toggle for camera switching
+
     void Start()
     {
         if (player == null)
@@ -63,14 +65,11 @@ public class CameraThirdPerson : MonoBehaviour
         Cursor.visible = false;
         offset = new Vector3(0, height, -maxDistance);
 
-        // Show the player's body mesh
-        // ToggleMeshRenderer(true);
-
         // Set the field of view of the camera
         Camera.main.fieldOfView = fieldOfView;
     }
 
-    public void initializeRotation()
+    public void InitializeRotation()
     {
         // Initialize camera rotation to match the player's
         currentMouseX = player.eulerAngles.x;
@@ -85,14 +84,23 @@ public class CameraThirdPerson : MonoBehaviour
 
     private void OnEnable()
     {
-        initializeRotation();
-
-        // Hide the player's mesh if needed
-        // ToggleMeshRenderer(false);
+        InitializeRotation();
     }
 
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.V))
+        {
+            isThirdPerson = !isThirdPerson;
+        }
+
+        if (!isThirdPerson)
+        {
+            transform.position = player.position + new Vector3(0, height, 0.1f); // First-person positioning
+            transform.rotation = player.rotation;
+            return;
+        }
+
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
 
@@ -121,20 +129,28 @@ public class CameraThirdPerson : MonoBehaviour
     /// </summary>
     void LateUpdate()
     {
-        if (player == null) return;
+        if (player == null || !isThirdPerson) return;
 
         try
         {
             // Calculate camera rotation and position
-            Quaternion verticalRotation = Quaternion.Euler(rotationX, 0, 0);
-            Quaternion finalRotation = Quaternion.Euler(rotationX, rotationY, 0); // Use stored rotations
+            Quaternion finalRotation = Quaternion.Euler(rotationX, rotationY, 0);
 
             // Calculate desired position relative to the player
             Vector3 desiredPosition = player.position + finalRotation * offset;
 
             // Handle collision checks and adjust camera position
             Vector3 sphereCastOrigin = player.position + Vector3.up * height;
-            Vector3 direction = (desiredPosition - sphereCastOrigin).normalized;
+            Vector3 direction = desiredPosition - sphereCastOrigin;
+
+            if (direction.sqrMagnitude < 0.0001f)
+            {
+                Debug.LogWarning("CameraThirdPerson: Zero-length direction vector detected.");
+                return;
+            }
+
+            direction.Normalize();
+
             float distance = Vector3.Distance(desiredPosition, sphereCastOrigin);
             float adjustedDistance = maxDistance;
 
@@ -147,6 +163,12 @@ public class CameraThirdPerson : MonoBehaviour
             Vector3 collisionOffsetPosition = new Vector3(0, height, -adjustedDistance);
             desiredPosition = player.position + finalRotation * collisionOffsetPosition;
             desiredPosition.y = Mathf.Max(desiredPosition.y, player.position.y + height * 0.1f);
+
+            if (float.IsNaN(desiredPosition.x) || float.IsNaN(desiredPosition.y) || float.IsNaN(desiredPosition.z))
+            {
+                Debug.LogError("CameraThirdPerson: Invalid camera position detected! " + desiredPosition);
+                return;
+            }
 
             transform.position = desiredPosition;
             transform.LookAt(player.position + Vector3.up * height);
@@ -163,12 +185,5 @@ public class CameraThirdPerson : MonoBehaviour
         {
             Camera.main.fieldOfView = fieldOfView;
         }
-    }
-
-    private void ToggleMeshRenderer(bool show = true)
-    {
-        MeshRenderer mr = playerMesh.GetComponent<MeshRenderer>();
-        if (mr) mr.enabled = show;
-        else Debug.LogWarning("No mesh renderer found on player body!");
     }
 }
