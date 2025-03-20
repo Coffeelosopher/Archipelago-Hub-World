@@ -1117,9 +1117,9 @@ RectTransform:
   - {fileID: 1109565184}
   m_Father: {fileID: 1382881749}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 255, y: 1019}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 253.07, y: -48.5}
   m_SizeDelta: {x: 2200, y: 309.09998}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1139321596
@@ -1296,6 +1296,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1209197582}
   m_CullTransparentMesh: 1
+--- !u!1 &1210955406 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 157536182221278237, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+  m_PrefabInstance: {fileID: 8024580042276565550}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1231909192
 GameObject:
   m_ObjectHideFlags: 0
@@ -1698,10 +1703,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -1815,6 +1820,7 @@ MonoBehaviour:
   pathPanel: {fileID: 150732959}
   collapsiblePrefab: {fileID: 4833284888860755926, guid: 9cc907504f5298e429f751fd058757b7, type: 3}
   player: {fileID: 167232920}
+  cameraManager: {fileID: 1210955406}
 --- !u!114 &1573553970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2060,7 +2066,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1786834694
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2110,10 +2116,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -2870,6 +2876,10 @@ PrefabInstance:
       propertyPath: speed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 675801294927944564, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: CameraManager
+      value: 
+      objectReference: {fileID: 1210955406}
     - target: {fileID: 887594500816308427, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_Pivot.x
       value: 1
@@ -3110,6 +3120,10 @@ PrefabInstance:
       propertyPath: playerMesh
       value: 
       objectReference: {fileID: 2137507902}
+    - target: {fileID: 3976882919268674523, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: cameraManager
+      value: 
+      objectReference: {fileID: 1210955406}
     - target: {fileID: 3976882919268674523, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: mouseSensitivity
       value: 8

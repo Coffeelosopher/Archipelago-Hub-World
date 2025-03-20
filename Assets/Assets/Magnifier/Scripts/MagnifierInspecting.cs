@@ -35,6 +35,7 @@ public class MagnifyingGlass : MonoBehaviour
     public GameObject pathPanel;
     public GameObject collapsiblePrefab;
     public GameObject player;
+    public GameObject cameraManager;
 
     private Camera playerCamera;
     private CameraFirstPerson firstPersonCam;
@@ -82,6 +83,9 @@ public class MagnifyingGlass : MonoBehaviour
                 firstPersonCam.GetComponent<CameraFirstPerson>().enabled = false;
             }
             
+            // Disable the v switching from third person to first person and vice versa
+            cameraManager.GetComponent<CameraManager>().enabled = false;
+            
             AddComponentUI();
             Debug.Log("Navigating");
         }
@@ -100,6 +104,7 @@ public class MagnifyingGlass : MonoBehaviour
             }
             firstPersonCam.GetComponent<CameraFirstPerson>().enabled = true;
             player.GetComponent<Rigidbody>().isKinematic = false;
+            cameraManager.GetComponent<CameraManager>().enabled = true;
             
             Debug.Log("Not Navigating");
         }

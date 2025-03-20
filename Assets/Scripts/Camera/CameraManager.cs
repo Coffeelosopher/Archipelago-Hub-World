@@ -9,10 +9,12 @@ public class CameraManager : MonoBehaviour
     public GameObject mainCamera;
     public GameObject secondCamera;
     public RocketCamera RocketCam;
+    public bool isThirdPerson;
 
     private void Start()
     {
         DisableNonMainCameras();
+        isThirdPerson = true;
     }
 
     private void Update()
@@ -49,6 +51,8 @@ public class CameraManager : MonoBehaviour
             // Shows player model in first person rocket cam by adding it back to the culling mask
             RocketCam.GetComponent<Camera>().cullingMask |= (1 << LayerMask.NameToLayer("Player Model"));
         }
+
+        isThirdPerson = !isThirdPerson;
     }
     
     /// <summary>
