@@ -87,11 +87,11 @@ public class RocketBoots : MonoBehaviour
             Animator.SetBool("isFalling", false);
 
             // ✳️ Rotate player to match RocketCam exactly
-            player.transform.rotation = Quaternion.Slerp(
-                player.transform.rotation,
-                RocketCam.transform.rotation,
-                rotationResetSpeed * Time.deltaTime
-            );
+            // player.transform.rotation = Quaternion.Slerp(
+            //     player.transform.rotation,
+            //     RocketCam.transform.rotation,
+            //     rotationResetSpeed * Time.deltaTime
+            // );
         }
 
         else
@@ -118,7 +118,7 @@ public class RocketBoots : MonoBehaviour
             if (direction != Vector3.zero)
             {
                 Quaternion lookRotation = Quaternion.LookRotation(direction);
-                player.transform.rotation = Quaternion.Slerp(player.transform.rotation, lookRotation, rotationResetSpeed * Time.deltaTime);
+                // player.transform.rotation = Quaternion.Slerp(player.transform.rotation, lookRotation, rotationResetSpeed * Time.deltaTime);
             }
         }
         else
@@ -133,7 +133,7 @@ public class RocketBoots : MonoBehaviour
                 if (direction != Vector3.zero)
                 {
                     Quaternion lookRotation = Quaternion.LookRotation(direction);
-                    player.transform.rotation = Quaternion.Slerp(player.transform.rotation, lookRotation, rotationResetSpeed * Time.deltaTime);
+                    // player.transform.rotation = Quaternion.Slerp(player.transform.rotation, lookRotation, rotationResetSpeed * Time.deltaTime);
                 }
             }
         }
@@ -148,7 +148,7 @@ public class RocketBoots : MonoBehaviour
         if (isBoosting)
         {
             //apply a small x rotation to the player when boosting so that the player constantly looks down more
-            player.transform.Rotate(Vector3.right * 0.121f);
+            // player.transform.Rotate(Vector3.right * 0.121f);
        
             // Move in the direction the camera is looking, including up/down
             rb.AddForce(RocketCam.transform.forward * boostThrustForce, ForceMode.Acceleration);
