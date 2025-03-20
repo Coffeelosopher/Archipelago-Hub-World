@@ -8,25 +8,25 @@ public class CameraThirdPerson : MonoBehaviour
 {
     [FormerlySerializedAs("target")] [Header("Camera Settings")]
     public Transform player;
-    
+
     [Tooltip("The player's body game object (for hiding the mesh)")]
     public GameObject playerMesh;
-    
+
     [Tooltip("Base distance from the target")]
     public float maxDistance = 6f;
     public float minDistance = 2f;
     public float height = 2f;
-    
+
     [Tooltip("Field of view of the camera")]
     public float fieldOfView = 70f;
-    
+
     [Tooltip("Speed of the camera rotation")]
     public float mouseSensitivity = 25f;
-    
+
     [Header("Camera Constraints")]
     [Tooltip("Minimum vertical angle the camera can look")]
     public float minVerticalAngle = -70f;
-    
+
     [Tooltip("Maximum vertical angle the camera can look")]
     public float maxVerticalAngle = 70f;
 
@@ -35,10 +35,10 @@ public class CameraThirdPerson : MonoBehaviour
     public LayerMask collisionLayers;
     [Tooltip("Offset to prevent camera clipping into obstacles")]
     public float collisionOffset = 0.3f;
-    
+
     [Tooltip("How quickly the player’s rotation resets when not boosting.")]
     public float rotationResetSpeed = 5f;
-    
+
     public float rotationSmoothTime = 0.1f;
 
     private float currentMouseX;
@@ -57,27 +57,27 @@ public class CameraThirdPerson : MonoBehaviour
             Debug.LogWarning("No target selected for camera!");
             return;
         }
-        
+
         // Hide the cursor
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         offset = new Vector3(0, height, -maxDistance);
-        
+
         // Show the player's body mesh
         // ToggleMeshRenderer(true);
 
         // Set the field of view of the camera
         Camera.main.fieldOfView = fieldOfView;
     }
-    
+
     public void initializeRotation()
     {
         // Initialize camera rotation to match the player's
         currentMouseX = player.eulerAngles.x;
         currentMouseY = player.eulerAngles.y;
-        
+
         Quaternion rotation = Quaternion.Euler(currentMouseX, currentMouseY, 0);
-    
+
         // Calculate the correct position based on the player's current rotation
         transform.position = player.position + rotation * offset;
         transform.LookAt(player);
@@ -98,16 +98,16 @@ public class CameraThirdPerson : MonoBehaviour
 
         // Apply smoothing using SmoothDamp
         rotationInput.x = Mathf.SmoothDamp(
-            rotationInput.x, 
-            mouseX, 
-            ref rotationVelocity.x, 
+            rotationInput.x,
+            mouseX,
+            ref rotationVelocity.x,
             rotationSmoothTime
         );
 
         rotationInput.y = Mathf.SmoothDamp(
-            rotationInput.y, 
-            mouseY, 
-            ref rotationVelocity.y, 
+            rotationInput.y,
+            mouseY,
+            ref rotationVelocity.y,
             rotationSmoothTime
         );
 
@@ -115,7 +115,7 @@ public class CameraThirdPerson : MonoBehaviour
         rotationX -= rotationInput.y;
         rotationX = Mathf.Clamp(rotationX, minVerticalAngle, maxVerticalAngle);
     }
-    
+
     /// <summary>
     /// Updates the camera position and rotation every frame.
     /// </summary>
@@ -125,7 +125,6 @@ public class CameraThirdPerson : MonoBehaviour
 
         try
         {
-
             // Calculate camera rotation and position
             Quaternion verticalRotation = Quaternion.Euler(rotationX, 0, 0);
             Quaternion finalRotation = Quaternion.Euler(rotationX, rotationY, 0); // Use stored rotations
@@ -149,24 +148,15 @@ public class CameraThirdPerson : MonoBehaviour
             desiredPosition = player.position + finalRotation * collisionOffsetPosition;
             desiredPosition.y = Mathf.Max(desiredPosition.y, player.position.y + height * 0.1f);
 
-            //transform.position = Vector3.SmoothDamp(transform.position, desiredPosition, ref currentVelocity, 0.1f);
-            try
-            {
-
-                transform.position = desiredPosition;
-                transform.LookAt(player.position + Vector3.up * height);
-            }
-            catch (System.Exception e)
-            {
-                Debug.LogError("Error in LateUpdate: " + e.Message);
-            }
+            transform.position = desiredPosition;
+            transform.LookAt(player.position + Vector3.up * height);
         }
         catch (System.Exception e)
         {
             Debug.LogError("Error in LateUpdate: " + e.Message);
         }
     }
-    
+
     public void OnValidate()
     {
         if (Camera.main != null)
