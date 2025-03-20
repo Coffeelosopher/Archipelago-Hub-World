@@ -20,10 +20,6 @@ public class MagnifyingGlass : MonoBehaviour
     public KeyCode inspectKey = KeyCode.Mouse1;
 
     public List<string> excludedComponents;
-
-    [Header("Scale Manipulation")]
-    public KeyCode scaleManipulationKey = KeyCode.O;
-    public float scaleMultiplier = 1.1f;
     
     [Header("Script References")]
     public magnifierController magnifierController;
@@ -39,8 +35,7 @@ public class MagnifyingGlass : MonoBehaviour
     public GameObject pathPanel;
     public GameObject collapsiblePrefab;
     public GameObject player;
-    
-    private Rigidbody rb;
+
     private Camera playerCamera;
     private CameraFirstPerson firstPersonCam;
     private bool isInspecting;
@@ -60,8 +55,6 @@ public class MagnifyingGlass : MonoBehaviour
         tooltipPanel.SetActive(false);
         firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
         components = new Dictionary<Component, GameObject>();
-        rb = player.GetComponent<Rigidbody>();
-        
     }
 
     void Update()
@@ -79,6 +72,7 @@ public class MagnifyingGlass : MonoBehaviour
             magnifierController.lockMagnifierON = true;
             firstPersonCam.lockCamera = true;
             Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             
             // lock the player rotation
             if (!player.GetComponent<PlayerController>().isGrounded)
@@ -88,7 +82,6 @@ public class MagnifyingGlass : MonoBehaviour
                 firstPersonCam.GetComponent<CameraFirstPerson>().enabled = false;
             }
             
-            Cursor.visible = true;
             AddComponentUI();
             Debug.Log("Navigating");
         }
@@ -98,6 +91,7 @@ public class MagnifyingGlass : MonoBehaviour
             magnifierController.lockMagnifierON = false;
             firstPersonCam.lockCamera = false;
             Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
             
             // unlock the player rotation
             if (!player.GetComponent<PlayerController>().isGrounded)
@@ -107,7 +101,6 @@ public class MagnifyingGlass : MonoBehaviour
             firstPersonCam.GetComponent<CameraFirstPerson>().enabled = true;
             player.GetComponent<Rigidbody>().isKinematic = false;
             
-            Cursor.visible = false;
             Debug.Log("Not Navigating");
         }
     }
@@ -281,6 +274,7 @@ public class MagnifyingGlass : MonoBehaviour
     private void ClearDisplay()
     {
         prefabBrowserPathText.text = "";
+        pathPanel.SetActive(false);
         foreach (Transform child in scrollAreaContent.transform)
         {
             Destroy(child.gameObject);

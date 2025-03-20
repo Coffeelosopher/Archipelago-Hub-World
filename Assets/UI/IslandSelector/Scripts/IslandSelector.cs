@@ -60,7 +60,7 @@ public class IslandSelector : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Listen for M key in any scene
+        // Listen for tab key in any scene
         if (Input.GetKeyDown(KeyCode.Tab) && SceneManager.GetActiveScene().name == "MainHub")
         {
             GameObject menuCanvas = GameObject.Find("MenuCanvas");
@@ -232,7 +232,7 @@ public class IslandSelector : MonoBehaviour
         
         // Get the target position of the selected island and quick travel to it
         Vector3 travelTarget = islandManagerScript.IslandNameDictionary[_selectedIslandFullName];
-        Quicktravle quickTravelScript = playerObject.GetComponentInChildren<Quicktravle>();
+        Quicktravel quickTravelScript = playerObject.GetComponentInChildren<Quicktravel>();
         quickTravelScript.QuicktravleToCoordinate(travelTarget.x, travelTarget.y, travelTarget.z);
 
         ToggleIslandSelector();

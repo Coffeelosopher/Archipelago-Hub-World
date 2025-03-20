@@ -11,6 +11,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private TMP_Text hubButtonText;
     public GameObject restartLevelButton;
     public GameObject analyzeButton;
+    private GameObject PauseMenuToolTip;
     public GameObject EventSystem;
 
     private String activeSceneName;
@@ -33,6 +34,7 @@ public class MenuManager : MonoBehaviour
         }
 
         menuCanvas.SetActive(false); // Hide menu at start
+        PauseMenuToolTip = GameObject.Find("Pause Menu");
     }
 
     /// <summary>
@@ -56,11 +58,11 @@ public class MenuManager : MonoBehaviour
             if (!menuCanvas.activeSelf)
             {
                 activeSceneName = SceneManager.GetActiveScene().name;
-                
 
                 // Change displayed buttons and text according to current scene
                 rearrangeButtons();
             }
+            PauseMenuToolTip.SetActive(false);
             ToggleMenu();
         }
     }
