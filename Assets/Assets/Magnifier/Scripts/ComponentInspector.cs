@@ -330,6 +330,23 @@ public class ComponentInspector : MonoBehaviour
         slider.maxValue = altValue * 2;
         slider.value = value;
         slider.onValueChanged.AddListener(new UnityEngine.Events.UnityAction<float>(onValueChanged));
+        // Find and configure value display
+        TMP_Text valueDisplay = slider.GetComponentsInChildren<TMP_Text>(true)
+            .FirstOrDefault(tmp => tmp.name == "Value Display");
+
+        if (valueDisplay != null)
+        {
+            valueDisplay.text = slider.value.ToString("F2");
+            slider.onValueChanged.AddListener(v => 
+            {
+                onValueChanged(v);
+                valueDisplay.text = v.ToString("F2");
+            });
+        }
+        else // Fallback if text component missing
+        {
+            slider.onValueChanged.AddListener(new UnityEngine.Events.UnityAction<float>(onValueChanged));
+        }
         LayoutElement sliderLayout = slider.gameObject.AddComponent<LayoutElement>();
         sliderLayout.preferredWidth = 150;
     }
