@@ -57,17 +57,33 @@ public class ComponentInspector : MonoBehaviour
 
     public void AddComponentUI(Component component)
     {
-        // CreateComponentHeader(component.GetType().Name);
         Type compType = component.GetType();
 
+        // Check if the component is a Behaviour (like MonoBehaviour)
+        bool isBehaviour = component is Behaviour;
+        PropertyInfo enabledProperty = null;
+        if (isBehaviour)
+        {
+            // Get the 'enabled' property from the Behaviour type
+            enabledProperty = typeof(Behaviour).GetProperty("enabled");
+            // Create the 'enabled' toggle UI element first
+            CreatePropertyUI(component, enabledProperty);
+        }
+
+        // Process fields
         foreach (FieldInfo field in GetCachedFields(compType))
         {
-            Debug.Log(field.Name);   
             CreateFieldUI(component, field);
         }
 
+        // Process properties, skipping 'enabled' if it's a Behaviour
         foreach (PropertyInfo property in GetCachedProperties(compType))
+        {
+            if (isBehaviour && property == enabledProperty)
+                continue; // Skip the 'enabled' property as it's already processed
+
             CreatePropertyUI(component, property);
+        }
     }
     private FieldInfo[] GetCachedFields(Type type)
     {

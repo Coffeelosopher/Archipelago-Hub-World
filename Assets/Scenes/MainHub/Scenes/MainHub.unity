@@ -3005,6 +3005,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
       objectReference: {fileID: 2100000, guid: d7d667b67818ca0478f5e45874eb71e8, type: 2}
+    - target: {fileID: 2022052640236855919, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: excludedScripts.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2022052640236855919, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: 'excludedScripts.Array.data[0]'
+      value: MagnifyingGlass
+      objectReference: {fileID: 0}
+    - target: {fileID: 2022052640236855919, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: 'excludedScripts.Array.data[1]'
+      value: ComponentInspector
+      objectReference: {fileID: 0}
     - target: {fileID: 2063433329526604903, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_Layer
       value: 7
