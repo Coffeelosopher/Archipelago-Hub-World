@@ -1814,6 +1814,7 @@ MonoBehaviour:
   prefabHierarchyPathText: {fileID: 8024580042276565554}
   pathPanel: {fileID: 150732959}
   collapsiblePrefab: {fileID: 4833284888860755926, guid: 9cc907504f5298e429f751fd058757b7, type: 3}
+  player: {fileID: 167232920}
 --- !u!114 &1573553970
 MonoBehaviour:
   m_ObjectHideFlags: 0

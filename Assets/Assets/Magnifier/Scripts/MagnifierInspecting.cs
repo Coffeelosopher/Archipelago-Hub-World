@@ -34,6 +34,7 @@ public class MagnifyingGlass : MonoBehaviour
     public Text prefabHierarchyPathText;
     public GameObject pathPanel;
     public GameObject collapsiblePrefab;
+    public GameObject player;
 
     private Camera playerCamera;
     private CameraFirstPerson firstPersonCam;
@@ -72,6 +73,15 @@ public class MagnifyingGlass : MonoBehaviour
             firstPersonCam.lockCamera = true;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            
+            // lock the player rotation
+            if (!player.GetComponent<PlayerController>().isGrounded)
+            {
+                player.GetComponent<RocketBoots>().enabled = false;
+                player.GetComponent<Rigidbody>().isKinematic = true;
+                firstPersonCam.GetComponent<CameraFirstPerson>().enabled = false;
+            }
+            
             AddComponentUI();
             Debug.Log("Navigating");
         }
@@ -82,6 +92,15 @@ public class MagnifyingGlass : MonoBehaviour
             firstPersonCam.lockCamera = false;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+            
+            // unlock the player rotation
+            if (!player.GetComponent<PlayerController>().isGrounded)
+            {
+                player.GetComponent<RocketBoots>().enabled = true;
+            }
+            firstPersonCam.GetComponent<CameraFirstPerson>().enabled = true;
+            player.GetComponent<Rigidbody>().isKinematic = false;
+            
             Debug.Log("Not Navigating");
         }
     }
