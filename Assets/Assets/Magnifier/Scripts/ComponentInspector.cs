@@ -69,7 +69,6 @@ public class ComponentInspector : MonoBehaviour
         foreach (PropertyInfo property in GetCachedProperties(compType))
             CreatePropertyUI(component, property);
     }
-
     private FieldInfo[] GetCachedFields(Type type)
     {
         if (!fieldCache.ContainsKey(type))
@@ -350,45 +349,4 @@ public class ComponentInspector : MonoBehaviour
         LayoutElement sliderLayout = slider.gameObject.AddComponent<LayoutElement>();
         sliderLayout.preferredWidth = 150;
     }
-
-    private string GetHierarchyPath(GameObject obj)
-    {
-        StringBuilder path = new StringBuilder(obj.name);
-        Transform current = obj.transform.parent;
-        while (current != null)
-        {
-            path.Insert(0, current.name + "/");
-            current = current.parent;
-        }
-        return path.ToString();
-    }
-
-    private string GetProjectLocation(GameObject target)
-    {
-        string scenePath = GetHierarchyPath(target);
-        string searchName = ExtractSearchName(scenePath);
-        return FindPrefabInAssets(searchName);
-    }
-
-    private string ExtractSearchName(string scenePath)
-    {
-        string[] parts = scenePath.Split('/');
-        return parts.Length > 1 && parts[^1] == "default" ? parts[^2] : parts[^1];
-    }
-
-    private string FindPrefabInAssets(string searchName)
-    {
-        #if UNITY_EDITOR
-        string[] allPrefabGUIDs = AssetDatabase.FindAssets("t:Prefab");
-        foreach (string guid in allPrefabGUIDs)
-        {
-            string assetPath = AssetDatabase.GUIDToAssetPath(guid);
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
-            if (prefab != null && prefab.name == searchName)
-                return assetPath;
-        }
-        #endif
-        return "Prefab not found.";
-    }
-
 }
