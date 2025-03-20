@@ -217,6 +217,7 @@ MonoBehaviour:
   hubButtonText: {fileID: 836426984}
   restartLevelButton: {fileID: 1442223866}
   analyzeButton: {fileID: 1082808439}
+  EventSystem: {fileID: 1792346507}
 --- !u!4 &280267359
 Transform:
   m_ObjectHideFlags: 0
@@ -365,6 +366,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 427004289}
   m_CullTransparentMesh: 1
+--- !u!1 &452591303 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1199452366918851618, guid: 38c133c3a6ff8344f8097f38ab32856c, type: 3}
+  m_PrefabInstance: {fileID: 227330115}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &788823977
 GameObject:
   m_ObjectHideFlags: 0
@@ -377,7 +383,7 @@ GameObject:
   - component: {fileID: 788823980}
   - component: {fileID: 788823979}
   m_Layer: 0
-  m_Name: Press [TAB]
+  m_Name: 'Press [TAB]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -577,11 +583,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 818742500}
   m_CullTransparentMesh: 1
---- !u!1 &452591303 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1199452366918851618, guid: 38c133c3a6ff8344f8097f38ab32856c, type: 3}
-  m_PrefabInstance: {fileID: 227330115}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &836426982
 GameObject:
   m_ObjectHideFlags: 0
@@ -748,7 +749,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2805373472565869249, guid: d7936c367c13d9c46953130202b622b4, type: 3}
       propertyPath: m_Name
-      value: Press [C]
+      value: 'Press [C]'
       objectReference: {fileID: 0}
     - target: {fileID: 2807527321694968163, guid: d7936c367c13d9c46953130202b622b4, type: 3}
       propertyPath: m_Pivot.x
@@ -848,7 +849,8 @@ PrefabInstance:
 
         [V] Switch Camera
 
-        [TAB] Toggle Navigator
+        [TAB]
+        Toggle Navigator
 
         [T]  Time Stop
 
@@ -977,7 +979,7 @@ GameObject:
   - component: {fileID: 919473006}
   - component: {fileID: 919473005}
   m_Layer: 0
-  m_Name: Press [Shift + Esc]
+  m_Name: 'Press [Shift + Esc]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2417,7 +2419,7 @@ GameObject:
   - component: {fileID: 1646171616}
   - component: {fileID: 1646171615}
   m_Layer: 0
-  m_Name: Press [T]
+  m_Name: 'Press [T]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2815,7 +2817,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1792346508
 MonoBehaviour:
   m_ObjectHideFlags: 0
