@@ -452,7 +452,8 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
+  stringTagMap:
+    RenderType: Opaque
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 
@@ -552,7 +553,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0, g: 0.6226415, b: 0.004831134, a: 1}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 0, g: 0.62264144, b: 0.004831134, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -678,6 +679,72 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!1001 &2033847356
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6555257051392748951}
+    m_Modifications:
+    - target: {fileID: 2170636010643168985, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+      propertyPath: targetScene
+      value: Assets/UserContent/inf4102/grouptest/grouptest.unity
+      objectReference: {fileID: 0}
+    - target: {fileID: 3711423903422629788, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 34.078056
+      objectReference: {fileID: 0}
+    - target: {fileID: 3711423903422629788, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.643907
+      objectReference: {fileID: 0}
+    - target: {fileID: 3711423903422629788, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.123723
+      objectReference: {fileID: 0}
+    - target: {fileID: 3711423903422629788, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3711423903422629788, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3711423903422629788, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3711423903422629788, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3711423903422629788, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3711423903422629788, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3711423903422629788, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4092207236465958182, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+      propertyPath: m_Name
+      value: stone_portal1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+--- !u!4 &2033847357 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3711423903422629788, guid: 35d63ea8d15f98240a75159ba94c7b10, type: 3}
+  m_PrefabInstance: {fileID: 2033847356}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6555257051392748950
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -748,6 +815,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5712977870503889016, guid: e4cba5209bde4364aa43eb3d02bb37b9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 440384176}
+    - targetCorrespondingSourceObject: {fileID: 5712977870503889016, guid: e4cba5209bde4364aa43eb3d02bb37b9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2033847357}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e4cba5209bde4364aa43eb3d02bb37b9, type: 3}
 --- !u!4 &6555257051392748951 stripped
