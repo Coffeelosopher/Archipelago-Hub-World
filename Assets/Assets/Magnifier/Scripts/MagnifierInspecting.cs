@@ -81,7 +81,12 @@ public class MagnifyingGlass : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             
             // lock the player rotation
-            
+            if (!player.GetComponent<PlayerController>().isGrounded)
+            {
+                player.GetComponent<RocketBoots>().enabled = false;
+                player.GetComponent<Rigidbody>().isKinematic = true;
+                firstPersonCam.GetComponent<CameraFirstPerson>().enabled = false;
+            }
             
             Cursor.visible = true;
             AddComponentUI();
@@ -93,6 +98,15 @@ public class MagnifyingGlass : MonoBehaviour
             magnifierController.lockMagnifierON = false;
             firstPersonCam.lockCamera = false;
             Cursor.lockState = CursorLockMode.Locked;
+            
+            // unlock the player rotation
+            if (!player.GetComponent<PlayerController>().isGrounded)
+            {
+                player.GetComponent<RocketBoots>().enabled = true;
+            }
+            firstPersonCam.GetComponent<CameraFirstPerson>().enabled = true;
+            player.GetComponent<Rigidbody>().isKinematic = false;
+            
             Cursor.visible = false;
             Debug.Log("Not Navigating");
         }

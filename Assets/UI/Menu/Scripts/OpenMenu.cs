@@ -11,6 +11,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private TMP_Text hubButtonText;
     public GameObject restartLevelButton;
     public GameObject analyzeButton;
+    public GameObject EventSystem;
 
     private String activeSceneName;
     
@@ -55,6 +56,7 @@ public class MenuManager : MonoBehaviour
             if (!menuCanvas.activeSelf)
             {
                 activeSceneName = SceneManager.GetActiveScene().name;
+                
 
                 // Change displayed buttons and text according to current scene
                 rearrangeButtons();
@@ -69,6 +71,7 @@ public class MenuManager : MonoBehaviour
     public void ToggleMenu()
     {
         menuCanvas.SetActive(!menuCanvas.activeSelf);
+        EventSystem.SetActive(!menuCanvas.activeSelf);
         
         Cursor.lockState = menuCanvas.activeSelf ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = menuCanvas.activeSelf;
