@@ -57,19 +57,34 @@ public class ComponentInspector : MonoBehaviour
 
     public void AddComponentUI(Component component)
     {
-        // CreateComponentHeader(component.GetType().Name);
         Type compType = component.GetType();
 
+        // Check if the component is a Behaviour (like MonoBehaviour)
+        bool isBehaviour = component is Behaviour;
+        PropertyInfo enabledProperty = null;
+        if (isBehaviour)
+        {
+            // Get the 'enabled' property from the Behaviour type
+            enabledProperty = typeof(Behaviour).GetProperty("enabled");
+            // Create the 'enabled' toggle UI element first
+            CreatePropertyUI(component, enabledProperty);
+        }
+
+        // Process fields
         foreach (FieldInfo field in GetCachedFields(compType))
         {
-            Debug.Log(field.Name);   
             CreateFieldUI(component, field);
         }
 
+        // Process properties, skipping 'enabled' if it's a Behaviour
         foreach (PropertyInfo property in GetCachedProperties(compType))
-            CreatePropertyUI(component, property);
-    }
+        {
+            if (isBehaviour && property == enabledProperty)
+                continue; // Skip the 'enabled' property as it's already processed
 
+            CreatePropertyUI(component, property);
+        }
+    }
     private FieldInfo[] GetCachedFields(Type type)
     {
         if (!fieldCache.ContainsKey(type))
@@ -350,45 +365,4 @@ public class ComponentInspector : MonoBehaviour
         LayoutElement sliderLayout = slider.gameObject.AddComponent<LayoutElement>();
         sliderLayout.preferredWidth = 150;
     }
-
-    private string GetHierarchyPath(GameObject obj)
-    {
-        StringBuilder path = new StringBuilder(obj.name);
-        Transform current = obj.transform.parent;
-        while (current != null)
-        {
-            path.Insert(0, current.name + "/");
-            current = current.parent;
-        }
-        return path.ToString();
-    }
-
-    private string GetProjectLocation(GameObject target)
-    {
-        string scenePath = GetHierarchyPath(target);
-        string searchName = ExtractSearchName(scenePath);
-        return FindPrefabInAssets(searchName);
-    }
-
-    private string ExtractSearchName(string scenePath)
-    {
-        string[] parts = scenePath.Split('/');
-        return parts.Length > 1 && parts[^1] == "default" ? parts[^2] : parts[^1];
-    }
-
-    private string FindPrefabInAssets(string searchName)
-    {
-        #if UNITY_EDITOR
-        string[] allPrefabGUIDs = AssetDatabase.FindAssets("t:Prefab");
-        foreach (string guid in allPrefabGUIDs)
-        {
-            string assetPath = AssetDatabase.GUIDToAssetPath(guid);
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
-            if (prefab != null && prefab.name == searchName)
-                return assetPath;
-        }
-        #endif
-        return "Prefab not found.";
-    }
-
 }
