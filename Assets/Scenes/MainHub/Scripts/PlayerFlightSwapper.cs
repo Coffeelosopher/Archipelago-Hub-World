@@ -64,7 +64,7 @@ public class PlayerFlightSwapper : MonoBehaviour
             audioSource.Stop();
         }
 
-        SwapFlightMode();
+        // SwapFlightMode();
     }
     
     /// <summary>
