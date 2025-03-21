@@ -1,5 +1,6 @@
 using System;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -36,6 +37,11 @@ public class MenuManager : MonoBehaviour
         PauseMenuToolTip = GameObject.Find("Pause Menu");
     }
 
+    private void OnEnable()
+    {
+        PauseMenuToolTip = GameObject.Find("Pause Menu");
+    }
+
     /// <summary>
     /// Unity's Update method called once per frame.
     /// Listens for the ESC key and toggles the menu if the ESC key is pressed
@@ -61,7 +67,16 @@ public class MenuManager : MonoBehaviour
                 // Change displayed buttons and text according to current scene
                 rearrangeButtons();
             }
-            PauseMenuToolTip.SetActive(false);
+
+            if (PauseMenuToolTip == null)
+            {
+                PauseMenuToolTip = GameObject.Find("Pause Menu");
+            }
+
+            if (PauseMenuToolTip != null)
+            {
+              PauseMenuToolTip.SetActive(false);
+            }
             ToggleMenu();
         }
     }

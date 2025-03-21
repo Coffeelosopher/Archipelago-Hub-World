@@ -103,7 +103,7 @@ public class Menu : MonoBehaviour
     /// If no valid position is found, it moves the player up by 5 units as a fallback.
     /// </summary>
     private void RelocateMainPlayer()
-{
+    {
     GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
     foreach (GameObject p in players)
     {
@@ -115,7 +115,7 @@ public class Menu : MonoBehaviour
             return;
         }
     }
-    
+
     // If no other player exists, search for a valid position in expanding concentric circles.
     Vector3 basePosition = Player.transform.position;
     float checkRadius = 5.0f; // Should match player's collider size
