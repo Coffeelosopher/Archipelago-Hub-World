@@ -1698,10 +1698,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -2854,6 +2854,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 92.5
       objectReference: {fileID: 0}
+    - target: {fileID: 303002767513278903, guid: e24313ec2c12bb244877e7485b435906, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 309192676228744006, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: mouseSensitivity
       value: 250
@@ -3104,7 +3108,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3860681760195490916, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: m_CullingMask.m_Bits
-      value: 4294967295
+      value: 191
       objectReference: {fileID: 0}
     - target: {fileID: 3976882919268674523, guid: e24313ec2c12bb244877e7485b435906, type: 3}
       propertyPath: playerMesh
@@ -3311,11 +3315,11 @@ SceneRoots:
   - {fileID: 1231909194}
   - {fileID: 551477505}
   - {fileID: 829637866}
-  - {fileID: 5211672062452327577}
-  - {fileID: 5235022582964740917}
   - {fileID: 8024580042276565550}
   - {fileID: 4584379203730019318}
-  - {fileID: 669708890}
+  - {fileID: 5235022582964740917}
+  - {fileID: 5211672062452327577}
   - {fileID: 258958436}
+  - {fileID: 669708890}
   - {fileID: 842875976}
   - {fileID: 1337417507}
