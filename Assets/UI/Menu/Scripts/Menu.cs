@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -15,7 +16,7 @@ public class Menu : MonoBehaviour
 
     private bool isAnalyzing = false;
     private GameObject levelMainCamera;
-    
+
     /// <summary>
     /// Handles the event when the Hub button is pressed.
     /// Deactivates the menu canvas, unloads the current scene, and loads the main hub scene.
@@ -23,18 +24,23 @@ public class Menu : MonoBehaviour
     public void onHubButton()
     {
         if (isAnalyzing) onAnalyzeButton();
-        
+
         menuCanvas.SetActive(false);
         Player.SetActive(false);
-        
-        SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene().name);
+
+        // Load hub scene first
         SceneManager.LoadSceneAsync(Global.Manager.mainHubPath, LoadSceneMode.Additive).completed += (op) =>
         {
             SceneManager.SetActiveScene(SceneManager.GetSceneByName(Global.Manager.mainHubName));
+
+            // Unload all other scenes after setting the active scene
+            UnloadAllScenesExcept(Global.Manager.mainHubName);
         };
+
         Time.timeScale = 1f;
     }
-     
+
+
     /// <summary>
     /// Handles the event when the Quit button is pressed. Application.Quit() only works in the built .exe file.
     /// </summary>
@@ -241,6 +247,29 @@ public class Menu : MonoBehaviour
         if (cameraManager != null)
         {
             cameraManager.SetActive(true);
+        }
+    }
+    
+    
+    /// <summary>
+    /// Unloads all scenes except the specified scene.
+    /// </summary>
+    private void UnloadAllScenesExcept(string sceneToKeep)
+    {
+        List<Scene> scenesToUnload = new List<Scene>();
+
+        for (int i = 0; i < SceneManager.sceneCount; i++)
+        {
+            Scene scene = SceneManager.GetSceneAt(i);
+            if (scene.name != sceneToKeep)
+            {
+                scenesToUnload.Add(scene);
+            }
+        }
+
+        foreach (Scene scene in scenesToUnload)
+        {
+            SceneManager.UnloadSceneAsync(scene);
         }
     }
 }

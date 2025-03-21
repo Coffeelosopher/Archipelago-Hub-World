@@ -58,6 +58,18 @@ public class MagnifyingGlass : MonoBehaviour
         components = new Dictionary<Component, GameObject>();
     }
 
+    void OnEnable()
+    {
+        playerCamera = Camera.main;
+        firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
+    }
+
+    void Awake()
+    {
+        playerCamera = Camera.main;
+        firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
+    }
+
     void Update()
     {
         HandleInspectionInput();

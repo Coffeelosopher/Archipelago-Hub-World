@@ -73,8 +73,8 @@ public class CameraThirdPerson : MonoBehaviour
     {
         // Initialize camera rotation to match the player's
         rotationY = player.eulerAngles.y;
-        rotationX = Mathf.Clamp(player.eulerAngles.x, minVerticalAngle, maxVerticalAngle);
-
+        rotationX = Mathf.Clamp(float.IsNaN(player.eulerAngles.x) ? 0f : player.eulerAngles.x, minVerticalAngle, maxVerticalAngle);
+        
         Quaternion rotation = Quaternion.Euler(rotationX, rotationY, 0);
 
         // Calculate the correct position based on the player's current rotation
