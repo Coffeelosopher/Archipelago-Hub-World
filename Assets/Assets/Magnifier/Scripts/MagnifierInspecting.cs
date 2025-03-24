@@ -37,7 +37,7 @@ public class MagnifyingGlass : MonoBehaviour
     public GameObject player;
     public GameObject cameraManager;
 
-    private Camera playerCamera;
+    public Camera playerCamera;
     private CameraFirstPerson firstPersonCam;
     private bool isInspecting;
     private GameObject lastInspectedObject;
@@ -51,24 +51,12 @@ public class MagnifyingGlass : MonoBehaviour
 
     void Start()
     {
-        playerCamera = Camera.main;
         inspectionPanel.SetActive(false);
         tooltipPanel.SetActive(false);
         firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
         components = new Dictionary<Component, GameObject>();
     }
-
-    void OnEnable()
-    {
-        playerCamera = Camera.main;
-        firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
-    }
-
-    void Awake()
-    {
-        playerCamera = Camera.main;
-        firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
-    }
+    
 
     void Update()
     {
@@ -83,6 +71,7 @@ public class MagnifyingGlass : MonoBehaviour
         {
             isNavigating = true;
             magnifierController.lockMagnifierON = true;
+            if(firstPersonCam == null) firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
             firstPersonCam.lockCamera = true;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;

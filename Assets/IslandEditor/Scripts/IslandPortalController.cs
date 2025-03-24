@@ -16,6 +16,7 @@ public class IslandPortalController : MonoBehaviour
     private bool playerInside = false;
     private float timeInside = 0f;
     private Coroutine checkCoroutine;
+    bool isLoaded = false;
 
     void OnTriggerEnter(Collider other)
     {
@@ -46,16 +47,20 @@ public class IslandPortalController : MonoBehaviour
             {
                 if (!string.IsNullOrEmpty(targetScene))
                 {
-                    // Assuming Global.Manager.mainHubPath is a valid scene path.
-                    SceneManager.UnloadSceneAsync(Global.Manager.mainHubPath);
-                    SceneManager.LoadSceneAsync(targetScene, LoadSceneMode.Additive).completed +=
-                        (op) =>
-                        {
-                            // Set the active scene using the scene name without extension.
-                            SceneManager.SetActiveScene(SceneManager.GetSceneByName(Path.GetFileNameWithoutExtension(targetScene)));
-                        };
-                    Cursor.lockState = CursorLockMode.None;
-                    Cursor.visible = true;
+                    if (!isLoaded)
+                    {
+                        SceneManager.UnloadSceneAsync(Global.Manager.mainHubPath);
+                        SceneManager.LoadSceneAsync(targetScene, LoadSceneMode.Additive).completed +=
+                            (op) =>
+                            {
+                                // Set the active scene using the scene name without extension.
+                                SceneManager.SetActiveScene(
+                                    SceneManager.GetSceneByName(Path.GetFileNameWithoutExtension(targetScene)));
+                            };
+                        Cursor.lockState = CursorLockMode.None;
+                        Cursor.visible = true;
+                        isLoaded = true;
+                    }
                 }
                 else
                 {

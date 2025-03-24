@@ -329,6 +329,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!20 &563662491 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 6962082688131845609, guid: c59bf281f10195545a17c09709ca8f43, type: 3}
+  m_PrefabInstance: {fileID: 561064690405858409}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &669708890
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -778,6 +783,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 3935717511477113677, guid: c59bf281f10195545a17c09709ca8f43, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 563662491}
     - target: {fileID: 6432217712944379186, guid: c59bf281f10195545a17c09709ca8f43, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13

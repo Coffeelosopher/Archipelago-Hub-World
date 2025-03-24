@@ -79,6 +79,15 @@ public class CameraFirstPerson : MonoBehaviour
             // Adjust horizontal rotation
             //rotationY += currentMouseX;
         }
+        else
+        {
+            //lock the camera
+            currentMouseX = 0;
+            currentMouseY = 0;
+            
+            rotationX += currentMouseX;
+            rotationX = Mathf.Clamp(rotationX, minVerticalAngle, maxVerticalAngle);
+        }
     }
     
     private void LateUpdate()

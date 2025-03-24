@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Security.Cryptography;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
 
 public class DoorScript : MonoBehaviour
 {
@@ -38,7 +40,12 @@ public class DoorScript : MonoBehaviour
         if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
         {
             SceneManager.UnloadSceneAsync("Assets/UserContent/inf4097/odinTest/Scenes/IntroScene.unity");
-            SceneManager.LoadScene("Assets/UserContent/inf4097/odinTest/Scenes/OdinScene.unity", LoadSceneMode.Additive);
+            
+            SceneManager.LoadScene("Assets/UserContent/inf4097/odinTest/Scenes/OdinScene.unity", LoadSceneMode.Single);
+            SceneManager.LoadScene(Global.Manager.menuPath, LoadSceneMode.Additive);
+            
+            Scene scene = SceneManager.GetSceneByName("OdinScene");
+            SceneManager.SetActiveScene(scene);
         }
         
     }
