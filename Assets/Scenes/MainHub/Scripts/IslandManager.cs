@@ -28,7 +28,6 @@ public class IslandManager : MonoBehaviour
 
     private static readonly string ConfigPath = Path.Combine(AppDataPath, "settings", "config.json");
 
-
     [Header("Active User Spiral Settings")]
     // These parameters control the spiral (helix) for the active user's islands.
     public float userIslandHelixRadius = 100f;
@@ -39,19 +38,21 @@ public class IslandManager : MonoBehaviour
     
     private float activeUserAdditionalYOffset = 300f;
 
-    [Header("Other Player Circle Settings")]
-    // For non-active players, their island circles are placed far from the spawn.
+    [Header("Other Player Sphere Settings")]
+    // For non-active players, their island spheres are placed far from the spawn.
     public float otherPlayerCircleSpacing = 1000f;
-    // The radius of each player’s island circle (the area in which that player's islands will be placed).
+    // The radius of each player’s island sphere (the area in which that player's islands will be placed).
     public float playerCircleRadius = 400f;
-    // Angle increment to arrange circles around the spawn.
+    // Random height variation for islands within a player's sphere.
+    public float playerIslandHeightVariation = 30f;
+    // Angle increment to arrange spheres around the spawn.
     public float circleAngleIncrement = 45f;
     // Counter for non-active players.
     private int otherPlayerCount = 0;
 
-    // Maps each username to a circle center position.
+    // Maps each username to a sphere center position.
     private Dictionary<string, Vector3> playerCircleCenters = new Dictionary<string, Vector3>();
-    // Tracks island positions per player to ensure islands don’t overlap within a given circle.
+    // Tracks island positions per player to ensure islands don’t overlap within a given sphere.
     private Dictionary<string, List<Vector3>> playerIslandPositions = new Dictionary<string, List<Vector3>>();
 
     // Dictionary to keep track of island positions with a composite key.
@@ -75,7 +76,6 @@ public class IslandManager : MonoBehaviour
             yield return LoadAndPositionIsland(sceneName);
         }
         Debug.Log("Finished generating islands.");
-
     }
 
     List<string> GetIslandSceneNames()
@@ -93,7 +93,7 @@ public class IslandManager : MonoBehaviour
         return names;
     }
 
-  IEnumerator LoadAndPositionIsland(string sceneName)
+    IEnumerator LoadAndPositionIsland(string sceneName)
     {
         // Load the island scene additively.
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
@@ -168,18 +168,18 @@ public class IslandManager : MonoBehaviour
         // Get the active user from the function.
         string activeUser = GetActiveUser();
 
-        // Set up the player's circle center if it doesn't already exist.
+        // Set up the player's sphere center if it doesn't already exist.
         if (!playerCircleCenters.ContainsKey(username))
         {
             Vector3 center;
             if (username == activeUser)
             {
-                // For the active user, the circle center is the spawn (optionally with a small offset).
+                // For the active user, the center is the spawn (optionally with a small offset).
                 center = islandPositions[0];
             }
             else
             {
-                // For non-active users, determine a circle center that does not overlap with existing ones.
+                // For non-active users, determine a sphere center that does not overlap with existing ones.
                 float angle = otherPlayerCount * circleAngleIncrement * Mathf.Deg2Rad;
                 float spacing = otherPlayerCircleSpacing;
                 Vector3 candidateCenter;
@@ -194,7 +194,7 @@ public class IslandManager : MonoBehaviour
                     collides = false;
                     foreach (var existingCenter in playerCircleCenters.Values)
                     {
-                        // Ensure a minimum separation (twice the circle radius).
+                        // Ensure a minimum separation (twice the sphere radius).
                         if (Vector3.Distance(candidateCenter, existingCenter) < playerCircleRadius * 2)
                         {
                             collides = true;
@@ -211,8 +211,8 @@ public class IslandManager : MonoBehaviour
                 center = candidateCenter;
                 otherPlayerCount++;
 
-                // Create a visual circle to show the area.
-                CreateCircleVisualization(center, playerCircleRadius, username);
+                // Create a sphere visualization to show the area.
+                CreateSphereVisualization(center, playerCircleRadius, username);
             }
 
             playerCircleCenters.Add(username, center);
@@ -288,8 +288,8 @@ public class IslandManager : MonoBehaviour
 
     // Calculates the island position.
     // For the active user, islands are arranged in a spiral (helix) above the spawn.
-    // For other users, islands are placed randomly within their circle.
-    Vector3 CalculatePlayerIslandPosition(string username, Vector3 circleCenter)
+    // For other users, islands are placed randomly within their sphere.
+    Vector3 CalculatePlayerIslandPosition(string username, Vector3 center)
     {
         if (username == GetActiveUser())
         {
@@ -308,15 +308,9 @@ public class IslandManager : MonoBehaviour
             List<Vector3> existingPositions = playerIslandPositions[username];
             do
             {
-                float angle = Random.Range(0f, Mathf.PI * 2f);
-                float distance = Random.Range(0f, playerCircleRadius);
-                // Optionally, add a small vertical variation.
-                float y = circleCenter.y + Random.Range(-5f, 5f);
-                position = new Vector3(
-                    circleCenter.x + Mathf.Cos(angle) * distance,
-                    y,
-                    circleCenter.z + Mathf.Sin(angle) * distance
-                );
+                // Use Random.insideUnitSphere for a sphere-style distribution.
+                Vector3 randomOffset = Random.insideUnitSphere * playerCircleRadius;
+                position = center + randomOffset;
                 attempts++;
                 if (attempts > 100)
                     break;
@@ -328,24 +322,24 @@ public class IslandManager : MonoBehaviour
 
     public static async Task DeactivateOutlineOfIsland(string islandName)
     {
-      // avoid blocking  
-      await Task.Yield(); 
-      
-      // get island via name and disable outline script 
-      GameObject island = GameObject.Find(islandName);
-      Outline outline = island.GetComponent<Outline>();  
-      outline.enabled = false;
+        // avoid blocking  
+        await Task.Yield(); 
+        
+        // get island via name and disable outline script 
+        GameObject island = GameObject.Find(islandName);
+        Outline outline = island.GetComponent<Outline>();  
+        outline.enabled = false;
     }
 
     public static async Task ActivateOutlineOfIsland(string islandName)
     {
-      // avoid blocking  
-      await Task.Yield(); 
-      
-      // get island via name and enable outline script
-      GameObject island = GameObject.Find(islandName);
-      Outline outline = island.GetComponent<Outline>();  
-      outline.enabled = true;
+        // avoid blocking  
+        await Task.Yield(); 
+        
+        // get island via name and enable outline script
+        GameObject island = GameObject.Find(islandName);
+        Outline outline = island.GetComponent<Outline>();  
+        outline.enabled = true;
     }
     
     Vector3 CalculateIslandPosition()
@@ -379,9 +373,7 @@ public class IslandManager : MonoBehaviour
         return true;
     }
 
-
-
-   // Ensure the new position is far enough from existing islands in the same player's circle.
+    // Ensure the new position is far enough from existing islands in the same player's sphere.
     bool IsPositionValidForPlayer(Vector3 position, List<Vector3> existingPositions)
     {
         foreach (Vector3 pos in existingPositions)
@@ -394,33 +386,24 @@ public class IslandManager : MonoBehaviour
         return true;
     }
 
-    // Creates a circle visualization using a LineRenderer.
-    private void CreateCircleVisualization(Vector3 center, float radius, string username)
+    // Creates a sphere visualization using three LineRenderers (for three different planes).
+    private void CreateSphereVisualization(Vector3 center, float radius, string username)
     {
         int segments = 64;
-        GameObject circleObj = new GameObject("PlayerCircle");
-        circleObj.transform.position = center;
+        GameObject sphereObj = new GameObject("PlayerSphere");
+        sphereObj.transform.position = center;
 
-        LineRenderer lineRenderer = circleObj.AddComponent<LineRenderer>();
-        lineRenderer.positionCount = segments + 1;
-        lineRenderer.loop = true;
-        lineRenderer.widthMultiplier = 2f;
-        // Optionally set a material and color.
-        lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
-        lineRenderer.startColor = Color.cyan;
-        lineRenderer.endColor = Color.cyan;
+        // Change the ring color from cyan to magenta.
+        Color ringColor = Color.magenta;
 
-        Vector3[] points = new Vector3[segments + 1];
-        for (int i = 0; i <= segments; i++)
-        {
-            float angle = (float)i / segments * 2 * Mathf.PI;
-            points[i] = center + new Vector3(Mathf.Cos(angle) * radius, 0, Mathf.Sin(angle) * radius);
-        }
-        lineRenderer.SetPositions(points);
-        
-        // Create a text label above the circle for the player name.
-        GameObject circleText = GameObject.Instantiate(textPrefab, circleObj.transform);
-        TextMeshPro textMesh = circleText.GetComponent<TextMeshPro>();
+        // Create three circles representing the sphere’s outline.
+        CreateCircle(sphereObj.transform, center, radius, segments, ringColor, Vector3.forward); // XY plane
+        CreateCircle(sphereObj.transform, center, radius, segments, ringColor, Vector3.up);      // XZ plane
+        CreateCircle(sphereObj.transform, center, radius, segments, ringColor, Vector3.right);   // YZ plane
+
+        // Create a text label above the sphere for the player name.
+        GameObject sphereText = GameObject.Instantiate(textPrefab, sphereObj.transform);
+        TextMeshPro textMesh = sphereText.GetComponent<TextMeshPro>();
         if (textMesh != null)
         {
             textMesh.text = $"{username}";
@@ -429,10 +412,35 @@ public class IslandManager : MonoBehaviour
         {
             Debug.LogError("Text prefab missing TextMeshPro component!");
         }
-        // scale the circle text game object up
-        circleText.transform.localScale = new Vector3(10, 10, 10);
-        circleText.transform.position = center + Vector3.up * 50;
-        circleText.AddComponent<FacePlayer>();
+        sphereText.transform.localScale = new Vector3(10, 10, 10);
+        sphereText.transform.position = center + Vector3.up * 50;
+        sphereText.AddComponent<FacePlayer>();
+    }
+
+    // Helper method to create a circle in a given plane.
+    private void CreateCircle(Transform parent, Vector3 center, float radius, int segments, Color color, Vector3 normal)
+    {
+        GameObject circleObj = new GameObject("Circle");
+        circleObj.transform.parent = parent;
+        LineRenderer lineRenderer = circleObj.AddComponent<LineRenderer>();
+        lineRenderer.positionCount = segments + 1;
+        lineRenderer.loop = true;
+        lineRenderer.widthMultiplier = 2f;
+        lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
+        lineRenderer.startColor = color;
+        lineRenderer.endColor = color;
+        
+        Vector3[] points = new Vector3[segments + 1];
+        // Calculate a rotation that aligns the circle with the specified normal.
+        Quaternion rotation = Quaternion.LookRotation(normal);
+        for (int i = 0; i <= segments; i++)
+        {
+            float angle = (float)i / segments * 2 * Mathf.PI;
+            Vector3 point = new Vector3(Mathf.Cos(angle) * radius, Mathf.Sin(angle) * radius, 0);
+            point = rotation * point;
+            points[i] = center + point;
+        }
+        lineRenderer.SetPositions(points);
     }
 
     void CreatePortalText(Transform parent, string username, string levelname)
