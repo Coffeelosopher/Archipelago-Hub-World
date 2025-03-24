@@ -125,11 +125,13 @@ public class CameraThirdPerson : MonoBehaviour
         {
             // Calculate camera rotation and position
             Quaternion finalRotation = Quaternion.Euler(rotationX, rotationY, 0);
+            finalRotation = Quaternion.Normalize(finalRotation);
             
             if (float.IsNaN(rotationX) || float.IsNaN(rotationY))
             {
                 Debug.LogError($"CameraThirdPerson: Invalid rotation values! rotationX={rotationX}, rotationY={rotationY}");
-                return;
+                rotationX = 0f;
+                rotationY = 0f;
             }
 
             // Calculate desired position relative to the player
@@ -142,7 +144,7 @@ public class CameraThirdPerson : MonoBehaviour
             if (direction.sqrMagnitude < 0.0001f)
             {
                 Debug.LogWarning("CameraThirdPerson: Zero-length direction vector detected.");
-                return;
+                direction = Vector3.forward; // Default direction
             }
 
             direction.Normalize();

@@ -427,6 +427,7 @@ MonoBehaviour:
   userIslandAngleIncrement: 45
   otherPlayerCircleSpacing: 1000
   playerCircleRadius: 400
+  playerIslandHeightVariation: 30
   circleAngleIncrement: 45
 --- !u!1001 &829637866
 PrefabInstance:
@@ -782,6 +783,10 @@ PrefabInstance:
     - target: {fileID: 2712321945490177965, guid: c59bf281f10195545a17c09709ca8f43, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 2764313619450570558, guid: c59bf281f10195545a17c09709ca8f43, type: 3}
+      propertyPath: m_text
+      value: '[F1 Key] Pause Menu'
       objectReference: {fileID: 0}
     - target: {fileID: 3935717511477113677, guid: c59bf281f10195545a17c09709ca8f43, type: 3}
       propertyPath: playerCamera

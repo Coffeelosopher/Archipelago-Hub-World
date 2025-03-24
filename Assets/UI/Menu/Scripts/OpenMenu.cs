@@ -16,9 +16,7 @@ public class MenuManager : MonoBehaviour
 
     private String activeSceneName;
     
-    // Variables for shift key press detection to open menu
-    private float lastShiftPressTime = 0f;
-    private const float shiftPressTimeThreshold = 0.01f;
+    
 
     private void Awake()
     {
@@ -49,17 +47,9 @@ public class MenuManager : MonoBehaviour
     /// </summary>
     private void Update()
     {
-        // Listen for ESC key in any scene
-        if (Input.GetKey(KeyCode.LeftShift))
+        // Listen for F1 key in any scene
+        if (Input.GetKeyDown(KeyCode.F1))
         {
-            lastShiftPressTime = Time.time;
-        }
-
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            float timeSinceLastPress = Time.time - lastShiftPressTime;
-            if (!(timeSinceLastPress <= shiftPressTimeThreshold)) return;
-            
             if (!menuCanvas.activeSelf)
             {
                 activeSceneName = SceneManager.GetActiveScene().name;

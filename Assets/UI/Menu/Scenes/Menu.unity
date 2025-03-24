@@ -774,7 +774,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3139925651233214281, guid: d7936c367c13d9c46953130202b622b4, type: 3}
       propertyPath: m_text
-      value: '[Shift + Esc] Pause Menu
+      value: '[F1] Pause Menu
 
         [V] Switch Camera
 
