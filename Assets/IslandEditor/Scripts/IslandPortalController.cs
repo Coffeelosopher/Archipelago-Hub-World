@@ -10,7 +10,9 @@ using UnityEditor;
 public class IslandPortalController : MonoBehaviour
 {
     // Instead of a plain string, we use a custom attribute to show a dropdown in the Inspector.
+    #if UNITY_EDITOR
     [SceneDropdown]
+    #endif
     public string targetScene; 
 
     private bool playerInside = false;
