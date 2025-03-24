@@ -71,7 +71,11 @@ public class ArchiHelperMenu : EditorWindow
             gPageContainer = new VisualElement();
             gPageContainer.AddToClassList("pageContainer");
 
-            CreateMenu(root);
+            // Check if the user is logged in
+            if (!string.IsNullOrEmpty(AppDataManager.ConfigReader("username")))
+            {
+                CreateMenu(root);
+            }
 
             root.Add(gPageContainer);
 
@@ -194,7 +198,8 @@ public class ArchiHelperMenu : EditorWindow
             {
                 menubar2.style.display = DisplayStyle.None;
             }
-            
+
+
 
             menu.Add(menubar1);
             menu.Add(menubar2);
@@ -211,6 +216,7 @@ public class ArchiHelperMenu : EditorWindow
             createWorldButton.clicked += () => MenuButtonHandler(2, createWorldButton);
             menubar1.Add(createWorldButton);
 
+
             var downloadWorldsButton = new Button();
             downloadWorldsButton.text = "Download";
             downloadWorldsButton.AddToClassList("menuButton");
@@ -222,8 +228,7 @@ public class ArchiHelperMenu : EditorWindow
             publishWorldsButton.AddToClassList("menuButton");
             publishWorldsButton.clicked += () => MenuButtonHandler(4, publishWorldsButton);
             menubar2.Add(publishWorldsButton);
-            
-            
+
         }
 
         private void MenuButtonHandler(int menuID, Button sender)

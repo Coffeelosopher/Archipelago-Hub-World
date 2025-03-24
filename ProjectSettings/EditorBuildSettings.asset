@@ -101,6 +101,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/UserContent/inf4103/ABC/ABC.unity
     guid: ac7770f5f52ef7948b25327343ff84b6
+  - enabled: 1
+    path: Assets/UserContent/test/test.unity
+    guid: d7cace61d5ef20449a9f349aff0b8b58
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 851d40ae688b6b24bad92badcacc0e64, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
