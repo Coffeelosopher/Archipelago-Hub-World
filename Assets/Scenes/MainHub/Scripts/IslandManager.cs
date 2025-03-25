@@ -166,33 +166,20 @@ public class IslandManager : MonoBehaviour
             }
             else
             {
-                float angle = otherPlayerCount * circleAngleIncrement * Mathf.Deg2Rad;
-                float spacing = otherPlayerCircleSpacing;
-                Vector3 candidateCenter;
-                bool collides;
-                do
-                {
-                    candidateCenter = new Vector3(
-                        Mathf.Cos(angle) * spacing,
-                        islandPositions[0].y,
-                        Mathf.Sin(angle) * spacing
-                    );
-                    collides = false;
-                    foreach (var existingCenter in playerCircleCenters.Values)
-                    {
-                        if (Vector3.Distance(candidateCenter, existingCenter) < playerCircleRadius * 2)
-                        {
-                            collides = true;
-                            break;
-                        }
-                    }
-                    if (collides)
-                    {
-                        spacing += playerCircleRadius;
-                    }
-                } while (collides);
-
-                center = candidateCenter;
+                // Calculate how many users can fit on one ring
+                int maxUsersInRing = Mathf.FloorToInt(360f / circleAngleIncrement);
+                // Determine which ring and which position within that ring the current user should take
+                int ringIndex = otherPlayerCount / maxUsersInRing;
+                int positionInRing = otherPlayerCount % maxUsersInRing;
+                // Calculate angle in radians based on the position in the ring
+                float angle = positionInRing * circleAngleIncrement * Mathf.Deg2Rad;
+                // Set the spacing (distance from the center) based on the ring index
+                float spacing = otherPlayerCircleSpacing * (ringIndex + 1);
+                center = new Vector3(
+                    Mathf.Cos(angle) * spacing,
+                    islandPositions[0].y,
+                    Mathf.Sin(angle) * spacing
+                );
                 otherPlayerCount++;
 
                 // Create sphere visualization with rotating rings and a circular flock of birds.
