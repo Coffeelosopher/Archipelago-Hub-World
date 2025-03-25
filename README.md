@@ -108,11 +108,11 @@ Just Clone the repository, create a new branch, commit your changes, and open a 
 | [@Frederik Gür](https://gitlab.rlp.net/inf4097) | Developer      | Can fix a Unity bug by staring at it 👀✨ |
 | [@Jonas Horwedel](https://gitlab.rlp.net/inf3762) | Developer       | Writes code, deploys, fixes bugs... all at once 🦸‍♂️💻 |
 | [@Andreas Kippler](https://gitlab.rlp.net/inf4062) | Developer       | Turns cubes into masterpieces 🎨🛠️ |
-| [@Nico-Che Nicklis](https://gitlab.rlp.net/inf3223) | Developer      | Accidentally reinvented Git while fixing a merge conflict 💻 |
+| [@Nico Nicklis](https://gitlab.rlp.net/inf3223) | Developer      | Accidentally reinvented Git while fixing a merge conflict 💻 |
 
 
 ## 📜 License
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the MIT License. See [LICENSE](./LICENSE.txt) for more information.
 
 ## 🙌 Acknowledgments
 
