@@ -23,7 +23,6 @@
 - [✨ Features](#-features)
 - [🚀 Tech Stack](#-tech-stack)
 - [🎯 Getting Started](#-getting-started)
-- [🛠️ Useful Tools](#️-useful-tools)
 - [🧩 Contributing](#-contributing)
 - [👥 The Dream Team](#-the-dream-team)
 - [📜 License](#-license)
