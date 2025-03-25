@@ -184,7 +184,33 @@ public class IslandPreviewWindow : EditorWindow
         LoadPropPrefabs();
         RefreshCustomTags();
         selectedIslandTopIndex = EditorPrefs.GetInt("SelectedIslandTopIndex", 0);
+        LoadCurrentIslandParameters();
         Debug.Log("OnEnable: Loaded selectedIslandTopIndex = " + selectedIslandTopIndex);
+    }
+    
+    
+    /// <summary>
+    /// Loads the current island parameters into the editor window.
+    /// </summary>
+    private void LoadCurrentIslandParameters()
+    {
+        if (currentIsland == null)
+        {
+            FindIslandInScene();
+        }
+
+        if (currentIsland != null)
+        {
+            grassSegments = currentIsland.grassSegments;
+            grassRadius = currentIsland.grassRadius;
+            islandDepth = currentIsland.islandDepth;
+            numBottomRings = currentIsland.numBottomRings;
+            noiseFrequency = currentIsland.noiseFrequency;
+            noiseAmplitude = currentIsland.noiseAmplitude;
+            verticalNoiseAmplitude = currentIsland.verticalNoiseAmplitude;
+            // get island color, its the first child of the island top, which is the first child of the island
+            islandTopColor = currentIsland.transform.GetChild(0).GetChild(0).GetComponent<Renderer>().sharedMaterial.color;
+        }
     }
 
     /// <summary>
@@ -351,6 +377,8 @@ public class IslandPreviewWindow : EditorWindow
 
     #region Island Management
 
+    
+    
     /// <summary>
     /// Resets the current island reference and attempts to locate the island in the scene.
     /// </summary>
@@ -364,6 +392,7 @@ public class IslandPreviewWindow : EditorWindow
             Debug.LogWarning("Island reference reset - load template scene if needed");
         }
     }
+    
 
     /// <summary>
     /// Searches for a FloatingIslandGen instance in the scene.
@@ -483,6 +512,10 @@ public class IslandPreviewWindow : EditorWindow
             // Refresh materials and apply any custom colors.
             RefreshCustomTags();
             ApplyMaterialColors();
+            
+            // Mark the scene as dirty to save changes.
+            EditorUtility.SetDirty(currentIsland);
+            EditorSceneManager.MarkSceneDirty(currentIsland.gameObject.scene);
         }
     }
 
@@ -498,28 +531,7 @@ public class IslandPreviewWindow : EditorWindow
         // Begin a horizontal group for the island name input and create button.
         EditorGUILayout.BeginHorizontal();
 
-     
-        // Button to create a new island scene.
-        if (GUILayout.Button("Create new island", GUILayout.Width(150)))
-        {
-            GameSceneSelector.OnSceneSelected = OnSceneSelectedCallback;
-            GameSceneSelector.ShowWindow();
-            
-            /*
-            // Check if a scene with the same name already exists.
-            if (SceneExistsInFolder(baseSavePath, projectName))
-            {
-                EditorUtility.DisplayDialog("Error", "A scene with the same name already exists.", "OK");
-            }
-            else
-            {
-                // Load and instantiate the scene template.
-                SceneTemplateAsset template = AssetDatabase.LoadAssetAtPath<SceneTemplateAsset>(TemplatePath);
-                InstantiateSceneTemplate(template);
-                UpdateIslandParameters();
-            }
-            */
-        }
+  
 
         // Reset GUI.enabled.
         GUI.enabled = true;

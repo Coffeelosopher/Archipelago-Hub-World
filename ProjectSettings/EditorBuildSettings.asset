@@ -51,6 +51,12 @@ EditorBuildSettings:
     path: Assets/UserContent/inf4097/odinTest/Scenes/OutroScene.unity
     guid: 4620a4e879d504043be6659ad4fb4dbb
   - enabled: 1
+    path: Assets/UserContent/inf4097/toontest/Island/toontest_Island.unity
+    guid: 4ea2f7d190386a945be76c404664a21e
+  - enabled: 1
+    path: Assets/UserContent/inf4097/toontest/toontest.unity
+    guid: c03b84a23268e2a4ca4b98f400e35880
+  - enabled: 1
     path: Assets/UserContent/inf4102/78i6i/78i6i.unity
     guid: 1b9f97c1f0670864980850774ea031f5
   - enabled: 1
