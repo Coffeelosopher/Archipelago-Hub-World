@@ -330,12 +330,13 @@ public class IslandManager : MonoBehaviour
         GameObject sphereObj = new GameObject("PlayerSphere");
         sphereObj.transform.position = center;
 
-        Color ringColor = Color.magenta;
+        // SRGB color values for the rings, not a defined color
+        Color ringColor = new Color(0.13f, 0.57f, 0.11f, 0.27f);
 
         // Create three rings (circles) with a 45° rotation offset.
-        CreateRingWithFlock(sphereObj.transform, center, radius, segments, ringColor, Vector3.forward);
+        //CreateRingWithFlock(sphereObj.transform, center, radius, segments, ringColor, Vector3.forward);
         CreateRingWithFlock(sphereObj.transform, center, radius, segments, ringColor, Vector3.up);
-        CreateRingWithFlock(sphereObj.transform, center, radius, segments, ringColor, Vector3.right);
+        //CreateRingWithFlock(sphereObj.transform, center, radius, segments, ringColor, Vector3.right);
 
         GameObject sphereText = Instantiate(textPrefab, sphereObj.transform);
         TextMeshPro textMesh = sphereText.GetComponent<TextMeshPro>();
@@ -355,66 +356,53 @@ public class IslandManager : MonoBehaviour
     // Helper method to create a ring with gyroscope rotation and a flock of birds that moves along it.
    // In CreateRingWithFlock, set useWorldSpace to false for the LineRenderer,
 // and spawn birds in a cluster using Random.insideUnitSphere.
-    private void CreateRingWithFlock(Transform parent, Vector3 center, float radius, int segments, Color color,
-        Vector3 normal)
+   private void CreateRingWithFlock(Transform parent, Vector3 center, float radius, int segments, Color color, Vector3 normal)
+{
+    // Create a container for the ring.
+    GameObject ringContainer = new GameObject("RingContainer");
+    ringContainer.transform.parent = parent;
+    ringContainer.transform.position = center;
+
+    // Create the ring as a child of the container.
+    GameObject ringObj = new GameObject("Ring");
+    ringObj.transform.parent = ringContainer.transform;
+    LineRenderer lineRenderer = ringObj.AddComponent<LineRenderer>();
+    lineRenderer.positionCount = segments + 1;
+    lineRenderer.loop = true;
+    lineRenderer.widthMultiplier = 2f;
+    lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
+    lineRenderer.startColor = color;
+    lineRenderer.endColor = color;
+    lineRenderer.useWorldSpace = false;
+
+    Quaternion rotation = Quaternion.LookRotation(normal);
+    Vector3[] points = new Vector3[segments + 1];
+    for (int i = 0; i <= segments; i++)
     {
-        // Create a container for the ring.
-        GameObject ringContainer = new GameObject("RingContainer");
-        ringContainer.transform.parent = parent;
-        ringContainer.transform.position = center;
-
-        // Add the gyroscope component to rotate the ring.
-        GyroscopeRotation gyro = ringContainer.AddComponent<GyroscopeRotation>();
-        gyro.rotationSpeed = ringRotationSpeed;
-
-        // Create the ring as a child of the container.
-        // GameObject ringObj = new GameObject("Ring");
-        // ringObj.transform.parent = ringContainer.transform;
-        // LineRenderer lineRenderer = ringObj.AddComponent<LineRenderer>();
-        // lineRenderer.positionCount = segments + 1;
-        // lineRenderer.loop = true;
-        // lineRenderer.widthMultiplier = 2f;
-        // lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
-        // lineRenderer.startColor = color;
-        // lineRenderer.endColor = color;
-        // // Set the LineRenderer to use local space so it rotates with its parent.
-        // lineRenderer.useWorldSpace = false;
-
-        // Base rotation from the provided normal, then add a 45° offset.
-         Quaternion rotation = Quaternion.LookRotation(normal);
-         Quaternion ringRotation = Quaternion.Euler(0, 45f, 0) * rotation;
-        //
-        // Vector3[] points = new Vector3[segments + 1];
-        // for (int i = 0; i <= segments; i++)
-        // {
-        //     float angle = (float)i / segments * 2 * Mathf.PI;
-        //     Vector3 point = new Vector3(Mathf.Cos(angle) * radius, Mathf.Sin(angle) * radius, 0);
-        //     // Since we're in local space, apply the ring rotation directly.
-        //     points[i] = ringRotation * point;
-        // }
-
-        // lineRenderer.SetPositions(points);
-
-        // Create a flock container that will move along the ring.
-        GameObject flockContainer = new GameObject("FlockContainer");
-        flockContainer.transform.parent = ringContainer.transform;
-        FlockMover flockMover = flockContainer.AddComponent<FlockMover>();
-        flockMover.circleCenter = center;
-        flockMover.circleRadius = radius;
-        flockMover.speed = flockSpeed;
-        flockMover.circleRotation = ringRotation;
-
-        // Spawn birds in a cluster formation within a small sphere.
-        for (int i = 0; i < birdsPerFlock; i++)
-        {
-            Vector3 localPos = Random.insideUnitSphere * flockFormationRadius;
-            // Use local position for the bird relative to the flock container.
-            GameObject bird = Instantiate(birdPrefab, flockContainer.transform.position + localPos, Quaternion.identity,
-                flockContainer.transform);
-            // Optionally, you might want to randomize the bird's rotation.
-            bird.transform.rotation = Quaternion.Euler(0, Random.Range(0f, 360f), 0);
-        }
+        float angle = (float)i / segments * 2 * Mathf.PI;
+        Vector3 point = new Vector3(Mathf.Cos(angle) * radius, Mathf.Sin(angle) * radius, 0);
+        points[i] = rotation * point;
     }
+
+    lineRenderer.SetPositions(points);
+
+    // Create a flock container that will move along the ring.
+    GameObject flockContainer = new GameObject("FlockContainer");
+    flockContainer.transform.parent = ringContainer.transform;
+    FlockMover flockMover = flockContainer.AddComponent<FlockMover>();
+    flockMover.circleCenter = center;
+    flockMover.circleRadius = radius;
+    flockMover.speed = flockSpeed;
+
+    // Spawn birds in a cluster formation within a small sphere.
+    for (int i = 0; i < birdsPerFlock; i++)
+    {
+        Vector3 localPos = Random.insideUnitSphere * flockFormationRadius;
+        GameObject bird = Instantiate(birdPrefab, flockContainer.transform.position + localPos, Quaternion.identity, flockContainer.transform);
+        bird.transform.rotation = Quaternion.Euler(0, Random.Range(0f, 360f), 0);
+    }
+    ringObj.transform.localPosition = Vector3.zero;
+}
 
 
     void CreatePortalText(Transform parent, string username, string levelname)

@@ -425,8 +425,8 @@ MonoBehaviour:
   userIslandHelixRadius: 200
   userIslandHeightIncrement: 10
   userIslandAngleIncrement: 45
-  otherPlayerCircleSpacing: 1000
-  playerCircleRadius: 400
+  otherPlayerCircleSpacing: 1500
+  playerCircleRadius: 500
   playerIslandHeightVariation: 30
   circleAngleIncrement: 45
   birdPrefab: {fileID: 8877853889161088234, guid: 7690e61eeb03f6d43932f1ff593db98f, type: 3}
