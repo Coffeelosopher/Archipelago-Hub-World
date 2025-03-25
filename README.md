@@ -1,17 +1,13 @@
-# 🎮 HubWorld - Your Gateway to Infinite Adventures 🚀
+# 🎮 Archipelago - Your Gateway to Infinite Adventures 🚀
 
 
 ![TOP](https://img.shields.io/badge/HS_Worms-TOP_25-purple)
 ![License](https://img.shields.io/badge/License-MIT-blue)
-![Status](https://img.shields.io/badge/Status-alpha-darkred)
+![Status](https://img.shields.io/badge/Status-Beta-yellow)
 ![Latest Release](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/-/badges/release.svg?order_by=release_at&key_text=Latest+Release)
 
 ![Pipeline Status DEV](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/dev/pipeline.svg?key_text=Current+Dev+Pipeline&key_width=125)
-![Test Coverage DEV](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/dev/coverage.svg?job=coverage&key_text=Test+Coverage+Dev&key_width=115)
-
-
 ![Pipeline Status QUAL](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/main/pipeline.svg?key_text=Current+Qual+Pipeline&key_width=125)
-![Test Coverage QUAL](https://gitlab.rlp.net/top/25s/hub-world/game-hub-world/badges/dev/coverage.svg?job=coverage&key_text=Test+Coverage+Qual&key_width=115)
 
 
 ![Open Issues](https://img.shields.io/badge/dynamic/json?color=blue&label=Open%20Issues&query=open_issues_count&url=https%3A%2F%2Fgitlab.rlp.net%2Fapi%2Fv4%2Fprojects%2F46274%3Fprivate_token%3D37nDy_asRnRCyh9BxnuB)
@@ -19,9 +15,9 @@
 ![Merge Requests](https://img.shields.io/badge/dynamic/json?color=blue&label=Open%20Merge%20Requests&query=$.length&url=https%3A%2F%2Fgitlab.rlp.net%2Fapi%2Fv4%2Fprojects%2F46274%2Fmerge_requests%3Fstate%3Dopened%26private_token%3D37nDy_asRnRCyh9BxnuB)
 ![Branches Count](https://img.shields.io/badge/dynamic/json?color=blue&label=Branches&query=$.length&url=https%3A%2F%2Fgitlab.rlp.net%2Fapi%2Fv4%2Fprojects%2F46274%2Frepository%2Fbranches%3Fprivate_token%3D37nDy_asRnRCyh9BxnuB)
 
-🌟 **Discover, Build, Play, Share** - A community-driven platform where gaming dreams become reality! 🌟
+🌟 Welcome to Archipelago, where each island is a gateway to adventure! 🌟
 
-![Game Hub Banner](./readme_resources/hubworldb.png)
+![Game Hub Banner](./readme_resources/ArchipelagoLogoCloud2.svg)
 
 ## 📖 Table of Contents
 - [✨ Features](#-features)
@@ -38,22 +34,19 @@
 ### 🌍 Game Worlds Features
 
 #### 🏞️ Explore
-- Discover a variety of game worlds created by other players
-- Experience 2.5D, 3D, and VR environments
+- Visit Islands and explore their unique themes
+- Fly through the Game using your jetpack
+- Use a portal on a island to dive into the Islands magic game
 
 #### 🛠️ Build
-- Create your own game worlds using provided templates and prefabs
-- Utilize Unity tools to design and develop your game
-
-#### 🎮 Play
-- Engage with games created by the community
-- Test and enjoy different gameplay mechanics and styles
+- Create your own games and islands using the in-game **Archihelper**
+- Use prefabs from our selection or other games to build your own
 
 #### 📤 Share
-- Share your creations with the community
+- Share your creations with the community by uploading them with the Archihelper
 
 #### 🔍 Tools
-- Use the magnifying glass tool to see behind the game world
+- Use the magnifying glass tool to see behind the game world and understand how it works
 - Access technical information about objects and their functionalities
 - Learn how different elements work and interact within the game world
 
@@ -66,7 +59,6 @@
 ### 3D Modeling
 
 ![Blender](https://img.shields.io/badge/-Blender-F5792A?logo=blender&logoColor=white)
-![HY3D](https://img.shields.io/badge/-Hunyuan3D-FF00AA?&logoColor=white)
 
 
 ### Languages
@@ -80,10 +72,18 @@
 - JetBrains Rider
 - Blender
 
-### Cloning Repository
+### Method 1: Clone Script (enables Archihelper)
+
+- Download one of the 2 clone scripts from the folder "CloneScripts" in the repository
+- Run the script
+- Use the Archihelper to create and manage your worlds
+
+### Cloning Repository (without Archihelper)
+Download:
 ```bash
 git clone https://gitlab.rlp.net/top/25s/hub-world/game-hub-world.git
 ```
+Upload your changes by Committing and Pushing them to the repository.
 
 ### Running the Game
 
@@ -93,39 +93,11 @@ git clone https://gitlab.rlp.net/top/25s/hub-world/game-hub-world.git
 4. Click on "Play" to run the game
 
 
-## 🛠️ Useful Tools
-
-### Hunyuan3D in Blender
-
-- **Installation**: Download the "blender_addon.py" from the [Hunyuan3D repository](https://github.com/Tencent/Hunyuan3D-2).
-- **Setup**: Open Blender, go to "Edit" -> "Preferences" -> "Add-ons" -> "Install" -> Select the "blender_addon.py" file -> Activate the add-on.
-- **Usage**: Open the "Hunyuan3D" tab and enter the API key provided by the lab server. Then enter a Text prompt or use an image to generate a 3D Model.
-
-🌐 Access our self hosted Hunyuan3D
-
-
-**API URL**: 
-```markdown
-http://hubworld-gpu.stud.it.hs-worms.de:8080
-```
-**Website URL**: 
-```markdown
-http://hubworld-gpu.stud.it.hs-worms.de:80
-```
-
-Explore the HubWorld API and web interface to integrate and interact with our platform seamlessly.
-
-
-
 ## 🧩 Contributing
-We ❤️ contributions! Here's how to help:
-1. Fork the repository
-2. Create your feature branch (`git checkout -b games/AmazingNewGame`)
-3. Commit your changes (`git commit -m 'Add some AmazingNewGame'`)
-4. Push to the branch (`git push origin games/AmazingNewGame`)
-5. Open a Pull Request
+We ❤️ contributions!<img src="./readme_resources/ThumbsUp.png" width="400"  />
 
-Please read our [Contribution Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) first.
+Just Clone the repository, create a new branch, commit your changes, and open a Merge Request.
+
 
 ## 👥 The Dream Team
 
@@ -155,4 +127,4 @@ Your support and resources have been invaluable in bringing HubWorld to life. Th
 
 ---
 
-🕹️ **Ready to Level Up?** Join our community and let's build the ultimate Game Hub platform together! 🚀
+🕹️ **Ready to Level Up?** Join our community and let's build the ultimate Game Hub platform together! 🚀  

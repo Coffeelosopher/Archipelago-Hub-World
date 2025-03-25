@@ -8,7 +8,7 @@ targetDir="Archipelago"
 
 # Clone repository with blob filtering and no checkout so no files are downloaded
 echo "Cloning repository..."
-git clone --filter=blob:none --no-checkout "$repoUrl" "$targetDir" --branch dev-ArchiHelper #TODO: REMOVE FOR RELEASE
+git clone --filter=blob:none --no-checkout "$repoUrl" "$targetDir" --branch dev
 
 # Navigate to the cloned repository
 cd "$targetDir" || exit

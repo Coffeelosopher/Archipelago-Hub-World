@@ -5,7 +5,7 @@ $targetDir = "Archipelago"
 
 # Start Clone with filter blob:none and no checkout so no files get downloaded
 Write-Host "Cloning repository..."
-git clone --filter=blob:none --no-checkout $repoUrl $targetDir --branch dev-ArchiHelper #TODO: REMOVE FOR RELEASE
+git clone --filter=blob:none --no-checkout $repoUrl $targetDir --branch dev
 
 # Navigate to the cloned repository
 Set-Location -Path $targetDir
