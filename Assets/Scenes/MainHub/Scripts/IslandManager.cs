@@ -256,7 +256,7 @@ public class IslandManager : MonoBehaviour
             do
             {
                 Vector3 randomOffset = Random.insideUnitSphere * playerCircleRadius;
-                randomOffset.y += 300f;
+                randomOffset.y += 400f;
                 // Calculate additional Y offset based on how many 100-attempt blocks have been exceeded.
                 float extraYOffset = Mathf.Floor(attempts / 100f) * yIncrement;
                 // Add the extra Y offset to the random offset.
@@ -284,35 +284,8 @@ public class IslandManager : MonoBehaviour
         Outline outline = island.GetComponent<Outline>();  
         outline.enabled = true;
     }
-    
-    Vector3 CalculateIslandPosition()
-    {
-        Vector3 position;
-        float currentRadius = radius;
-        do
-        {
-            float angle = Random.Range(0f, Mathf.PI * 2);
-            float distance = Random.Range(0f, currentRadius);
-            position = new Vector3(
-                Mathf.Cos(angle) * distance,
-                Random.Range(minHeight, maxHeight),
-                Mathf.Sin(angle) * distance
-            );
-            currentRadius += !IsPositionValid(position) ? minDistanceBetweenIslands : 0;
-        } while (!IsPositionValid(position));
-        islandPositions.Add(position);
-        return position;
-    }
 
-    bool IsPositionValid(Vector3 position)
-    {
-        foreach (Vector3 existingPos in islandPositions)
-        {
-            if (Vector3.Distance(position, existingPos) < minDistanceBetweenIslands)
-                return false;
-        }
-        return true;
-    }
+
 
     bool IsPositionValidForPlayer(Vector3 position, List<Vector3> existingPositions)
     {
@@ -335,7 +308,7 @@ public class IslandManager : MonoBehaviour
         sphereObj.transform.position = center;
 
         // SRGB color values for the rings, not a defined color
-        Color ringColor = new Color(0.13f, 0.57f, 0.11f, 0.27f);
+        Color ringColor = new Color(0.13f, 0.57f, 0.11f, 0.39f);
 
         // Create three rings (circles) with a 45° rotation offset.
         //CreateRingWithFlock(sphereObj.transform, center, radius, segments, ringColor, Vector3.forward);
@@ -393,10 +366,12 @@ public class IslandManager : MonoBehaviour
     // Create a flock container that will move along the ring.
     GameObject flockContainer = new GameObject("FlockContainer");
     flockContainer.transform.parent = ringContainer.transform;
+    flockContainer.transform.position = center; // Ensures correct pivot
     FlockMover flockMover = flockContainer.AddComponent<FlockMover>();
     flockMover.circleCenter = center;
     flockMover.circleRadius = radius;
     flockMover.speed = flockSpeed;
+    flockMover.circleRotation = rotation; // Assign rotation to flockMover
 
     // Spawn birds in a cluster formation within a small sphere.
     for (int i = 0; i < birdsPerFlock; i++)
@@ -450,7 +425,7 @@ public class FlockMover : MonoBehaviour
     public Vector3 circleCenter;
     public float circleRadius;
     public float speed = 20f; // degrees per second
-    public float angle = 0f;  // current angle in radians
+    public float angle = 90f;  // current angle in radians
     public Quaternion circleRotation = Quaternion.identity;
     void Update()
     {
