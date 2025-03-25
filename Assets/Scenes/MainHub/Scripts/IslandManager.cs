@@ -252,16 +252,20 @@ public class IslandManager : MonoBehaviour
             Vector3 position;
             int attempts = 0;
             List<Vector3> existingPositions = playerIslandPositions[username];
+            float yIncrement = 10f; // Adjust this value as needed.
             do
             {
                 Vector3 randomOffset = Random.insideUnitSphere * playerCircleRadius;
-                position = center + randomOffset;
+                randomOffset.y += 300f;
+                // Calculate additional Y offset based on how many 100-attempt blocks have been exceeded.
+                float extraYOffset = Mathf.Floor(attempts / 100f) * yIncrement;
+                // Add the extra Y offset to the random offset.
+                position = center + new Vector3(randomOffset.x, randomOffset.y + extraYOffset, randomOffset.z);
                 attempts++;
-                if (attempts > 100)
-                    break;
             } while (!IsPositionValidForPlayer(position, existingPositions));
             existingPositions.Add(position);
             return position;
+
         }
     }
 
