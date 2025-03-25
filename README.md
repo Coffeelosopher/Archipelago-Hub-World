@@ -106,7 +106,7 @@ Just Clone the repository, create a new branch, commit your changes, and open a 
 | [@Eric Grabo](https://gitlab.rlp.net/inf4100) | Scrum Master      | Summons meetings with a single clap 👏 |
 | [@Tim Bormann](https://gitlab.rlp.net/inf4102) | Developer       | Makes servers cry with joy 🥷 |
 | [@Frederik Gür](https://gitlab.rlp.net/inf4097) | Developer      | Can fix a Unity bug by staring at it 👀✨ |
-| [@Jonas Horweld](https://gitlab.rlp.net/inf3762) | Developer       | Writes code, deploys, fixes bugs... all at once 🦸‍♂️💻 |
+| [@Jonas Horwedel](https://gitlab.rlp.net/inf3762) | Developer       | Writes code, deploys, fixes bugs... all at once 🦸‍♂️💻 |
 | [@Andreas Kippler](https://gitlab.rlp.net/inf4062) | Developer       | Turns cubes into masterpieces 🎨🛠️ |
 | [@Nico-Che Nicklis](https://gitlab.rlp.net/inf3223) | Developer      | Accidentally reinvented Git while fixing a merge conflict 💻 |
 
