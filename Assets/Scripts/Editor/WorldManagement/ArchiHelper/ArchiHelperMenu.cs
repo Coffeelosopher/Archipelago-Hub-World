@@ -338,27 +338,33 @@ public class ArchiHelperMenu : EditorWindow
 
         private void CreateMyWorldsPage(VisualElement page)
         {
-            
-            
             AddHubButton(page);
 
+            var buttonContainer = new VisualElement();
+            buttonContainer.AddToClassList("buttonContainer");
+            page.Add(buttonContainer);
 
             var localLabel = new Label("Local:");
             localLabel.AddToClassList("onOffTypeLabel");
-            page.Add(localLabel);
+            buttonContainer.Add(localLabel);
+
+            var scrollView = new ScrollView();
+            scrollView.AddToClassList("worldListScrollView");
+            page.Add(scrollView);
 
             var myWorldsList = new VisualElement();
             myWorldsList.AddToClassList("worldList");
-            page.Add(myWorldsList);
+            scrollView.Add(myWorldsList);
 
             FetchMyWorldsList(myWorldsList);
 
             var remoteLabel = new Label("Online Available:");
             remoteLabel.AddToClassList("onOffTypeLabel");
-            page.Add(remoteLabel);
+            buttonContainer.Add(remoteLabel);
 
             var onlineWorldsList = new VisualElement();
             onlineWorldsList.AddToClassList("worldList");
+            page.Add(onlineWorldsList);
 
             FetchMyWorldsListOnline(onlineWorldsList);
         }

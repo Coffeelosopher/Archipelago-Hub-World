@@ -43,7 +43,16 @@
 .unity-text-field__placeholder > .unity-base-text-field__input {
     color: #969696
 }
+.worldListScrollView {
+    max-height: 650px; /* Adjust the height as needed */
+    overflow-y: auto;
+}
 
+.buttonContainer {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px; /* Adjust spacing as needed */
+}
 
 
 .menu {
