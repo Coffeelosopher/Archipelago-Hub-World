@@ -24,6 +24,15 @@ EditorBuildSettings:
     path: Assets/CoreLevels/AlienWorld/Scenes/AlienWorld.unity
     guid: 1087aaeff440f7748a7bef1a7ec81c74
   - enabled: 1
+    path: Assets/CoreLevels/Dungeon/Scenes/Dungeon.unity
+    guid: cc10df96022b19841ac18003dab61704
+  - enabled: 1
+    path: Assets/CoreLevels/Dungeon/Scenes/SampleScene.unity
+    guid: ff3d8beea97683340a4c1aeab73c772d
+  - enabled: 1
+    path: Assets/CoreLevels/Snow Mountain/Scenes/SnowMountains.unity
+    guid: 80a7b5808b43ae245bc2c97ce3cfc017
+  - enabled: 1
     path: Assets/CoreLevels/ToonWorld/Scenes/ToonWorld.unity
     guid: 134571def16f29841904a1a0f660ce04
   - enabled: 1

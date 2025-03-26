@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 13966, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: SnowMountains
+  m_EditorClassIdentifier: 
+  templateScene: {fileID: 102900000, guid: 80a7b5808b43ae245bc2c97ce3cfc017, type: 3}
+  templateName: TestScene
+  description: 
+  preview: {fileID: 0}
+  dependencies:
+  - dependency: {fileID: 2800000, guid: 60fb7bbfb523b15458f4bdc074bbf196, type: 3}
+    instantiationMode: 0
+  - dependency: {fileID: 100000, guid: edc40406f07f9cf4990807aa8b0fc368, type: 3}
+    instantiationMode: 0
+  - dependency: {fileID: 4890085278179872738, guid: 0ad07a216d68c3340a566afbcf0abd71, type: 2}
+    instantiationMode: 0
+  - dependency: {fileID: 112000000, guid: d0ae69893feb0c143bc2f46a1a67bcd1, type: 2}
+    instantiationMode: 0
+  - dependency: {fileID: 8900000, guid: 9e6c5f0e069df4c47a3ffeb1ef4936bf, type: 3}
+    instantiationMode: 0
+  - dependency: {fileID: 2100000, guid: b7b81ebbe36017a489fa9efb826111de, type: 2}
+    instantiationMode: 0
+  - dependency: {fileID: 2100000, guid: 0060a88cd6252a146aeb6a9652d03869, type: 2}
+    instantiationMode: 0
+  - dependency: {fileID: 2100000, guid: 5edd51db1a681f947a99246f5c23c923, type: 2}
+    instantiationMode: 0
+  - dependency: {fileID: 2100000, guid: 04383912f50ad0149b433f05dda04534, type: 2}
+    instantiationMode: 0
+  - dependency: {fileID: 2100000, guid: 0b4d14158efca2b4aa691b18b8a58e67, type: 2}
+    instantiationMode: 0
+  - dependency: {fileID: 2800000, guid: 1505f88752c96b943896f32982a5c39a, type: 3}
+    instantiationMode: 0
+  - dependency: {fileID: 8900000, guid: 7e5548a0d79460846b890a349d126b34, type: 3}
+    instantiationMode: 0
+  templatePipeline: {fileID: 0}
+  badge: {fileID: 0}
+  addToDefaults: 0

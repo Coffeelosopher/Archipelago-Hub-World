@@ -7,7 +7,6 @@ using TMPro;
 public class Menu : MonoBehaviour
 {
     public GameObject Player;
-    public TimeStopper ts;
     public TMP_Text analyzeButtonText;
     
     [SerializeField] private GameObject menuCanvas;
@@ -56,19 +55,18 @@ public class Menu : MonoBehaviour
         if (!isAnalyzing)
         {
             RelocateMainPlayer();
-            Player.SetActive(true);
             DisableLevelCameras();
-            ts.PauseScene();
-            ts.toggleL = true;
+            Player.SetActive(true);
+            // get the child obejct of player "CameraManager" and set it to active
+            Player.transform.Find("CameraManager").gameObject.SetActive(true);
+            // get the child object of CameraManager "AstroCamThird" and set it to active
+            Player.transform.Find("CameraManager").Find("AstroCamThird").gameObject.SetActive(true);
             analyzeButtonText.text = "Stop Analyzing";
         }
         else
         {
             Player.SetActive(false);
             EnableLevelCamera();
-            ts.ResumeScene();
-            ts.ReactivateScripts(ts.deactivatedPlayerScripts);
-            ts.toggleL = false;
             analyzeButtonText.text = "Analyze";
         }
         isAnalyzing = !isAnalyzing;
@@ -96,8 +94,7 @@ public class Menu : MonoBehaviour
         
         SceneManager.LoadSceneAsync(Global.Manager.menuPath, LoadSceneMode.Additive);
 
-        ts.deactivatedScripts.Clear();
-        ts.stoppedRigidbodies.Clear();
+
         Time.timeScale = 1f;
     }
 

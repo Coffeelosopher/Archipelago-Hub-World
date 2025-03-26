@@ -778,10 +778,10 @@ PrefabInstance:
 
         [V] Switch Camera
 
-        [TAB]
-        Toggle Navigator
+        [TAB] Toggle Navigator
 
-        [T]  Time Stop
+        [T] 
+        Time Stop
 
         [C] Copy Path'
       objectReference: {fileID: 0}
@@ -1581,7 +1581,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Player: {fileID: 1968575199}
-  ts: {fileID: 0}
   analyzeButtonText: {fileID: 933145850}
   menuCanvas: {fileID: 1067239197}
 --- !u!1 &1082808439
@@ -2816,6 +2815,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3176844515850222641, guid: 839475feded0db14f8ea5e698a992093, type: 3}
+      propertyPath: m_text
+      value: '[F1] Pause Menu'
+      objectReference: {fileID: 0}
     - target: {fileID: 3453875700517725346, guid: 839475feded0db14f8ea5e698a992093, type: 3}
       propertyPath: m_Name
       value: Player

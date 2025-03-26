@@ -63,9 +63,9 @@ MonoBehaviour:
   noiseFrequency: 26
   noiseAmplitude: 26
   verticalNoiseAmplitude: 5
-  grassMaterial: {fileID: 2100000, guid: 75d623df80c2a8443b03a84bbb00ef65, type: 2}
-  rockMaterial: {fileID: 2100000, guid: 558e21d6f983d3240a5707ef70c92c05, type: 2}
-  islandTopPrefab: {fileID: 4806478388521383630, guid: cd216d07616873f4481631c765801523, type: 3}
+  grassMaterial: {fileID: 2100000, guid: 8141b5d2f55e1e6449b91e08d9da35cd, type: 2}
+  rockMaterial: {fileID: 2100000, guid: ddd2af171e151d0468556f9683cdf7c2, type: 2}
+  islandTopPrefab: {fileID: 4806478388521383630, guid: b813d700b954fe94cab4f30561928710, type: 3}
 --- !u!114 &8607180829227525960
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162,8 +162,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 75d623df80c2a8443b03a84bbb00ef65, type: 2}
-  - {fileID: 2100000, guid: 558e21d6f983d3240a5707ef70c92c05, type: 2}
+  - {fileID: 2100000, guid: 8141b5d2f55e1e6449b91e08d9da35cd, type: 2}
+  - {fileID: 2100000, guid: ddd2af171e151d0468556f9683cdf7c2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
