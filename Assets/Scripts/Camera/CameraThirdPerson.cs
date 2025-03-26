@@ -50,6 +50,8 @@ public class CameraThirdPerson : MonoBehaviour
     private Vector2 rotationVelocity;
     private Vector3 offset;
 
+    public bool isPaused = false;
+
     void Start()
     {
         if (player == null)
@@ -86,9 +88,22 @@ public class CameraThirdPerson : MonoBehaviour
     {
         InitializeRotation();
     }
+    
+    public void switchEnabled()
+    {
+        isPaused = !isPaused;
+    }
 
     void Update()
     {
+
+
+        if (isPaused)
+        {
+            return;
+        }
+
+
         if (!cameraManagerScript.isThirdPerson)
         {
             transform.position = player.position + new Vector3(0, height, 0.1f); // First-person positioning
@@ -121,6 +136,11 @@ public class CameraThirdPerson : MonoBehaviour
     {
         if (player == null || !cameraManagerScript.isThirdPerson) return;
 
+        if (isPaused)
+        {
+            return;
+        }
+        
         try
         {
             // Calculate camera rotation and position
