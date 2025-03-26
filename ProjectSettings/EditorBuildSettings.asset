@@ -45,6 +45,9 @@ EditorBuildSettings:
     path: Assets/UI/Menu/Scenes/Menu.unity
     guid: d8a8a3a90d0928740b495bf0cc04ce14
   - enabled: 1
+    path: Assets/UserContent/inf4088/t45zujhtgrew32/t45zujhtgrew32.unity
+    guid: 4dd7aad122c288a47bbff7a67d7ad118
+  - enabled: 1
     path: Assets/UserContent/inf4097/group/group.unity
     guid: 30ae0eeda7f98074484b01312e6a9ecc
   - enabled: 1
