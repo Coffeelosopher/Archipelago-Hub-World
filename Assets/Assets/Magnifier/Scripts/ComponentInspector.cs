@@ -195,7 +195,7 @@ public class ComponentInspector : MonoBehaviour
 
         CreateLabel(row.transform, label);
         CreateControl(row.transform, value, type, isWritable, onValueChanged);
-        row.SetActive(false);
+        //row.SetActive(false);
     }
 
     private void CreateLabel(Transform parent, string text)
@@ -227,7 +227,12 @@ public class ComponentInspector : MonoBehaviour
         {
             Toggle toggle = Instantiate(togglePrefab, parent);
             toggle.isOn = (bool)value;
-            toggle.onValueChanged.AddListener(b => onValueChanged(b));
+            toggle.onValueChanged.AddListener(b => 
+            {
+                onValueChanged(b);
+                toggle.isOn = b; // Ensure the toggle's state is updated
+            });
+
             LayoutElement toggleLayout = toggle.gameObject.AddComponent<LayoutElement>();
             toggleLayout.preferredWidth = 100;
         }
