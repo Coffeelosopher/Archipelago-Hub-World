@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 2598215207540307811}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 7.1, z: -5.12}
+  m_LocalPosition: {x: 0, y: 7.9500003, z: -5.12}
   m_LocalScale: {x: 0.51, y: 15.7, z: 8.43}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -157,6 +157,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 765b6de68ad2dc94e9b4f2afacde97d4, type: 3}
       propertyPath: m_TagString
       value: Portal
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 765b6de68ad2dc94e9b4f2afacde97d4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 8164078558771037576, guid: 765b6de68ad2dc94e9b4f2afacde97d4, type: 3}
       propertyPath: m_Layer

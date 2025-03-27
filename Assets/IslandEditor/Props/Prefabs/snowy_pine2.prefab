@@ -72,6 +72,18 @@ PrefabInstance:
       propertyPath: m_TagString
       value: SnowTree
       objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 9fbd4c51abec3fe4d8646a1361de80a5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.384
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 9fbd4c51abec3fe4d8646a1361de80a5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.079
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 9fbd4c51abec3fe4d8646a1361de80a5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.037
+      objectReference: {fileID: 0}
     - target: {fileID: 8164078558771037576, guid: 9fbd4c51abec3fe4d8646a1361de80a5, type: 3}
       propertyPath: m_Layer
       value: 3

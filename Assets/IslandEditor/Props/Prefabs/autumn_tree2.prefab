@@ -72,6 +72,18 @@ PrefabInstance:
       propertyPath: m_TagString
       value: AutumnTree
       objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 8bfd0776d2cab634987ca7469c257b16, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 8bfd0776d2cab634987ca7469c257b16, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 8bfd0776d2cab634987ca7469c257b16, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.24
+      objectReference: {fileID: 0}
     - target: {fileID: 8164078558771037576, guid: 8bfd0776d2cab634987ca7469c257b16, type: 3}
       propertyPath: m_Layer
       value: 3

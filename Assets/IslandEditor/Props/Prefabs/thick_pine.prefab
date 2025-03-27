@@ -72,6 +72,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: PineTree
       objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: c30178310388346408b04216e977df2d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.23
+      objectReference: {fileID: 0}
     - target: {fileID: 8164078558771037576, guid: c30178310388346408b04216e977df2d, type: 3}
       propertyPath: m_Layer
       value: 3

@@ -26,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 896759d08c2baa248afaed75d042d6fd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -2.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 896759d08c2baa248afaed75d042d6fd, type: 3}
       propertyPath: m_LocalPosition.z
@@ -71,6 +71,14 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 896759d08c2baa248afaed75d042d6fd, type: 3}
       propertyPath: m_TagString
       value: Mountain
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 896759d08c2baa248afaed75d042d6fd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -21.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 896759d08c2baa248afaed75d042d6fd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -11.2
       objectReference: {fileID: 0}
     - target: {fileID: 8164078558771037576, guid: 896759d08c2baa248afaed75d042d6fd, type: 3}
       propertyPath: m_Layer
