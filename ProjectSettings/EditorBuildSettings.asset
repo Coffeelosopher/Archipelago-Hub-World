@@ -45,6 +45,9 @@ EditorBuildSettings:
     path: Assets/UI/Menu/Scenes/Menu.unity
     guid: d8a8a3a90d0928740b495bf0cc04ce14
   - enabled: 1
+    path: Assets/UserContent/inf4097/test/Island/test_Island.unity
+    guid: fa2823a9035e06241b9cf704ff09c660
+  - enabled: 1
     path: Assets/UserContent/inf4097/test/test.unity
     guid: 652a6d30f675dfb439db3ea3686430c9
   m_configObjects:

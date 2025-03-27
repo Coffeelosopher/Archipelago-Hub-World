@@ -44,17 +44,22 @@ public class Menu : MonoBehaviour
     public void onResumeButton()
     {
         // get the player object
-        GameObject Player = GameObject.Find("Player");
-        
-        // get the camera manager object of the player, its a child of the player object
-        GameObject CameraManager = Player.transform.Find("CameraManager").gameObject;
-        
-        // get the third person camera object, its a child of the camera manager object
-        GameObject ThirdPersonCamera = CameraManager.transform.Find("AstroCamThird").gameObject;
-        
-        // get the camera third person script and call the switchEnabled method
-        ThirdPersonCamera.GetComponent<CameraThirdPerson>().switchEnabled();
-        
+        GameObject[] Players = GameObject.FindGameObjectsWithTag("Player");
+
+        foreach (var Player1 in Players)
+        {
+
+
+            // get the camera manager object of the player, its a child of the player object
+            GameObject CameraManager = Player1.transform.Find("CameraManager").gameObject;
+
+            // get the third person camera object, its a child of the camera manager object
+            GameObject ThirdPersonCamera = CameraManager.transform.Find("AstroCamThird").gameObject;
+
+            // get the camera third person script and call the switchEnabled method
+            ThirdPersonCamera.GetComponent<CameraThirdPerson>().switchEnabled();
+        }
+
         menuCanvas.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
