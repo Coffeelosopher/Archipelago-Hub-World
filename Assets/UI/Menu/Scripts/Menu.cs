@@ -13,6 +13,8 @@ public class Menu : MonoBehaviour
 
     private bool isAnalyzing = false;
     private GameObject levelMainCamera;
+    
+    List<GameObject> disabledCameras = new List<GameObject>();
 
     public void onHubButton()
     {
@@ -123,31 +125,31 @@ public class Menu : MonoBehaviour
         GameObject[] cameras = GameObject.FindGameObjectsWithTag("MainCamera");
         foreach (GameObject camera in cameras)
         {
-            if (!camera.transform.IsChildOf(Player.transform))
+            if (!camera.transform.IsChildOf(Player.transform) && camera.activeSelf)
             {
-                if (camera.activeSelf) levelMainCamera = camera;
                 camera.SetActive(false);
+                disabledCameras.Add(camera);
             }
         }
 
         GameObject cameraManager = GameObject.Find("CameraManager");
-        if (cameraManager != null)
+        if (cameraManager != null && cameraManager.activeSelf)
         {
             cameraManager.SetActive(false);
+            disabledCameras.Add(cameraManager); 
         }
     }
 
     private void EnableLevelCamera()
     {
-        if (levelMainCamera != null)
+        foreach (GameObject camera in disabledCameras)
         {
-            levelMainCamera.SetActive(true);
+            if (camera != null)
+            {
+                camera.SetActive(true);
+            }
         }
-
-        GameObject cameraManager = GameObject.Find("CameraManager");
-        if (cameraManager != null)
-        {
-            cameraManager.SetActive(true);
-        }
+        disabledCameras.Clear(); 
+        
     }
 }

@@ -6352,7 +6352,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2042838189226713271}
-  - component: {fileID: 1495045641414571656}
   - component: {fileID: 3134447017122264948}
   - component: {fileID: 1281924394935962998}
   - component: {fileID: 2913143181508195172}
@@ -6388,19 +6387,6 @@ Transform:
   - {fileID: 2566432137036769552}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1495045641414571656
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2071184534462068423}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3aa0e0652b7c3834ebdfb36bd8bbc29c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Player: {fileID: 2071184534462068423}
 --- !u!114 &3134447017122264948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8067,7 +8053,7 @@ GameObject:
   - component: {fileID: 2169481368416533879}
   m_Layer: 0
   m_Name: CameraManager
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

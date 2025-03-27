@@ -356,6 +356,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4495322531889034487, guid: 016279bfb720fd64b83827d78e7ac141, type: 3}
+      propertyPath: m_Name
+      value: CameraManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495322531889034487, guid: 016279bfb720fd64b83827d78e7ac141, type: 3}
+      propertyPath: m_TagString
+      value: MainCamera
+      objectReference: {fileID: 0}
     - target: {fileID: 5378081119209996417, guid: 016279bfb720fd64b83827d78e7ac141, type: 3}
       propertyPath: m_SizeDelta.x
       value: 840
@@ -363,13 +371,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2071184534462068423, guid: 016279bfb720fd64b83827d78e7ac141, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 692320420}
   m_SourcePrefab: {fileID: 100100000, guid: 016279bfb720fd64b83827d78e7ac141, type: 3}
 --- !u!1 &692320419 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2071184534462068423, guid: 016279bfb720fd64b83827d78e7ac141, type: 3}
   m_PrefabInstance: {fileID: 692320418}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &692320420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692320419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3aa0e0652b7c3834ebdfb36bd8bbc29c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Player: {fileID: 692320419}
 --- !u!1 &788823977
 GameObject:
   m_ObjectHideFlags: 0
