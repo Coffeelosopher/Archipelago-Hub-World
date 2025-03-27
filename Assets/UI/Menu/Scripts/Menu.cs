@@ -13,8 +13,6 @@ public class Menu : MonoBehaviour
 
     private bool isAnalyzing = false;
     private GameObject levelMainCamera;
-    
-    List<GameObject> disabledCameras = new List<GameObject>();
 
     public void onHubButton()
     {
@@ -46,22 +44,17 @@ public class Menu : MonoBehaviour
     public void onResumeButton()
     {
         // get the player object
-        GameObject[] Players = GameObject.FindGameObjectsWithTag("Player");
-
-        foreach (var Player1 in Players)
-        {
-
-
-            // get the camera manager object of the player, its a child of the player object
-            GameObject CameraManager = Player1.transform.Find("CameraManager").gameObject;
-
-            // get the third person camera object, its a child of the camera manager object
-            GameObject ThirdPersonCamera = CameraManager.transform.Find("AstroCamThird").gameObject;
-
-            // get the camera third person script and call the switchEnabled method
-            ThirdPersonCamera.GetComponent<CameraThirdPerson>().switchEnabled();
-        }
-
+        GameObject Player = GameObject.Find("Player");
+        
+        // get the camera manager object of the player, its a child of the player object
+        GameObject CameraManager = Player.transform.Find("CameraManager").gameObject;
+        
+        // get the third person camera object, its a child of the camera manager object
+        GameObject ThirdPersonCamera = CameraManager.transform.Find("AstroCamThird").gameObject;
+        
+        // get the camera third person script and call the switchEnabled method
+        ThirdPersonCamera.GetComponent<CameraThirdPerson>().switchEnabled();
+        
         menuCanvas.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -125,31 +118,31 @@ public class Menu : MonoBehaviour
         GameObject[] cameras = GameObject.FindGameObjectsWithTag("MainCamera");
         foreach (GameObject camera in cameras)
         {
-            if (!camera.transform.IsChildOf(Player.transform) && camera.activeSelf)
+            if (!camera.transform.IsChildOf(Player.transform))
             {
+                if (camera.activeSelf) levelMainCamera = camera;
                 camera.SetActive(false);
-                disabledCameras.Add(camera);
             }
         }
 
         GameObject cameraManager = GameObject.Find("CameraManager");
-        if (cameraManager != null && cameraManager.activeSelf)
+        if (cameraManager != null)
         {
             cameraManager.SetActive(false);
-            disabledCameras.Add(cameraManager); 
         }
     }
 
     private void EnableLevelCamera()
     {
-        foreach (GameObject camera in disabledCameras)
+        if (levelMainCamera != null)
         {
-            if (camera != null)
-            {
-                camera.SetActive(true);
-            }
+            levelMainCamera.SetActive(true);
         }
-        disabledCameras.Clear(); 
-        
+
+        GameObject cameraManager = GameObject.Find("CameraManager");
+        if (cameraManager != null)
+        {
+            cameraManager.SetActive(true);
+        }
     }
 }

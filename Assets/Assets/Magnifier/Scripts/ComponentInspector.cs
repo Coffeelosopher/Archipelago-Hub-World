@@ -198,7 +198,7 @@ public class ComponentInspector : MonoBehaviour
 
         CreateLabel(row.transform, label);
         CreateControl(row.transform, value, type, isWritable, onValueChanged);
-        //row.SetActive(false);
+        row.SetActive(false);
     }
 
     private void CreateLabel(Transform parent, string text)
@@ -232,45 +232,33 @@ public class ComponentInspector : MonoBehaviour
         {
             Toggle toggle = Instantiate(togglePrefab, parent);
             toggle.isOn = (bool)value;
-            toggle.onValueChanged.AddListener(b =>
-            {
-                onValueChanged(b);
-                toggle.isOn = b; // Ensure the toggle's state is updated
-            });
-
+            toggle.onValueChanged.AddListener(b => onValueChanged(b));
             LayoutElement toggleLayout = toggle.gameObject.AddComponent<LayoutElement>();
             toggleLayout.preferredWidth = 100;
         }
-
-        if (type == typeof(int))
+        else if (type == typeof(int))
         {
-            int currentValue = (int)value;
-            // Use a fixed minimum delta (or calculate as e.g., Mathf.Max(Mathf.Abs(currentValue)*0.1f, 1))
-            int delta = currentValue == 0 ? 1 : Mathf.Max(Mathf.Abs(currentValue) / 10, 1);
+            int altValue = (int)value < 1 && (int)value > -1 ? 1 : Math.Abs((int)value);
             Slider intSlider = Instantiate(sliderPrefab, parent);
             intSlider.wholeNumbers = true;
-            intSlider.minValue = currentValue - delta;
-            intSlider.maxValue = currentValue + delta;
-            intSlider.value = currentValue;
+            intSlider.minValue = altValue * -2;
+            intSlider.maxValue = altValue * 2;
+            intSlider.value = Convert.ToSingle(value);
             intSlider.onValueChanged.AddListener(v => onValueChanged((int)v));
             LayoutElement intLayout = intSlider.gameObject.AddComponent<LayoutElement>();
             intLayout.preferredWidth = 200;
         }
-        else if (type == typeof(float) || type == typeof(double))
+        else if (type == typeof(float))
         {
-            float currentValue = (float)value;
-            // For floats, use a relative delta or a default value if near zero.
-            Debug.Log("Current Value: " + currentValue);
-            float delta = Mathf.Abs(currentValue) < 1.0f ? 1.0f : Mathf.Max(Mathf.Abs(currentValue) * 0.1f, 0.1f);
+            float altValue = (float)value < 1 && (float)value > -1 ? 1.0f : Math.Abs((float)value);
             Slider floatSlider = Instantiate(sliderPrefab, parent);
-            floatSlider.minValue = currentValue - delta;
-            floatSlider.maxValue = currentValue + delta;
-            floatSlider.value = currentValue;
+            floatSlider.minValue = altValue * -2;
+            floatSlider.maxValue = altValue * 2;
+            floatSlider.value = (float)value;
             floatSlider.onValueChanged.AddListener(v => onValueChanged(v));
             LayoutElement floatLayout = floatSlider.gameObject.AddComponent<LayoutElement>();
             floatLayout.preferredWidth = 200;
         }
-
         else if (type == typeof(string))
         {
             TMP_InputField stringInput = Instantiate(inputFieldPrefab, parent);
