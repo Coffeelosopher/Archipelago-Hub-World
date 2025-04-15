@@ -38,12 +38,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/UserContent/Alice/WorldByAlice/WorldByAlice.unity
     guid: 3b12639a7c507464cb2a1a567971f8b6
-  - enabled: 1
-    path: Assets/UserContent/inf4097/test/Island/test_Island.unity
-    guid: fa2823a9035e06241b9cf704ff09c660
-  - enabled: 1
-    path: Assets/UserContent/inf4097/test/test.unity
-    guid: 652a6d30f675dfb439db3ea3686430c9
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 851d40ae688b6b24bad92badcacc0e64, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
