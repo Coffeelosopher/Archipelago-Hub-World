@@ -35,8 +35,9 @@ public class MagnifyingGlass : MonoBehaviour
     public GameObject pathPanel;
     public GameObject collapsiblePrefab;
     public GameObject player;
+    public GameObject cameraManager;
 
-    private Camera playerCamera;
+    public Camera playerCamera;
     private CameraFirstPerson firstPersonCam;
     private bool isInspecting;
     private GameObject lastInspectedObject;
@@ -50,12 +51,12 @@ public class MagnifyingGlass : MonoBehaviour
 
     void Start()
     {
-        playerCamera = Camera.main;
         inspectionPanel.SetActive(false);
         tooltipPanel.SetActive(false);
         firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
         components = new Dictionary<Component, GameObject>();
     }
+    
 
     void Update()
     {
@@ -70,6 +71,7 @@ public class MagnifyingGlass : MonoBehaviour
         {
             isNavigating = true;
             magnifierController.lockMagnifierON = true;
+            if(firstPersonCam == null) firstPersonCam = playerCamera.GetComponent<CameraFirstPerson>();
             firstPersonCam.lockCamera = true;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -81,6 +83,9 @@ public class MagnifyingGlass : MonoBehaviour
                 player.GetComponent<Rigidbody>().isKinematic = true;
                 firstPersonCam.GetComponent<CameraFirstPerson>().enabled = false;
             }
+            
+            // Disable the v switching from third person to first person and vice versa
+            cameraManager.GetComponent<CameraManager>().enabled = false;
             
             AddComponentUI();
             Debug.Log("Navigating");
@@ -100,6 +105,7 @@ public class MagnifyingGlass : MonoBehaviour
             }
             firstPersonCam.GetComponent<CameraFirstPerson>().enabled = true;
             player.GetComponent<Rigidbody>().isKinematic = false;
+            cameraManager.GetComponent<CameraManager>().enabled = true;
             
             Debug.Log("Not Navigating");
         }

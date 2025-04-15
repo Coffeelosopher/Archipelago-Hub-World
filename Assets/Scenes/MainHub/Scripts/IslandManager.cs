@@ -28,35 +28,33 @@ public class IslandManager : MonoBehaviour
 
     private static readonly string ConfigPath = Path.Combine(AppDataPath, "settings", "config.json");
 
-
     [Header("Active User Spiral Settings")]
-    // These parameters control the spiral (helix) for the active user's islands.
     public float userIslandHelixRadius = 100f;
     public float userIslandHeightIncrement = 0f;
     public float userIslandAngleIncrement = 45f; // in degrees
-    // Counter for the active user's islands (used in the spiral calculation).
     private int activeUserIslandCount = 0;
-    
     private float activeUserAdditionalYOffset = 300f;
 
-    [Header("Other Player Circle Settings")]
-    // For non-active players, their island circles are placed far from the spawn.
+    [Header("Other Player Sphere Settings")]
     public float otherPlayerCircleSpacing = 1000f;
-    // The radius of each player’s island circle (the area in which that player's islands will be placed).
     public float playerCircleRadius = 400f;
-    // Angle increment to arrange circles around the spawn.
+    public float playerIslandHeightVariation = 30f;
     public float circleAngleIncrement = 45f;
-    // Counter for non-active players.
     private int otherPlayerCount = 0;
 
-    // Maps each username to a circle center position.
     private Dictionary<string, Vector3> playerCircleCenters = new Dictionary<string, Vector3>();
-    // Tracks island positions per player to ensure islands don’t overlap within a given circle.
     private Dictionary<string, List<Vector3>> playerIslandPositions = new Dictionary<string, List<Vector3>>();
-
-    // Dictionary to keep track of island positions with a composite key.
     public Dictionary<string, Vector3> IslandNameDictionary = new Dictionary<string, Vector3>();
-    
+
+    [Header("Bird Flock & Ring Settings")]
+    // Bird flock settings
+    public GameObject birdPrefab;
+    public int birdsPerFlock = 5;
+    public float flockSpeed = 20f; // How fast the flock container moves along the ring.
+    public float flockFormationRadius = 20f; // Radius of the tight flock formation.
+    // Gyroscope rotation for the rings.
+    public Vector3 ringRotationSpeed = new Vector3(10f, 20f, 5f); // degrees per second
+
     void Start()
     {
         mainScene = SceneManager.GetActiveScene();
@@ -75,7 +73,6 @@ public class IslandManager : MonoBehaviour
             yield return LoadAndPositionIsland(sceneName);
         }
         Debug.Log("Finished generating islands.");
-
     }
 
     List<string> GetIslandSceneNames()
@@ -93,9 +90,8 @@ public class IslandManager : MonoBehaviour
         return names;
     }
 
-  IEnumerator LoadAndPositionIsland(string sceneName)
+    IEnumerator LoadAndPositionIsland(string sceneName)
     {
-        // Load the island scene additively.
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
         yield return asyncLoad;
         while (!asyncLoad.isDone)
@@ -109,7 +105,6 @@ public class IslandManager : MonoBehaviour
             yield break;
         }
 
-        // Extract username and levelname from the scene path.
         string scenePath = islandScene.path;
         string[] pathParts = scenePath.Split('/');
         int userContentIndex = Array.IndexOf(pathParts, "UserContent");
@@ -125,7 +120,6 @@ public class IslandManager : MonoBehaviour
         
         Debug.Log($"Scene {sceneName} is under UserContent directory.");
 
-        // Check for the presence of a "userIsland" tag.
         bool hasUserIsland = false;
         GameObject[] roots = islandScene.GetRootGameObjects();
         foreach (GameObject root in roots)
@@ -142,7 +136,6 @@ public class IslandManager : MonoBehaviour
             yield break;
         }
 
-        // Find the island parent object (tagged "userIsland").
         GameObject islandParent = null;
         foreach (GameObject root in roots)
         {
@@ -158,142 +151,95 @@ public class IslandManager : MonoBehaviour
             yield break;
         }
 
-        // Move island to the main scene and unload the additive scene.
         SceneManager.MoveGameObjectToScene(islandParent, mainScene);
-        
         AddOutlineToIsland(islandParent);
-        
         yield return SceneManager.UnloadSceneAsync(islandScene);
 
-        // Get the active user from the function.
         string activeUser = GetActiveUser();
 
-        // Set up the player's circle center if it doesn't already exist.
         if (!playerCircleCenters.ContainsKey(username))
         {
             Vector3 center;
             if (username == activeUser)
             {
-                // For the active user, the circle center is the spawn (optionally with a small offset).
                 center = islandPositions[0];
             }
             else
             {
-                // For non-active users, determine a circle center that does not overlap with existing ones.
-                float angle = otherPlayerCount * circleAngleIncrement * Mathf.Deg2Rad;
-                float spacing = otherPlayerCircleSpacing;
-                Vector3 candidateCenter;
-                bool collides;
-                do
-                {
-                    candidateCenter = new Vector3(
-                        Mathf.Cos(angle) * spacing,
-                        islandPositions[0].y,
-                        Mathf.Sin(angle) * spacing
-                    );
-                    collides = false;
-                    foreach (var existingCenter in playerCircleCenters.Values)
-                    {
-                        // Ensure a minimum separation (twice the circle radius).
-                        if (Vector3.Distance(candidateCenter, existingCenter) < playerCircleRadius * 2)
-                        {
-                            collides = true;
-                            break;
-                        }
-                    }
-
-                    if (collides)
-                    {
-                        spacing += playerCircleRadius; // Increase spacing if candidate collides.
-                    }
-                } while (collides);
-
-                center = candidateCenter;
+                // Calculate how many users can fit on one ring
+                int maxUsersInRing = Mathf.FloorToInt(360f / circleAngleIncrement);
+                // Determine which ring and which position within that ring the current user should take
+                int ringIndex = otherPlayerCount / maxUsersInRing;
+                int positionInRing = otherPlayerCount % maxUsersInRing;
+                // Calculate angle in radians based on the position in the ring
+                float angle = positionInRing * circleAngleIncrement * Mathf.Deg2Rad;
+                // Set the spacing (distance from the center) based on the ring index
+                float spacing = otherPlayerCircleSpacing * (ringIndex + 1);
+                center = new Vector3(
+                    Mathf.Cos(angle) * spacing,
+                    islandPositions[0].y,
+                    Mathf.Sin(angle) * spacing
+                );
                 otherPlayerCount++;
 
-                // Create a visual circle to show the area.
-                CreateCircleVisualization(center, playerCircleRadius, username);
+                // Create sphere visualization with rotating rings and a circular flock of birds.
+                CreateSphereVisualization(center, playerCircleRadius, username);
             }
 
             playerCircleCenters.Add(username, center);
             playerIslandPositions.Add(username, new List<Vector3>());
         }
         Vector3 playerCenter = playerCircleCenters[username];
-
-        // Calculate the island's position.
         Vector3 position = CalculatePlayerIslandPosition(username, playerCenter);
         islandParent.transform.position = position;
         islandParent.transform.rotation = Quaternion.identity;
 
-        // Save the island position using a composite key.
         string compositeKey = $"{username}_{levelname}";
         IslandNameDictionary.Add(compositeKey, position);
         Debug.Log(compositeKey + " added at " + position);
         
-        // Rename the island object.
         islandParent.name = $"{username}_{levelname}";
-
         CreatePortalText(islandParent.transform, username, levelname);
     }
 
     private void AddOutlineToIsland(GameObject island)
     {
-        // get outline of gameobject
         Outline outline = island.AddComponent<Outline>();
-        
-        // configure Island Outline 
         outline.OutlineMode = Outline.Mode.OutlineVisible;
         outline.OutlineColor = Color.white;
         outline.OutlineWidth = 8f;
-        
-        // deactivate Outline 
         outline.enabled = false;
     }
     
-    // Returns the active user's username.
     private string GetActiveUser()
     {
-        // Check if the config file exists
         if (!File.Exists(ConfigPath))
         {
             Debug.LogError($"Config file not found at: {ConfigPath}");
-            return null; // Return null if the config file does not exist
+            return null;
         }
 
         try
         {
-            // Read the config file
             string jsonContent = File.ReadAllText(ConfigPath);
-
-            // Deserialize the JSON into a ConfigData object
             ActiveUser user = JsonUtility.FromJson<ActiveUser>(jsonContent);
-
-            // Check if the deserialized data is valid
             if (user != null)
             {
-                // Return the current player name
                 return user.username;
             }
-
             Debug.LogError("Invalid JSON data or no current player found.");
         }
         catch (System.Exception ex)
         {
             Debug.LogError($"Failed to parse JSON file: {ex.Message}");
         }
-
-        // Return null if the current player could not be extracted
         return null;
     }
 
-    // Calculates the island position.
-    // For the active user, islands are arranged in a spiral (helix) above the spawn.
-    // For other users, islands are placed randomly within their circle.
-    Vector3 CalculatePlayerIslandPosition(string username, Vector3 circleCenter)
+    Vector3 CalculatePlayerIslandPosition(string username, Vector3 center)
     {
         if (username == GetActiveUser())
         {
-            // Calculate spiral offset.
             float angle = activeUserIslandCount * userIslandAngleIncrement * Mathf.Deg2Rad * 5;
             float xOffset = Mathf.Cos(angle) * userIslandHelixRadius;
             float zOffset = Mathf.Sin(angle) * userIslandHelixRadius;
@@ -306,82 +252,41 @@ public class IslandManager : MonoBehaviour
             Vector3 position;
             int attempts = 0;
             List<Vector3> existingPositions = playerIslandPositions[username];
+            float yIncrement = 10f; // Adjust this value as needed.
             do
             {
-                float angle = Random.Range(0f, Mathf.PI * 2f);
-                float distance = Random.Range(0f, playerCircleRadius);
-                // Optionally, add a small vertical variation.
-                float y = circleCenter.y + Random.Range(-5f, 5f);
-                position = new Vector3(
-                    circleCenter.x + Mathf.Cos(angle) * distance,
-                    y,
-                    circleCenter.z + Mathf.Sin(angle) * distance
-                );
+                Vector3 randomOffset = Random.insideUnitSphere * playerCircleRadius;
+                randomOffset.y += 400f;
+                // Calculate additional Y offset based on how many 100-attempt blocks have been exceeded.
+                float extraYOffset = Mathf.Floor(attempts / 100f) * yIncrement;
+                // Add the extra Y offset to the random offset.
+                position = center + new Vector3(randomOffset.x, randomOffset.y + extraYOffset, randomOffset.z);
                 attempts++;
-                if (attempts > 100)
-                    break;
             } while (!IsPositionValidForPlayer(position, existingPositions));
             existingPositions.Add(position);
             return position;
+
         }
     }
 
     public static async Task DeactivateOutlineOfIsland(string islandName)
     {
-      // avoid blocking  
-      await Task.Yield(); 
-      
-      // get island via name and disable outline script 
-      GameObject island = GameObject.Find(islandName);
-      Outline outline = island.GetComponent<Outline>();  
-      outline.enabled = false;
+        await Task.Yield(); 
+        GameObject island = GameObject.Find(islandName);
+        Outline outline = island.GetComponent<Outline>();  
+        outline.enabled = false;
     }
 
     public static async Task ActivateOutlineOfIsland(string islandName)
     {
-      // avoid blocking  
-      await Task.Yield(); 
-      
-      // get island via name and enable outline script
-      GameObject island = GameObject.Find(islandName);
-      Outline outline = island.GetComponent<Outline>();  
-      outline.enabled = true;
-    }
-    
-    Vector3 CalculateIslandPosition()
-    {
-        Vector3 position;
-        float currentRadius = radius;
-
-        do
-        {
-            float angle = Random.Range(0f, Mathf.PI * 2);
-            float distance = Random.Range(0f, currentRadius);
-            position = new Vector3(
-                Mathf.Cos(angle) * distance,
-                Random.Range(minHeight, maxHeight),
-                Mathf.Sin(angle) * distance
-            );
-            currentRadius += !IsPositionValid(position) ? minDistanceBetweenIslands : 0;
-        } while (!IsPositionValid(position));
-
-        islandPositions.Add(position);
-        return position;
-    }
-
-    bool IsPositionValid(Vector3 position)
-    {
-        foreach (Vector3 existingPos in islandPositions)
-        {
-            if (Vector3.Distance(position, existingPos) < minDistanceBetweenIslands)
-                return false;
-        }
-        return true;
+        await Task.Yield(); 
+        GameObject island = GameObject.Find(islandName);
+        Outline outline = island.GetComponent<Outline>();  
+        outline.enabled = true;
     }
 
 
 
-   // Ensure the new position is far enough from existing islands in the same player's circle.
     bool IsPositionValidForPlayer(Vector3 position, List<Vector3> existingPositions)
     {
         foreach (Vector3 pos in existingPositions)
@@ -394,33 +299,24 @@ public class IslandManager : MonoBehaviour
         return true;
     }
 
-    // Creates a circle visualization using a LineRenderer.
-    private void CreateCircleVisualization(Vector3 center, float radius, string username)
+    // Creates a sphere visualization using three rotating rings (gyroscope effect)
+    // and spawns a circular flock of birds along each ring.
+    private void CreateSphereVisualization(Vector3 center, float radius, string username)
     {
         int segments = 64;
-        GameObject circleObj = new GameObject("PlayerCircle");
-        circleObj.transform.position = center;
+        GameObject sphereObj = new GameObject("PlayerSphere");
+        sphereObj.transform.position = center;
 
-        LineRenderer lineRenderer = circleObj.AddComponent<LineRenderer>();
-        lineRenderer.positionCount = segments + 1;
-        lineRenderer.loop = true;
-        lineRenderer.widthMultiplier = 2f;
-        // Optionally set a material and color.
-        lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
-        lineRenderer.startColor = Color.cyan;
-        lineRenderer.endColor = Color.cyan;
+        // SRGB color values for the rings, not a defined color
+        Color ringColor = new Color(0.13f, 0.57f, 0.11f, 0.39f);
 
-        Vector3[] points = new Vector3[segments + 1];
-        for (int i = 0; i <= segments; i++)
-        {
-            float angle = (float)i / segments * 2 * Mathf.PI;
-            points[i] = center + new Vector3(Mathf.Cos(angle) * radius, 0, Mathf.Sin(angle) * radius);
-        }
-        lineRenderer.SetPositions(points);
-        
-        // Create a text label above the circle for the player name.
-        GameObject circleText = GameObject.Instantiate(textPrefab, circleObj.transform);
-        TextMeshPro textMesh = circleText.GetComponent<TextMeshPro>();
+        // Create three rings (circles) with a 45° rotation offset.
+        //CreateRingWithFlock(sphereObj.transform, center, radius, segments, ringColor, Vector3.forward);
+        CreateRingWithFlock(sphereObj.transform, center, radius, segments, ringColor, Vector3.up);
+        //CreateRingWithFlock(sphereObj.transform, center, radius, segments, ringColor, Vector3.right);
+
+        GameObject sphereText = Instantiate(textPrefab, sphereObj.transform);
+        TextMeshPro textMesh = sphereText.GetComponent<TextMeshPro>();
         if (textMesh != null)
         {
             textMesh.text = $"{username}";
@@ -429,19 +325,70 @@ public class IslandManager : MonoBehaviour
         {
             Debug.LogError("Text prefab missing TextMeshPro component!");
         }
-        // scale the circle text game object up
-        circleText.transform.localScale = new Vector3(10, 10, 10);
-        circleText.transform.position = center + Vector3.up * 50;
-        circleText.AddComponent<FacePlayer>();
+        sphereText.transform.localScale = new Vector3(10, 10, 10);
+        sphereText.transform.position = center + Vector3.up * 50;
+        sphereText.AddComponent<FacePlayer>();
     }
+
+    // Helper method to create a ring with gyroscope rotation and a flock of birds that moves along it.
+   // In CreateRingWithFlock, set useWorldSpace to false for the LineRenderer,
+// and spawn birds in a cluster using Random.insideUnitSphere.
+   private void CreateRingWithFlock(Transform parent, Vector3 center, float radius, int segments, Color color, Vector3 normal)
+{
+    // Create a container for the ring.
+    GameObject ringContainer = new GameObject("RingContainer");
+    ringContainer.transform.parent = parent;
+    ringContainer.transform.position = center;
+
+    // Create the ring as a child of the container.
+    GameObject ringObj = new GameObject("Ring");
+    ringObj.transform.parent = ringContainer.transform;
+    LineRenderer lineRenderer = ringObj.AddComponent<LineRenderer>();
+    lineRenderer.positionCount = segments + 1;
+    lineRenderer.loop = true;
+    lineRenderer.widthMultiplier = 2f;
+    lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
+    lineRenderer.startColor = color;
+    lineRenderer.endColor = color;
+    lineRenderer.useWorldSpace = false;
+
+    Quaternion rotation = Quaternion.LookRotation(normal);
+    Vector3[] points = new Vector3[segments + 1];
+    for (int i = 0; i <= segments; i++)
+    {
+        float angle = (float)i / segments * 2 * Mathf.PI;
+        Vector3 point = new Vector3(Mathf.Cos(angle) * radius, Mathf.Sin(angle) * radius, 0);
+        points[i] = rotation * point;
+    }
+
+    lineRenderer.SetPositions(points);
+
+    // Create a flock container that will move along the ring.
+    GameObject flockContainer = new GameObject("FlockContainer");
+    flockContainer.transform.parent = ringContainer.transform;
+    flockContainer.transform.position = center; // Ensures correct pivot
+    FlockMover flockMover = flockContainer.AddComponent<FlockMover>();
+    flockMover.circleCenter = center;
+    flockMover.circleRadius = radius;
+    flockMover.speed = flockSpeed;
+    flockMover.circleRotation = rotation; // Assign rotation to flockMover
+
+    // Spawn birds in a cluster formation within a small sphere.
+    for (int i = 0; i < birdsPerFlock; i++)
+    {
+        Vector3 localPos = Random.insideUnitSphere * flockFormationRadius;
+        GameObject bird = Instantiate(birdPrefab, flockContainer.transform.position + localPos, Quaternion.identity, flockContainer.transform);
+        bird.transform.rotation = Quaternion.Euler(0, Random.Range(0f, 360f), 0);
+    }
+    ringObj.transform.localPosition = Vector3.zero;
+}
+
 
     void CreatePortalText(Transform parent, string username, string levelname)
     {
         if (!textPrefab) return;
-
         GameObject textObj = Instantiate(textPrefab, parent.position + Vector3.up * 40, Quaternion.identity);
         textObj.name = $"{username}_{levelname}_Text";
-
         TextMeshPro textMesh = textObj.GetComponent<TextMeshPro>();
         if (textMesh != null)
         {
@@ -451,7 +398,6 @@ public class IslandManager : MonoBehaviour
         {
             Debug.LogError("Text prefab missing TextMeshPro component!");
         }
-        
         textObj.AddComponent<FacePlayer>();
     }
 }
@@ -461,4 +407,31 @@ public class ActiveUser
 {
     public string username;
     public string selectedPage;
+}
+
+// Rotates its GameObject continuously based on the provided speed.
+public class GyroscopeRotation : MonoBehaviour
+{
+    public Vector3 rotationSpeed = Vector3.zero;
+    void Update()
+    {
+        transform.Rotate(rotationSpeed * Time.deltaTime, Space.Self);
+    }
+}
+
+// Moves the flock container along a circular path (the ring).
+public class FlockMover : MonoBehaviour
+{
+    public Vector3 circleCenter;
+    public float circleRadius;
+    public float speed = 20f; // degrees per second
+    public float angle = 90f;  // current angle in radians
+    public Quaternion circleRotation = Quaternion.identity;
+    void Update()
+    {
+        angle += speed * Mathf.Deg2Rad * Time.deltaTime;
+        Vector3 offset = new Vector3(Mathf.Cos(angle) * circleRadius, Mathf.Sin(angle) * circleRadius, 0);
+        offset = circleRotation * offset;
+        transform.position = circleCenter + offset;
+    }
 }

@@ -71,7 +71,11 @@ public class ArchiHelperMenu : EditorWindow
             gPageContainer = new VisualElement();
             gPageContainer.AddToClassList("pageContainer");
 
-            CreateMenu(root);
+            // Check if the user is logged in
+            if (!string.IsNullOrEmpty(AppDataManager.ConfigReader("username")))
+            {
+                CreateMenu(root);
+            }
 
             root.Add(gPageContainer);
 
@@ -194,7 +198,8 @@ public class ArchiHelperMenu : EditorWindow
             {
                 menubar2.style.display = DisplayStyle.None;
             }
-            
+
+
 
             menu.Add(menubar1);
             menu.Add(menubar2);
@@ -211,6 +216,7 @@ public class ArchiHelperMenu : EditorWindow
             createWorldButton.clicked += () => MenuButtonHandler(2, createWorldButton);
             menubar1.Add(createWorldButton);
 
+
             var downloadWorldsButton = new Button();
             downloadWorldsButton.text = "Download";
             downloadWorldsButton.AddToClassList("menuButton");
@@ -222,8 +228,7 @@ public class ArchiHelperMenu : EditorWindow
             publishWorldsButton.AddToClassList("menuButton");
             publishWorldsButton.clicked += () => MenuButtonHandler(4, publishWorldsButton);
             menubar2.Add(publishWorldsButton);
-            
-            
+
         }
 
         private void MenuButtonHandler(int menuID, Button sender)
@@ -333,27 +338,33 @@ public class ArchiHelperMenu : EditorWindow
 
         private void CreateMyWorldsPage(VisualElement page)
         {
-            
-            
             AddHubButton(page);
 
+            var buttonContainer = new VisualElement();
+            buttonContainer.AddToClassList("buttonContainer");
+            page.Add(buttonContainer);
 
             var localLabel = new Label("Local:");
             localLabel.AddToClassList("onOffTypeLabel");
-            page.Add(localLabel);
+            buttonContainer.Add(localLabel);
+
+            var scrollView = new ScrollView();
+            scrollView.AddToClassList("worldListScrollView");
+            page.Add(scrollView);
 
             var myWorldsList = new VisualElement();
             myWorldsList.AddToClassList("worldList");
-            page.Add(myWorldsList);
+            scrollView.Add(myWorldsList);
 
             FetchMyWorldsList(myWorldsList);
 
             var remoteLabel = new Label("Online Available:");
             remoteLabel.AddToClassList("onOffTypeLabel");
-            page.Add(remoteLabel);
+            buttonContainer.Add(remoteLabel);
 
             var onlineWorldsList = new VisualElement();
             onlineWorldsList.AddToClassList("worldList");
+            page.Add(onlineWorldsList);
 
             FetchMyWorldsListOnline(onlineWorldsList);
         }

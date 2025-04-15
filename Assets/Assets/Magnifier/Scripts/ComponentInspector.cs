@@ -11,21 +11,18 @@ using UnityEngine.EventSystems;
 
 public class ComponentInspector : MonoBehaviour
 {
-    [Header("UI References")]
-    public GameObject inspectionPanel;
+    [Header("UI References")] public GameObject inspectionPanel;
     public RectTransform componentContentPanel;
-    [System.NonSerialized]public GameObject collapsible;
+    [System.NonSerialized] public GameObject collapsible;
     public GameObject tooltipPanel;
 
-    [Header("UI Settings")]
-    public FontStyles defaultFontStyle = FontStyles.Normal;
+    [Header("UI Settings")] public FontStyles defaultFontStyle = FontStyles.Normal;
 
-    [Header("UI Prefabs")]
-    public TMP_InputField inputFieldPrefab;   // For text input
-    public TMP_Dropdown dropdownPrefab;         // For enum types
-    public TMP_Text readOnlyTextPrefab;         // For read-only labels and headers
-    public Toggle togglePrefab;                 // For bool values
-    public Slider sliderPrefab;                 // For numeric values and vectors
+    [Header("UI Prefabs")] public TMP_InputField inputFieldPrefab; // For text input
+    public TMP_Dropdown dropdownPrefab; // For enum types
+    public TMP_Text readOnlyTextPrefab; // For read-only labels and headers
+    public Toggle togglePrefab; // For bool values
+    public Slider sliderPrefab; // For numeric values and vectors
 
     private static Dictionary<Type, FieldInfo[]> fieldCache = new Dictionary<Type, FieldInfo[]>();
     private static Dictionary<Type, PropertyInfo[]> propertyCache = new Dictionary<Type, PropertyInfo[]>();
@@ -85,6 +82,7 @@ public class ComponentInspector : MonoBehaviour
             CreatePropertyUI(component, property);
         }
     }
+
     private FieldInfo[] GetCachedFields(Type type)
     {
         if (!fieldCache.ContainsKey(type))
@@ -93,6 +91,7 @@ public class ComponentInspector : MonoBehaviour
                 .Where(f => f.IsPublic || f.GetCustomAttributes(typeof(SerializeField), false).Length > 0)
                 .ToArray();
         }
+
         return fieldCache[type];
     }
 
@@ -100,10 +99,12 @@ public class ComponentInspector : MonoBehaviour
     {
         if (!propertyCache.ContainsKey(type))
         {
-            propertyCache[type] = type.GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+            propertyCache[type] = type
+                .GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
                 .Where(p => p.CanRead)
                 .ToArray();
         }
+
         return propertyCache[type];
     }
 
@@ -120,7 +121,8 @@ public class ComponentInspector : MonoBehaviour
                               || field.FieldType == typeof(float)
                               || field.FieldType == typeof(Vector2)
                               || field.FieldType == typeof(Vector3);
-            CreateUIElement(field.Name, value, field.FieldType, isWritable, newValue => field.SetValue(component, newValue));
+            CreateUIElement(field.Name, value, field.FieldType, isWritable,
+                newValue => field.SetValue(component, newValue));
         }
         catch (Exception e)
         {
@@ -135,7 +137,7 @@ public class ComponentInspector : MonoBehaviour
             if (!property.CanRead)
                 return;
             object value = property.GetValue(component, null);
-            
+
             Action<object> setterAction;
             // Special-case for Transform.localScale
             if (component is Transform && property.Name == "localScale")
@@ -154,6 +156,7 @@ public class ComponentInspector : MonoBehaviour
                     setterAction = newValue => { Debug.LogWarning("Property " + property.Name + " is not writable"); };
                 }
             }
+
             // Force slider for int/float even if property is not writable.
             bool isWritable = property.CanWrite ||
                               property.PropertyType == typeof(int) ||
@@ -180,7 +183,7 @@ public class ComponentInspector : MonoBehaviour
         GameObject row = new GameObject("Row");
         row.AddComponent<CanvasRenderer>();
         row.transform.SetParent(collapsible.transform, false);
-        
+
 
         HorizontalLayoutGroup hlg = row.AddComponent<HorizontalLayoutGroup>();
         hlg.spacing = 10;
@@ -214,9 +217,11 @@ public class ComponentInspector : MonoBehaviour
         layout.flexibleWidth = 0;
     }
 
-    private void CreateControl(Transform parent, object value, Type type, bool isWritable, Action<object> onValueChanged)
+    private void CreateControl(Transform parent, object value, Type type, bool isWritable,
+        Action<object> onValueChanged)
     {
-        if (!isWritable && (type != typeof(int) && type != typeof(float) && type != typeof(Vector2) && type != typeof(Vector3)))
+        if (!isWritable && (type != typeof(int) && type != typeof(float) && type != typeof(Vector2) &&
+                            type != typeof(Vector3)))
         {
             TMP_Text roText = Instantiate(readOnlyTextPrefab, parent);
             roText.text = value?.ToString() ?? "null";
@@ -281,15 +286,35 @@ public class ComponentInspector : MonoBehaviour
         else if (type == typeof(Vector3))
         {
             Vector3 vec = (Vector3)value;
-            CreateVectorSlider(parent, "X", vec.x, v => { vec.x = v; onValueChanged(vec); });
-            CreateVectorSlider(parent, "Y", vec.y, v => { vec.y = v; onValueChanged(vec); });
-            CreateVectorSlider(parent, "Z", vec.z, v => { vec.z = v; onValueChanged(vec); });
+            CreateVectorSlider(parent, "X", vec.x, v =>
+            {
+                vec.x = v;
+                onValueChanged(vec);
+            });
+            CreateVectorSlider(parent, "Y", vec.y, v =>
+            {
+                vec.y = v;
+                onValueChanged(vec);
+            });
+            CreateVectorSlider(parent, "Z", vec.z, v =>
+            {
+                vec.z = v;
+                onValueChanged(vec);
+            });
         }
         else if (type == typeof(Vector2))
         {
             Vector2 vec = (Vector2)value;
-            CreateVectorSlider(parent, "X", vec.x, v => { vec.x = v; onValueChanged(vec); });
-            CreateVectorSlider(parent, "Y", vec.y, v => { vec.y = v; onValueChanged(vec); });
+            CreateVectorSlider(parent, "X", vec.x, v =>
+            {
+                vec.x = v;
+                onValueChanged(vec);
+            });
+            CreateVectorSlider(parent, "Y", vec.y, v =>
+            {
+                vec.y = v;
+                onValueChanged(vec);
+            });
         }
         else
         {
@@ -340,28 +365,31 @@ public class ComponentInspector : MonoBehaviour
         labelLayout.minWidth = 30;
 
         Slider slider = Instantiate(sliderPrefab, row.transform);
-        float altValue = value < 1 && value > -1 ? 1.0f : Math.Abs(value);
-        slider.minValue = altValue * -2;
-        slider.maxValue = altValue * 2;
+        // Calculate delta based on the current value.
+        float delta = Mathf.Abs(value) < 1.0f ? 1.0f : Mathf.Max(Mathf.Abs(value) * 0.1f, 0.1f);
+        slider.minValue = value - delta;
+        slider.maxValue = value + delta;
         slider.value = value;
         slider.onValueChanged.AddListener(new UnityEngine.Events.UnityAction<float>(onValueChanged));
-        // Find and configure value display
+
+        // Update a value display if one is present in the slider's children.
         TMP_Text valueDisplay = slider.GetComponentsInChildren<TMP_Text>(true)
             .FirstOrDefault(tmp => tmp.name == "Value Display");
-
         if (valueDisplay != null)
         {
             valueDisplay.text = slider.value.ToString("F2");
-            slider.onValueChanged.AddListener(v => 
+            slider.onValueChanged.AddListener(v =>
             {
                 onValueChanged(v);
                 valueDisplay.text = v.ToString("F2");
             });
         }
-        else // Fallback if text component missing
+        else
         {
+            // Fallback if no value display is found.
             slider.onValueChanged.AddListener(new UnityEngine.Events.UnityAction<float>(onValueChanged));
         }
+
         LayoutElement sliderLayout = slider.gameObject.AddComponent<LayoutElement>();
         sliderLayout.preferredWidth = 150;
     }

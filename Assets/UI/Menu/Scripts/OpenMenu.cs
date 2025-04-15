@@ -1,5 +1,6 @@
 using System;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,12 +13,15 @@ public class MenuManager : MonoBehaviour
     public GameObject restartLevelButton;
     public GameObject analyzeButton;
     private GameObject PauseMenuToolTip;
+    
+    private GameObject Player;
+    private GameObject CameraManager;
+    private GameObject ThirdPersonCamera;
+    private CameraThirdPerson CameraThirdPerson;
 
     private String activeSceneName;
     
-    // Variables for shift key press detection to open menu
-    private float lastShiftPressTime = 0f;
-    private const float shiftPressTimeThreshold = 0.01f;
+    
 
     private void Awake()
     {
@@ -36,6 +40,11 @@ public class MenuManager : MonoBehaviour
         PauseMenuToolTip = GameObject.Find("Pause Menu");
     }
 
+    private void OnEnable()
+    {
+        PauseMenuToolTip = GameObject.Find("Pause Menu");
+    }
+
     /// <summary>
     /// Unity's Update method called once per frame.
     /// Listens for the ESC key and toggles the menu if the ESC key is pressed
@@ -43,16 +52,21 @@ public class MenuManager : MonoBehaviour
     /// </summary>
     private void Update()
     {
-        // Listen for ESC key in any scene
-        if (Input.GetKey(KeyCode.LeftShift))
+        // Listen for F1 key in any scene
+        if (Input.GetKeyDown(KeyCode.F1))
         {
-            lastShiftPressTime = Time.time;
-        }
-
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            float timeSinceLastPress = Time.time - lastShiftPressTime;
-            if (!(timeSinceLastPress <= shiftPressTimeThreshold)) return;
+            // Get the active player object
+            Player = GameObject.Find("Player");
+            
+            // Get the active camera manager object, child of player
+            CameraManager = Player.transform.Find("CameraManager").gameObject;
+            
+            // Get the third person camera object, child of camera manager
+            ThirdPersonCamera = CameraManager.transform.Find("AstroCamThird").gameObject;
+            
+            // Lock the camera
+            Debug.Log("Locking camera");
+            ThirdPersonCamera.GetComponent<CameraThirdPerson>().switchEnabled();
             
             if (!menuCanvas.activeSelf)
             {
@@ -61,7 +75,16 @@ public class MenuManager : MonoBehaviour
                 // Change displayed buttons and text according to current scene
                 rearrangeButtons();
             }
-            PauseMenuToolTip.SetActive(false);
+
+            if (PauseMenuToolTip == null)
+            {
+                PauseMenuToolTip = GameObject.Find("Pause Menu");
+            }
+
+            if (PauseMenuToolTip != null)
+            {
+              PauseMenuToolTip.SetActive(false);
+            }
             ToggleMenu();
         }
     }
@@ -76,6 +99,7 @@ public class MenuManager : MonoBehaviour
         Cursor.lockState = menuCanvas.activeSelf ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = menuCanvas.activeSelf;
         Time.timeScale = menuCanvas.activeSelf ? 0f : 1f;
+        
     }
 
     /// <summary>

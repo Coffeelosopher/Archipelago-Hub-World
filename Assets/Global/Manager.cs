@@ -7,5 +7,8 @@ namespace Global
     {
         public static string mainHubPath = "Assets/Scenes/MainHub/Scenes/MainHub.unity";
         public static string mainHubName = "MainHub";
+        
+        public static string menuPath = "Assets/UI/Menu/Scenes/Menu.unity";
+        public static string menuName = "Menu";
     }
 }

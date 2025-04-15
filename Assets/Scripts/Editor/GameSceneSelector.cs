@@ -13,32 +13,13 @@ public class GameSceneSelector : EditorWindow
     // Callback that will be set by IslandPreviewWindow.
     public static Action<string> OnSceneSelected;
 
-    [MenuItem("Tools/Scene Selector")]
+
     public static void ShowWindow()
     {
         GetWindow<GameSceneSelector>("Scene Selector");
     }
 
-    private void OnEnable()
-    {
-        RefreshSceneList();
-    }
-
-    private void RefreshSceneList()
-    {
-        scenePaths.Clear();
-
-        // Search for all scene assets in the UserContent folder.
-        string[] guids = AssetDatabase.FindAssets("t:Scene", new[] { "Assets/UserContent" });
-        foreach (string guid in guids)
-        {
-            string path = AssetDatabase.GUIDToAssetPath(guid);
-            if (IsValidPath(path))
-            {
-                scenePaths.Add(path);
-            }
-        }
-    }
+ 
 
     /// <summary>
     /// Returns true if the scene is not already inside an Island folder.
@@ -49,42 +30,7 @@ public class GameSceneSelector : EditorWindow
         return !path.Contains("/Island/");
     }
 
-    private void OnGUI()
-    {
-        GUILayout.Label("Available Scenes", EditorStyles.boldLabel);
-
-        if (GUILayout.Button("Refresh", GUILayout.Width(100)))
-        {
-            RefreshSceneList();
-        }
-
-        scrollPos = EditorGUILayout.BeginScrollView(scrollPos);
-        foreach (string path in scenePaths)
-        {
-            string buttonText = GetDisplayName(path);
-
-            // Check if an Island folder exists next to this scene.
-            string sceneDirectory = Path.GetDirectoryName(path);
-            string islandFile = Path.Combine(sceneDirectory, "Island", Path.GetFileNameWithoutExtension(path)+"_Island.unity");
-            Debug.LogError(islandFile);
-            if (File.Exists(islandFile))
-            {
-                buttonText += " [Island exists]";
-            }
-
-            if (GUILayout.Button(buttonText, GUILayout.Height(20)))
-            {
-                if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
-                {
-                    // Invoke the callback instead of directly opening the scene.
-                    Debug.LogWarning("PATH PATH PATH: " + path);
-                    OnSceneSelected?.Invoke(path);
-                    Close();
-                }
-            }
-        }
-        EditorGUILayout.EndScrollView();
-    }
+    
 
     private string GetDisplayName(string path)
     {

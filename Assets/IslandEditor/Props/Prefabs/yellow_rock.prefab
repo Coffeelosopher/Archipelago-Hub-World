@@ -60,6 +60,14 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Rock
       objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 5c5b5981578e40d4c808deb521bc984d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 5c5b5981578e40d4c808deb521bc984d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.99
+      objectReference: {fileID: 0}
     - target: {fileID: 8164078558771037576, guid: 5c5b5981578e40d4c808deb521bc984d, type: 3}
       propertyPath: m_Layer
       value: 3

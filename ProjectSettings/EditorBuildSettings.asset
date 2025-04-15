@@ -9,23 +9,23 @@ EditorBuildSettings:
     path: Assets/Scenes/MainHub/Scenes/MainHub.unity
     guid: 5425228901f04644099c6669e32be5ef
   - enabled: 1
-    path: Assets/Scenes/float/float.unity
-    guid: d2869b7292b2529418b9da7ebbc54e2e
+    path: Assets/CoreLevels/AlienWorld/Scenes/AlienWorld.unity
+    guid: 1087aaeff440f7748a7bef1a7ec81c74
   - enabled: 1
-    path: Assets/Scenes/Hub/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/CoreLevels/Dungeon/Scenes/Dungeon.unity
+    guid: cc10df96022b19841ac18003dab61704
   - enabled: 1
-    path: Assets/Scenes/test/test.unity
-    guid: 4bdf61a867084954e95e597c5e38bc0a
+    path: Assets/CoreLevels/Dungeon/Scenes/SampleScene.unity
+    guid: ff3d8beea97683340a4c1aeab73c772d
   - enabled: 1
-    path: Assets/Scenes/TimTest/TimTest.unity
-    guid: 338c3d9b3b00b2b469b74365ad6c0c37
+    path: Assets/CoreLevels/Snow Mountain/Scenes/SnowMountains.unity
+    guid: 80a7b5808b43ae245bc2c97ce3cfc017
   - enabled: 1
-    path: Assets/CoreLevels/FloatingIsland/Scenes/FloatingICore.unity
-    guid: 504ba9832b277a54fb249dc4b4801040
+    path: Assets/CoreLevels/SpaceStation/Scenes/SpaceStation.unity
+    guid: 7b533dfe561bc47c8975c955fe4ef3d3
   - enabled: 1
-    path: Assets/CoreLevels/testScene/Scenes/testSceneCore.unity
-    guid: 7e7f0f481f5b08742a6af0d93e60ed30
+    path: Assets/CoreLevels/ToonWorld/Scenes/ToonWorld.unity
+    guid: 134571def16f29841904a1a0f660ce04
   - enabled: 1
     path: Assets/UI/IslandSelector/Scenes/IslandSelector.unity
     guid: 18b6dbf7333aed54594ab6a8d898ccbc
@@ -33,50 +33,11 @@ EditorBuildSettings:
     path: Assets/UI/Menu/Scenes/Menu.unity
     guid: d8a8a3a90d0928740b495bf0cc04ce14
   - enabled: 1
-    path: Assets/UserContent/inf4097/group/group.unity
-    guid: 30ae0eeda7f98074484b01312e6a9ecc
+    path: Assets/UserContent/Alice/WorldByAlice/Island/WorldByAlice_Island.unity
+    guid: cec0844f4da516148a6d82b84f8b881f
   - enabled: 1
-    path: Assets/UserContent/inf4097/group/Island/group_Island.unity
-    guid: f04b4604bec2bd94aaeb3f0d32110e25
-  - enabled: 1
-    path: Assets/UserContent/inf4097/odinTest/Island/odinTest_Island.unity
-    guid: 0dcdb397e6672b143bc5d3c2d63ff9d0
-  - enabled: 1
-    path: Assets/UserContent/inf4097/odinTest/Scenes/IntroScene.unity
-    guid: da2c7bff39e3dbe469d71ff24745e56a
-  - enabled: 1
-    path: Assets/UserContent/inf4097/odinTest/Scenes/OdinScene.unity
-    guid: 3f81b5a86ad003443acb7d83f9ce8da0
-  - enabled: 1
-    path: Assets/UserContent/inf4097/odinTest/Scenes/OutroScene.unity
-    guid: 4620a4e879d504043be6659ad4fb4dbb
-  - enabled: 1
-    path: Assets/UserContent/inf4102/Fred2/Fred2.unity
-    guid: eb89ad33db4abf84e9276c5f62fdf1a4
-  - enabled: 1
-    path: Assets/UserContent/inf4102/Fred2/Island/Fred2_Island.unity
-    guid: f34bbd8b895c44645a2424ea93e640b8
-  - enabled: 1
-    path: Assets/UserContent/inf4102/grouptest/grouptest.unity
-    guid: b243d13356f56394c9c69b8f7b2d96b3
-  - enabled: 1
-    path: Assets/UserContent/inf4102/grouptest/Island/grouptest_Island.unity
-    guid: aaba3fc0e5c02954f880f39f050a3bf9
-  - enabled: 1
-    path: "Assets/UserContent/inf4102/Hall\xF6/Hall\xF6.unity"
-    guid: 05c8b826224c59943a862ca65c6b8aa7
-  - enabled: 1
-    path: "Assets/UserContent/inf4102/Hall\xF6/Island/Hall\xF6_Island.unity"
-    guid: 800c03bd8c424d44faf421e62fe08cb8
-  - enabled: 1
-    path: Assets/UserContent/inf4102/TheNewWorld/Island/TheNewWorld_Island.unity
-    guid: bce046a912f9a7342a88d1c8abf82289
-  - enabled: 1
-    path: Assets/UserContent/inf4102/TheNewWorld/TheNewWorld.unity
-    guid: 0e5cb6bce2be1f942924d3d60fa444f9
-  - enabled: 1
-    path: Assets/UserContent/inf4103/ABC/ABC.unity
-    guid: ac7770f5f52ef7948b25327343ff84b6
+    path: Assets/UserContent/Alice/WorldByAlice/WorldByAlice.unity
+    guid: 3b12639a7c507464cb2a1a567971f8b6
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 851d40ae688b6b24bad92badcacc0e64, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

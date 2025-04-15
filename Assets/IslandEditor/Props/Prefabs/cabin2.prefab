@@ -72,6 +72,18 @@ PrefabInstance:
       propertyPath: m_TagString
       value: House
       objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 0c3dc52124c9e8342a3c61a8370487cb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 0c3dc52124c9e8342a3c61a8370487cb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -46.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151388028547126963, guid: 0c3dc52124c9e8342a3c61a8370487cb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 8.2
+      objectReference: {fileID: 0}
     - target: {fileID: 8164078558771037576, guid: 0c3dc52124c9e8342a3c61a8370487cb, type: 3}
       propertyPath: m_Layer
       value: 3

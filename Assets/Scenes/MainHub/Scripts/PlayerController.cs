@@ -36,8 +36,11 @@ public class PlayerController : MonoBehaviour
     public float rotationSpeed = 5f;
 
     [Header("Mode")]
-    [Tooltip("If true, the player rotates to face the movement direction (third-person). If false, the camera controls rotation (first-person).")]
-    public bool isThirdPerson = true;
+    [Tooltip(
+        "If true, the player rotates to face the movement direction (third-person). If false, the camera controls rotation (first-person).")]
+    //public bool isThirdPerson = true;
+    public GameObject CameraManager;
+    private CameraManager cameraManager;
     
     private CharacterController controller;
     private Vector3 velocity;
@@ -56,6 +59,7 @@ public class PlayerController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         groundMask = LayerMask.GetMask("Island");
         Animator = robot.GetComponent<Animator>();
+        cameraManager = CameraManager.GetComponent<CameraManager>();
     }
 
     private void OnEnable()
@@ -68,11 +72,7 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     void Update()
     {
-        // Toggle mode when V is pressed.
-        if (Input.GetKeyDown(KeyCode.V))
-        {
-            isThirdPerson = !isThirdPerson;
-        }
+
 
         if (Animator == null)
         {
@@ -104,7 +104,7 @@ public class PlayerController : MonoBehaviour
         moveDirection.Normalize();
 
         // In third-person mode, rotate the player to face the movement direction.
-        if (isThirdPerson && moveDirection != Vector3.zero)
+        if (cameraManager.isThirdPerson && moveDirection != Vector3.zero)
         {
             Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
